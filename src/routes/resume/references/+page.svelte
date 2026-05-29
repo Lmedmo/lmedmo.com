@@ -1,181 +1,159 @@
 <script lang="ts">
     import type { ReferenceInfoTemp } from '$lib/data';
-    import type { AppPageCfgTemp } from '$lib/config';
-    import { PageViewframe, SidebarMenu } from '$lib/ui';
+    import type { AppPageCfgTemp, AppPageSidebarCfgTemp } from '$lib/config';
+    import { REFS_INFO } from '$lib/data';
+    import { PageViewframe } from '$lib/ui';
     import { Section, PageHeader, Heading, InfoBlock, KVP, Quote, EmailBasic } from '$lib/components';
-    import { REFERENCES_PAGE_CFG, REFS_TILE, setPage, AppConfig, NODEGRID_TILEPATH } from '$lib/config';
-    import { RefsInfo } from '$lib/data';
+    import { REFS_PAGECFG, REFS_TILE, setPage, ABOUT_PAGECFGS, NODEGRID_TILEPATH } from '$lib/config';
 
-    let pageconf: AppPageCfgTemp = REFERENCES_PAGE_CFG;
+    let pagecfg: AppPageCfgTemp = REFS_PAGECFG;
 
-    setPage(pageconf);
+    setPage(pagecfg);
 
-  //~ UI init variables ~//
-    let pagecolor = pageconf.colors.main;
-    let framecolor = pageconf.colors.frameStroke;
-    let pageshadcolor = pageconf.colors.frameShad;
-    let pagegradLight = pageconf.colors.frameGradL;
-    let pagegradDark = pageconf.colors.frameGradD;
+    let tileimgpath = REFS_TILE;
+    let accentcolor = pagecfg.colors.main;
+    let textcolor = pagecfg.colors.txtcolor;
+    let headericon = pagecfg.iconset.std;
+    let headingicon = pagecfg.iconset.alt;
 
-    let icons = pageconf.icons;
-    let headericon = icons.headericon;
-    let reficon = icons.titlebaricon;
-    let resumepages = AppConfig.pages.filter(p => p.parent === 1);
+    let resumepgs = ABOUT_PAGECFGS;
+    let sidebarcfg: AppPageSidebarCfgTemp = {
+        display: "left",
+        options: resumepgs
+    };
 
   //~ Layer/Component Background Styles ~//
-    let framebgstyle = $derived(`
-        box-shadow: 6px 6px 20px 0 rgba(77, 77, 77, 0.20) inset, -6px -6px 20px 0 ${pageshadcolor}66 inset;
-        background: 
-            linear-gradient(180deg, rgba(255, 255, 255, 0.00) 80%, #FFF 98%),
-            linear-gradient(97deg, ${pagegradDark} 2.36%, ${pagegradLight} 84.47%);
-    `);
-    let canvasbgstyle = $derived(`
-        background: url(${REFS_TILE}) 0px 0px / 4% auto repeat;
-        backdrop-filter: blur(32.5px);
-    `);
-    let hdr_bg = $derived(`
-        background: linear-gradient(180deg, #ffffff00 0%, #FFF 65%);
-    `);
-    let body_bg = $derived(`
-        background:
-            url(${NODEGRID_TILEPATH}) 0px 0px / 2% auto repeat,
-            linear-gradient(180deg, #FFF 0%, #fffffff5 30%, #fffffff5 60%, #FFF 100%);
-        background-blend-mode: plus-lighter, normal;
-    `);
+    // let framebgstyle = $derived(`
+    //     box-shadow: 6px 6px 20px 0 rgba(77, 77, 77, 0.20) inset, -6px -6px 20px 0 ${pageshadcolor}66 inset;
+    //     background: 
+    //         linear-gradient(180deg, rgba(255, 255, 255, 0.00) 80%, #FFF 98%),
+    //         linear-gradient(97deg, ${pagegradDark} 2.36%, ${pagegradLight} 84.47%);
+    // `);
+    // let canvasbgstyle = $derived(`
+    //     background: url(${REFS_TILE}) 0px 0px / 4% auto repeat;
+    //     backdrop-filter: blur(32.5px);
+    // `);
+    // let hdr_bg = $derived(`
+    //     background: linear-gradient(180deg, #ffffff00 0%, #FFF 65%);
+    // `);
+    // let body_bg = $derived(`
+    //     background:
+    //         url(${NODEGRID_TILEPATH}) 0px 0px / 2% auto repeat,
+    //         linear-gradient(180deg, #FFF 0%, #fffffff5 30%, #fffffff5 60%, #FFF 100%);
+    //     background-blend-mode: plus-lighter, normal;
+    // `);
 
-  //$ References Page variables $//
-    let refs: ReferenceInfoTemp[] = RefsInfo.content;
+    let refs: ReferenceInfoTemp[] = REFS_INFO;
 
     let ref_a = refs[0];
     let ref_b = refs[1];
     let ref_c = refs[2];
+
+    let aname = ref_a.first_name + " " + ref_a.last_name;
+    let bname = ref_b.first_name + " " + ref_b.last_name;
+    let cname = ref_c.first_name + " " + ref_c.last_name;
 </script>
 
 
-<!--$ Page Formatter  -->
-<PageViewframe canvas={content} sidebarMenu={sidebar}
-    {framecolor}
-    {framebgstyle}
-    {canvasbgstyle}
-    sidebarSide={"left"}
-/>
+<!--$ Page Formatter -->
+<PageViewframe {contents} {pagecfg} {tileimgpath} {sidebarcfg} />
 
-<!-- ~ Sidebar -->
-{#snippet sidebar()}
-    <SidebarMenu options={resumepages} selected={pageconf} />
-{/snippet}
 
-<!-- >> Canvas Contents << -->
-{#snippet content()}
-    <PageHeader hdrtxt={pageconf.name} 
+<!--& Canvas Contents -->
+{#snippet contents()}
+    <PageHeader hdrtxt={pagecfg.name} 
         pos={"left"} 
         ord={"*:txt"} 
         hasImg={true} 
         imgpath={headericon.src} 
         imgtype={"icon"} 
-        boxBgfill={hdr_bg}
     />
 
-    <div class="bodyBox" style={body_bg}>
-        <Section content={sec_content_i} heading={sec_head_i}
+    <div class="bodyBox">
+        <Section content={sec_content_a} heading={sec_head_a} {accentcolor}
             showblockspan={true}
-            accentcolor={pagecolor}
         />
-        <Section content={sec_content_ii} heading={sec_head_ii}
+        <Section content={sec_content_b} heading={sec_head_b} {accentcolor}
             showblockspan={true}
-            accentcolor={pagecolor}
         />
-        <Section content={sec_content_iii} heading={sec_head_iii}
+        <Section content={sec_content_c} heading={sec_head_c} {accentcolor}
             showblockspan={true}
-            accentcolor={pagecolor}
         />
     </div>
 {/snippet}
 
-<!-- )) Sections (( -->
-<!--$ Section 1 ------------------------------------------------------->
-{#snippet sec_head_i()}
-    <Heading htxt={ref_a.first_name + " " + ref_a.last_name} lvl={"alt_h1"}
-        accentcolor={pagecolor}
-        iconkey={reficon.key}
+
+<!--) Section A ------------------------------------------------------------------>
+{#snippet sec_head_a()}
+    <Heading htxt={aname} lvl={"alt_h1"} {accentcolor}
+        iconkey={headingicon.key}
         showiconpane={false}
         sepchar={"arrowcap"}
         buttons={hbtns}
     />
     {#snippet hbtns()}
-        <EmailBasic color={pagecolor} />
+        <EmailBasic color={accentcolor} />
     {/snippet}
 {/snippet}
 
-{#snippet sec_content_i()}
-    <InfoBlock 
-        blocks={blocks}
-        accentcolor={pagecolor}
-    />
+{#snippet sec_content_a()}
+    <InfoBlock {accentcolor} blocks={blocks} />
 
     {#snippet blocks()}
-        <KVP keytxt={"Relation: "} valuetxt={ref_a.relation} accentcolor={pagecolor} />
-        <KVP keytxt={"Occupation: "} valuetxt={ref_a.occupation} accentcolor={pagecolor} />
-        <KVP keytxt={"Recommendation:"} valuetxt={""} accentcolor={pagecolor} />
-        <Quote quotxt={ref_a.quote} color={pagecolor} />
+        <KVP keytxt={"Relation: "} valuetxt={ref_a.relation} {accentcolor} />
+        <KVP keytxt={"Occupation: "} valuetxt={ref_a.occupation} {accentcolor} />
+        <KVP keytxt={"Recommendation:"} valuetxt={""} {accentcolor} />
+        <Quote quotxt={ref_a.quote} color={accentcolor} />
     {/snippet}
 {/snippet}
 
 
-<!--$ Section 2 ------------------------------------------------------->
-{#snippet sec_head_ii()}
-    <Heading htxt={ref_b.first_name + " " + ref_b.last_name} lvl={"alt_h1"}
-        accentcolor={pagecolor}
-        iconkey={reficon.key}
+<!--) Section B ------------------------------------------------------------------>
+{#snippet sec_head_b()}
+    <Heading htxt={bname} lvl={"alt_h1"} {accentcolor}
+        iconkey={headingicon.key}
         showiconpane={false}
         sepchar={"arrowcap"}
         buttons={hbtns}
     />
     {#snippet hbtns()}
-        <EmailBasic color={pagecolor} />
+        <EmailBasic color={accentcolor} />
     {/snippet}
 {/snippet}
 
-{#snippet sec_content_ii()}
-    <InfoBlock 
-        blocks={blocks}
-        accentcolor={pagecolor}
-    />
+{#snippet sec_content_b()}
+    <InfoBlock {accentcolor} blocks={blocks} />
 
     {#snippet blocks()}
-        <KVP keytxt={"Relation: "} valuetxt={ref_b.relation} accentcolor={pagecolor} />
-        <KVP keytxt={"Occupation: "} valuetxt={ref_b.occupation} accentcolor={pagecolor} />
-        <KVP keytxt={"Recommendation:"} valuetxt={""} accentcolor={pagecolor} />
-        <Quote quotxt={ref_b.quote} color={pagecolor} />
+        <KVP keytxt={"Relation: "} valuetxt={ref_b.relation} {accentcolor} />
+        <KVP keytxt={"Occupation: "} valuetxt={ref_b.occupation} {accentcolor} />
+        <KVP keytxt={"Recommendation:"} valuetxt={""} {accentcolor} />
+        <Quote quotxt={ref_b.quote} color={accentcolor} />
     {/snippet}
 {/snippet}
 
 
-<!--$ Section 3 ------------------------------------------------------->
-{#snippet sec_head_iii()}
-    <Heading htxt={ref_c.first_name + " " + ref_c.last_name} lvl={"alt_h1"}
-        accentcolor={pagecolor}
-        iconkey={reficon.key}
+<!--) Section C ------------------------------------------------------------------>
+{#snippet sec_head_c()}
+    <Heading htxt={cname} lvl={"alt_h1"} {accentcolor}
+        iconkey={headingicon.key}
         showiconpane={false}
         sepchar={"arrowcap"}
         buttons={hbtns}
     />
     {#snippet hbtns()}
-        <EmailBasic color={pagecolor} />
+        <EmailBasic color={accentcolor} />
     {/snippet}
 {/snippet}
 
-{#snippet sec_content_iii()}
-    <InfoBlock 
-        blocks={blocks}
-        accentcolor={pagecolor}
-    />
+{#snippet sec_content_c()}
+    <InfoBlock {accentcolor} blocks={blocks} />
 
     {#snippet blocks()}
-        <KVP keytxt={"Relation: "} valuetxt={ref_c.relation} accentcolor={pagecolor} />
-        <KVP keytxt={"Occupation: "} valuetxt={ref_c.occupation} accentcolor={pagecolor} />
-        <KVP keytxt={"Recommendation:"} valuetxt={""} accentcolor={pagecolor} />
-        <Quote quotxt={ref_c.quote} color={pagecolor} />
+        <KVP keytxt={"Relation: "} valuetxt={ref_c.relation} {accentcolor} />
+        <KVP keytxt={"Occupation: "} valuetxt={ref_c.occupation} {accentcolor} />
+        <KVP keytxt={"Recommendation:"} valuetxt={""} {accentcolor} />
+        <Quote quotxt={ref_c.quote} color={accentcolor} />
     {/snippet}
 {/snippet}
 

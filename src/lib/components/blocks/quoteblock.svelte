@@ -1,9 +1,9 @@
 <script lang="ts">
     import type { TextBlockCfgTemp } from '$lib/config';
     import { LeftQuotation, RightQuotation } from '$lib/components';
-    import { to_style } from '$lib/config';
+    import { to_txtstyle } from '$lib/config';
 
-    let { quotxt, color }:{ quotxt: string, color: string } = $props();
+    let { quotxt, color }: { quotxt: string, color: string } = $props();
 
     let quotetxtstyle: TextBlockCfgTemp = {
         font: "Aleo",
@@ -23,8 +23,7 @@
             ${color}bf;
     `)
 
-    let style = to_style(quotetxtstyle);
-
+    let style = to_txtstyle(quotetxtstyle);
 </script>
 
 

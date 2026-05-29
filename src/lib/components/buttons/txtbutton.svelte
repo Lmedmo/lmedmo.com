@@ -1,29 +1,27 @@
 <script lang="ts">
     import type { ButtonCfgTemp, TextBlockCfgTemp } from '$lib/config';
     import { Txt } from '$lib/components';
+    import { toBtnStyle } from '$lib/config';
 
-    let { maintxt, subtxt, btncfg }: 
-    {
-        maintxt: string,
-        subtxt?: string,
-        btncfg: ButtonCfgTemp
-    } = $props();
+    let { 
+        action,
+        btnstyle,
+        href,
+        assetname,
+        selected = $bindable(false),
+        maintxt = "",
+        subtxt = ""
+    }: ButtonCfgTemp = $props();
 
+    let btntype = $derived(action);
+    let link = $derived(href);
+    let main = $derived(maintxt);
+    let sub = $derived(subtxt);
+    let file = $derived(assetname ? assetname : "");
 
-    let href = $derived(btncfg.href);
-    let assetname = $derived(btncfg.assetname ? btncfg.assetname : "");
+    //let href = $derived(btncfg.href);
+    //let assetname = $derived(btncfg.assetname ? btncfg.assetname : "");
 
-  // Regular
-    let regBgShd = `
-        background:
-            linear-gradient(278deg, rgba(32, 32, 32, 0.80) 25.13%, rgba(0, 0, 0, 0.75) 49.79%, rgba(32, 32, 32, 0.80) 74.44%);
-        box-shadow:
-            3px 3px 5px 0 rgba(255, 255, 255, 0.20) inset,
-            1px 1px 2px 0 rgba(255, 255, 255, 0.35) inset,
-            -2px -3px 3px 0 rgba(0, 0, 0, 0.20) inset,
-            -1px -2px 2px 0 rgba(255, 255, 255, 0.25) inset,
-            4px 3px 5px 0 rgba(0, 0, 0, 0.25);
-    `;
     let regMaintxt: TextBlockCfgTemp = {
         font: "Sono",
         lvl: "btn",
@@ -41,17 +39,6 @@
         shdwstyle: "text-shadow: 2px 1px 2px rgba(0, 0, 0, 0.22);",
     };
 
-  // Hovered
-    let hovBgShd = `
-        background: 
-            linear-gradient(273deg, rgba(147, 242, 13, 0.80) 0%, rgba(153, 229, 0, 0.85) 50%, rgba(170, 255, 51, 0.80) 100%);
-        box-shadow: 
-            3px 3px 5px 0 rgba(255, 255, 255, 0.20) inset,
-            1px 1px 2px 0 rgba(255, 255, 255, 0.35) inset,
-            -2px -2px 3.5px 0 rgba(32, 32, 32, 0.40) inset,
-            -2px -2px 3px 0 rgba(255, 255, 255, 0.40) inset,
-            4px 3px 5px 0 rgba(0, 0, 0, 0.25);
-    `;
     let hovMaintxt: TextBlockCfgTemp = {
         font: "Sono",
         lvl: "btn",
@@ -69,7 +56,16 @@
         shdwstyle: "text-shadow: -0.8px -0.4px 1.9px rgba(255, 255, 255, 0.50), 0.8px 0.6px 1.8px rgba(0, 0, 0, 0.25);",
     };
 
+
     let hovered: boolean = $state(false);
+
+    //let style = $derived(hovered ? hovBgShd : regBgShd);
+    let style = $derived.by(() => {
+        let s = toBtnStyle(btnstyle, hovered)
+        return s
+    });
+    let maintxtstyle = $derived(hovered ? hovMaintxt : regMaintxt);
+    let subtxtstyle = $derived(hovered ? hovSubtxt : regSubtxt);
 
     function onmouseenter() {
         hovered = true;
@@ -80,33 +76,36 @@
 </script>
 
 
-{#if btncfg.action === "download"}
-  <!-- [Download Link (action='download')]: -->
-    <a class="btn" href={href} download={assetname} style={hovered ? hovBgShd : regBgShd} {onmouseenter} {onmouseleave}>
+<!-- Download Link -->
+{#if btntype === "download"}
+    <a class="btn" href={link} download={file} {style} {onmouseenter} {onmouseleave}>
         {@render contents()}
     </a>
-{:else if btncfg.action === "mailto"}
-  <!-- [Email Link (action='mailto')]: -->
-    <a class="btn" href="mailto:{href}" style={hovered ? hovBgShd : regBgShd} {onmouseenter} {onmouseleave}>
+
+<!-- Email Link -->
+{:else if btntype === "mailto"}
+    <a class="btn" href="mailto:{link}" {style} {onmouseenter} {onmouseleave}>
         {@render contents()}
     </a>
-{:else if btncfg.action === "navto"}
-  <!-- [Internal Link (action='navto')]: -->
-    <a class="btn" href={href} style={hovered ? hovBgShd : regBgShd} {onmouseenter} {onmouseleave}>
+
+<!-- Internal Link -->
+{:else if btntype === "navto"}
+    <a class="btn" href={link} {style} {onmouseenter} {onmouseleave}>
         {@render contents()}
     </a>
-{:else if btncfg.action === "linkto"}
-  <!-- [External Link (action='linkto')]: -->
-    <a class="btn" href={href} target="_blank" rel="noopener noreferrer" style={hovered ? hovBgShd : regBgShd} {onmouseenter} {onmouseleave}>
+
+<!-- External Link -->
+{:else if btntype === "linkto"}
+    <a class="btn" href={link} target="_blank" rel="noopener noreferrer" {style} {onmouseenter} {onmouseleave}>
         {@render contents()}
     </a>
 {/if}
 
 {#snippet contents()}
     <div class="btntxt">
-        <Txt txt={maintxt} txtstylecfg={hovered ? hovMaintxt : regMaintxt} />
+        <Txt txt={main} txtstylecfg={maintxtstyle} />
       {#if subtxt}
-        <Txt txt={subtxt} txtstylecfg={hovered ? hovSubtxt : regSubtxt} />
+        <Txt txt={sub} txtstylecfg={subtxtstyle} />
       {/if}
     </div>
 {/snippet}

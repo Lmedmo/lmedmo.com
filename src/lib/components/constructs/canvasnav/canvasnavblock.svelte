@@ -20,6 +20,7 @@
         flex-direction: column;
         align-items: center;
         align-self: stretch;
+        padding-top: 30px
     }
     .navpane {
         display: flex;

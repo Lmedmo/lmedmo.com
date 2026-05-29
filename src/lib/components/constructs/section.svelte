@@ -7,13 +7,11 @@
         heading,
         content,
         showblockspan,
-        // bgfill,
         accentcolor = "#000000",
     }: {
         heading?: Snippet,
         content: Snippet,
         showblockspan: boolean,
-        // bgfill: string
         accentcolor: string,
     } = $props();
 

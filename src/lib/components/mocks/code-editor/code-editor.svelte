@@ -1,28 +1,24 @@
 <script lang="ts">
-    import { AppConfig, to_style } from '$lib/config';
+    import { AppConfig, to_txtstyle } from '$lib/config';
     import type { TextBlockCfgTemp } from '$lib/config';
-    import type { BasicInfoObj } from '$lib/data';
+    import type { BasicInfoTemp } from '$lib/data';
     import Bracket from './bracket.svelte';
     import Field from './field.svelte';
     import FiletabBar from './filetab-bar.svelte';
     import Pathbar from './pathbar.svelte';
     import Value from './value.svelte';
 
-    let { info }: { info: BasicInfoObj } = $props();
+    let { info }: { info: BasicInfoTemp } = $props();
 
-    let pathdirs: string[] = ["lmedmo", "resume", "src", "lib", "data", "basic.json"];
+    let breadcrumb = ["lmedmo", "resume", "src", "lib", "data", "basic.json"];
     
     let fullname: string = $derived(`${info.first_name} ${info.last_name}`);
-    
-    let email: string = $derived(info.contact.email);
-    
-    let github: string = $derived(info.linked_accounts.find(acct => acct.description === "GitHub")?.username || "");
-
+    let email: string = $derived(info.meta.links.find(l => l.type === "Email")?.username || "");
+    let github: string = $derived(info.meta.links.find(l => l.type === "GitHub")?.username || "");
+    let bg: string = $derived(info.background);
 
     let style = $derived(`max-width: ${AppConfig.contentmaxwidth}px;`);
     
-    let bg: string = $derived(info.background);
-
     let lnumtxtstyle: string = $derived.by(() => {
         let cfg: TextBlockCfgTemp = {
             font: "Red-Hat-Mono",
@@ -34,7 +30,7 @@
             shdwstyle: "1px 1px 2px rgba(16, 16, 16, 0.20)",
             fxstyle: "font-variant-numeric: stacked-fractions; font-feature-settings: 'case' on, 'ss01' on;",
         }
-        return to_style(cfg);
+        return to_txtstyle(cfg);
     });
 
     //let lnpadstyle: string = $derived(`padding-left: ${(indentLvl >= 1) ? indentLvl * 30 : 8}px;`);
@@ -50,7 +46,7 @@
         <FiletabBar />
 
         <div class="body">
-            <Pathbar txtarr={pathdirs} />
+            <Pathbar txtarr={breadcrumb} />
 
             <div class="editor">
                 <div class="line" id="ln_i">

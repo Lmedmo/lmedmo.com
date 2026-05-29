@@ -1,28 +1,27 @@
 <script lang="ts">
-    import type { AppIconTemp } from "$lib/config";
+    import type { AppIconTemp, AppPageCfgTemp } from "$lib/config";
     import { Iconblock } from "$lib/components";
 
     let { 
-        txt, 
-        link, 
-        icon, 
-        color, 
-        isActive, 
-        isExpanded 
+        linkpagecfg,
+        activepagecfg
     }: { 
-        txt: string; 
-        link: string; 
-        icon: AppIconTemp; 
-        color: string; 
-        isActive: boolean, 
-        isExpanded: boolean 
+        linkpagecfg: AppPageCfgTemp;
+        activepagecfg: AppPageCfgTemp;
     } = $props();
 
-    let style = $derived(`
-        background: ${color};
-        border: none;
-        box-shadow: 0.5px 0.5px 5px 0 #ffffff59 inset, -0.6px -0.6px 1.5px 0 #00000059 inset, -1px 0 4px 0 ${color}a6, 1px 0 4px 0 ${color}a6;
-    `);
+    let txt = $derived(linkpagecfg.name);
+    let link = $derived(linkpagecfg.url);
+    let icon: AppIconTemp = $derived(linkpagecfg.iconset.std);
+    let color = $derived(linkpagecfg.colors.main);
+
+    let isActive = $derived(linkpagecfg.id === activepagecfg.id);
+
+    // let style = $derived(`
+    //     background: ${color};
+    //     border: none;
+    //     box-shadow: 0.5px 0.5px 5px 0 #ffffff59 inset, -0.6px -0.6px 1.5px 0 #00000059 inset, -1px 0 4px 0 ${color}a6, 1px 0 4px 0 ${color}a6;
+    // `);
 </script>
 
 
@@ -33,13 +32,13 @@
             <Iconblock icon={icon} style={"side"} showpane={false} />
         </div>
 
-        {#if isExpanded}
+        <!-- {#if isExpanded}
             <div class="label">{txt}</div>
-        {/if}
+        {/if} -->
 
-        <div class="indicatorbox">
+        <!-- <div class="indicatorbox">
             <div class="indicator" style={style}></div>
-        </div>
+        </div> -->
     </a>
 {:else}
     <a class="menubutton" href={link} >
@@ -47,9 +46,9 @@
             <Iconblock icon={icon} style={"side"} showpane={false} />
         </div>
 
-        {#if isExpanded}
+        <!-- {#if isExpanded}
             <div class="label">{txt}</div>
-        {/if}
+        {/if} -->
     </a>
 {/if}
 
@@ -75,7 +74,7 @@
         justify-content: center;
         align-items: center;
     }
-    .indicatorbox {
+    /* .indicatorbox {
         display: flex;
         padding: 8px 0;
         align-items: center;
@@ -89,5 +88,5 @@
         align-items: flex-start;
         align-self: stretch;
         border-radius: 1.5px;
-    }
+    } */
 </style>

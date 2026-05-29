@@ -1,64 +1,105 @@
 <script lang="ts">
     import type { Snippet } from "svelte";
+    import type { AppPageSidebarCfgTemp, AppPageCfgTemp, SidebarDisplayOpt } from "$lib/config";
+    import { innerWidth } from 'svelte/reactivity/window';
+    import { AppConfig } from "$lib/config";
+    import { SidebarMenu, MobileActionBar } from "$lib/ui";
 
     let { 
-        framecolor, 
-        framebgstyle = "background: transparent;", 
-        canvasbgstyle = "background: transparent;",
-        sidebarSide = "none",
-        sidebarMenu,
-        canvas
+        contents,
+        pagecfg,
+        tileimgpath,
+        sidebarcfg,
     }: { 
-        framecolor: string,
-        framebgstyle: string,
-        canvasbgstyle: string,
-        sidebarSide: "left" | "right" | "none",
-        sidebarMenu?: Snippet,
-        canvas: Snippet,
+        contents: Snippet,
+        pagecfg: AppPageCfgTemp,
+        tileimgpath?: string,
+        sidebarcfg: AppPageSidebarCfgTemp
     } = $props();
 
-    let framestyle = $derived(`
-        border: 3px solid ${framecolor};
-        ${framebgstyle}
-    `);
+    
+    let pgcfg: AppPageCfgTemp = $derived(pagecfg);
 
-    let canvasstyle = $derived(`
-        ${canvasbgstyle}
-    `);
+    let framecolor = $derived(pgcfg.colors.frameStroke);
+    let fgradL = $derived(pgcfg.colors.frameGradL);
+    let fgradD = $derived(pgcfg.colors.frameGradD);
+    
+    let deskminwidth = AppConfig.desktopminwidth;
+    let vfwidth: number = $derived(innerWidth.current ? innerWidth.current : deskminwidth);
+    
+    let sbtoggle: boolean = $state(false);
+    let sbdisplay: SidebarDisplayOpt = $derived(sidebarcfg.display);
+    let sbpages: AppPageCfgTemp[] = $derived(sidebarcfg.options);
+
+    let mobileUIshown: boolean = $derived(vfwidth < deskminwidth);
+    let desktopUIshown: boolean = $derived(!mobileUIshown);
+    let sidebarShown: boolean = $derived(sbtoggle || desktopUIshown);
+
+    let framestyle = $derived.by(() => {
+        let style = `
+            border-radius: 20px;
+            border: 3px solid ${framecolor};
+            background: 
+                linear-gradient(180deg, 
+                    rgba(255, 255, 255, 0.00) 0%,
+                    #FFF 10%,
+                    rgba(255, 255, 255, 0.94) 50%,
+                    rgba(255, 255, 255, 0.96) 95%,
+                    #FFF 100%
+                ),
+                url(${tileimgpath}) 0px 0px / 4% auto repeat,
+                linear-gradient(97deg, ${fgradD} 5%, ${fgradL} 85%);
+            box-shadow: 6px 6px 20px 0 #4D4D4D33 inset, -6px -6px 20px 0 ${framecolor}59 inset;
+        `;
+
+        return style
+    });
 </script>
 
 
-<div class="page-contentBox">
-  {#if sidebarSide === "left" && sidebarMenu}
+<div class="viewframe" style={framestyle}>
+  {#if sidebarcfg.display === "left" && sidebarShown}
     <div class="sidebarBox-L">
-        {@render sidebarMenu()}
+        <SidebarMenu pages={sbpages} currentpage={pgcfg} normalposition={desktopUIshown}/>
     </div>
   {/if}
 
-    <div class="page-viewBox">
-        <div class="page-viewframe" style={framestyle}>
-            <div class="content-canvas" style={canvasstyle}>
-                {@render canvas()}
-            </div>
-        </div>
+    <div class="contentbox">
+        {@render contents()}
+
+      {#if mobileUIshown}
+        <MobileActionBar bind:sidebartoggle={sbtoggle} sidebardisplay={sbdisplay} />
+      {/if}
     </div>
 
-  {#if sidebarSide === "right" && sidebarMenu}
+  {#if sidebarcfg.display === "right" && sidebarShown}
     <div class="sidebarBox-R">
-        {@render sidebarMenu()}
+        <SidebarMenu pages={sbpages} currentpage={pgcfg} normalposition={desktopUIshown}/>
     </div>
   {/if}
 </div>
 
 
 <style>
-    .page-contentBox {
+    .viewframe {
         display: flex;
         box-sizing: border-box;
         align-items: flex-start;
         align-self: stretch;
         flex: 1 0 0;
         overflow: hidden;
+    }
+    .contentbox {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex: 1 0 0;
+        align-self: stretch;
+        border-radius: 20px;
+        overflow: auto;
+        scrollbar-width: none;
+        scrollbar-gutter: stable;
+        scrollbar-color: rgba(0, 0, 0, 0.05) transparent;
     }
     .sidebarBox-L {
         display: flex;
@@ -68,14 +109,14 @@
         align-items: flex-start;
         align-self: stretch;
     }
-    .page-viewBox {
+    /* .page-viewBox {
         display: flex;
         flex-direction: column;
         align-items: center;
         flex: 1 0 0;
         align-self: stretch;
-    }
-    .page-viewframe {
+    } */
+    /* .page-viewframe {
         display: flex;
         box-sizing: border-box;
         flex-direction: column;
@@ -84,8 +125,8 @@
         align-self: stretch;
         border-radius: 20px;
         overflow: hidden;
-    }
-    .content-canvas {
+    } */
+    /* .content-canvas {
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -96,7 +137,9 @@
         scrollbar-width: none;
         scrollbar-gutter: stable;
         scrollbar-color: rgba(0, 0, 0, 0.05) transparent;
-    }
+    } */
+
+
     /* Experimenting (webkit-scrollbars) */
     /*
         .content-canvas::-webkit-scrollbar {

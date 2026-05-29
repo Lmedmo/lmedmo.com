@@ -152,9 +152,10 @@
 <div class="headingblock" style={hblockstyle}>
   {#if iconkey}
     <div class="iconbox" style={iconboxpad}>
-      {#if lvl === "h4"}
+      {#if lvl !== "h4"}
+      <!-- {#if lvl === "h4"}
         <InfoIcon accentcolor={accentcolor} sizeXY={charsize} />
-      {:else}
+      {:else} -->
         <Iconblock icon={hicon} style={lvl} showpane={showiconpane} panecolor={accentcolor} />
       {/if}
     </div>

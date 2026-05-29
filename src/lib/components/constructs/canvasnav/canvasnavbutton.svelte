@@ -9,14 +9,12 @@
         accentcolor,
         icon,
         iconkey
-        // hideLabel, 
     }: { 
         url: string,
         labeltxt: string, 
         accentcolor: string,
         icon?: AppIconTemp,
         iconkey?: string, 
-        // hideLabel: boolean, 
     } = $props();
 
     let color = $derived(accentcolor);
@@ -81,8 +79,6 @@
             `;
         }
     });
-
-    
 
 	function onmouseenter(){
 		hovered = true;

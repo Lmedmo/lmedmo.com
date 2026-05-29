@@ -1,6 +1,6 @@
 <script lang="ts">
     import type { TextBlockCfgTemp } from "$lib/config";
-    import { to_style } from "$lib/config";
+    import { to_txtstyle } from "$lib/config";
 
     let txt: string = $derived("basic.json");
 
@@ -19,7 +19,7 @@
             fxstyle: "font-kerning: none; font-feature-settings: 'ss03' on;",
             overridelvlwght: true,
         }
-        return to_style(cfg);
+        return to_txtstyle(cfg);
     });
 </script>
 

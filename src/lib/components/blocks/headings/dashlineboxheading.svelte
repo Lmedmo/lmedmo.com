@@ -1,5 +1,6 @@
 <script lang="ts">
-    import { DashLnBox, ArrowVec } from "$lib/components";
+    import { ArrowVec } from "$lib/components";
+    import { DashLnBox } from "$lib/components";
 
     let { htxt, accentcolor }: { htxt: string, accentcolor: string } = $props();
 

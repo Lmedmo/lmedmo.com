@@ -1,0 +1,131 @@
+{
+  "fill" : {
+    "linear-gradient" : [
+      "display-p3:0.94585,0.70300,0.26938,1.00000",
+      "display-p3:0.90709,0.39916,0.19838,1.00000"
+    ],
+    "orientation" : {
+      "start" : {
+        "x" : 0.5,
+        "y" : 0
+      },
+      "stop" : {
+        "x" : 0.5,
+        "y" : 0.7
+      }
+    }
+  },
+  "groups" : [
+    {
+      "blend-mode" : "screen",
+      "blur-material" : 0.5,
+      "hidden" : false,
+      "layers" : [
+        {
+          "hidden" : false,
+          "image-name" : "check.png",
+          "name" : "check",
+          "position" : {
+            "scale" : 1.03,
+            "translation-in-points" : [
+              12.833737630742405,
+              -8.58167415177661
+            ]
+          }
+        }
+      ],
+      "lighting" : "individual",
+      "name" : "Group",
+      "position" : {
+        "scale" : 1.0599999999999998,
+        "translation-in-points" : [
+          6.6732177734375,
+          19.706787109375
+        ]
+      },
+      "shadow" : {
+        "kind" : "layer-color",
+        "opacity" : 1
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.4
+      }
+    },
+    {
+      "blur-material" : 0,
+      "hidden" : false,
+      "layers" : [
+        {
+          "blend-mode" : "normal",
+          "image-name" : "check.png",
+          "name" : "check",
+          "position" : {
+            "scale" : 1.03,
+            "translation-in-points" : [
+              19.129226096249454,
+              10.009634441973276
+            ]
+          }
+        }
+      ],
+      "name" : "Group",
+      "opacity" : 1,
+      "position" : {
+        "scale" : 1.06,
+        "translation-in-points" : [
+          0,
+          0
+        ]
+      },
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "specular" : false,
+      "translucency" : {
+        "enabled" : false,
+        "value" : 0
+      }
+    },
+    {
+      "blend-mode" : "normal",
+      "blur-material" : 0.5,
+      "layers" : [
+        {
+          "image-name" : "ring.png",
+          "name" : "ring",
+          "position" : {
+            "scale" : 1.02,
+            "translation-in-points" : [
+              -0.8885009765624545,
+              -4.992919921875
+            ]
+          }
+        }
+      ],
+      "name" : "Group",
+      "position" : {
+        "scale" : 1,
+        "translation-in-points" : [
+          6.6732177734375,
+          19.706787109375
+        ]
+      },
+      "shadow" : {
+        "kind" : "layer-color",
+        "opacity" : 0.45
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.3
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "circles" : [
+      "watchOS"
+    ],
+    "squares" : "shared"
+  }
+}

@@ -1,6 +1,3 @@
-<!--% Link-icon: -->
-<!--& ~ Variable icon color and background(L0) visibility -->
-<!---------------------------------------------------------------------------------->
 <script lang="ts">
     let { color = "#000000", size = 1024 }: { color: string, size: number } = $props();
 

@@ -1,11 +1,11 @@
 <script lang="ts">
     import type { AppIconTemp, AppPageCfgTemp, TextBlockCfgTemp } from "$lib/config";
-    import type { LinkedAcctObj } from "$lib/data/models";
+    import type { LinkTemp } from "$lib/data";
     import { page } from "$app/state";
-    import { APP_ICON, getPageByUrl } from "$lib/config";
+    import { innerWidth } from 'svelte/reactivity/window';
+    import { AppConfig, getPageByUrl } from "$lib/config";
     import { Iconblock, Txt } from '$lib/components';
-    import TbTab from "./tab.svelte";
-    import Qlink from "./quick-link.svelte";
+    import { TbTab, Qlink } from "$lib/ui";
 
     let {
         title,
@@ -14,27 +14,29 @@
     }: {
         title: string,
         pages: AppPageCfgTemp[],
-        links: LinkedAcctObj[]
+        links: LinkTemp[]
     } = $props();
+
+    let appicon = AppConfig.icon;
+    let deskminwidth = AppConfig.desktopminwidth;
+
+    let tbwidth = $derived(innerWidth.current);
     
     let url = $derived(page.url.pathname);
     let currentPage: AppPageCfgTemp = $derived(getPageByUrl(url));
     
     let pagecolor: string = $derived(currentPage.colors.main);
-    let pageicon: AppIconTemp = $derived(currentPage.icons.titlebaricon);
+    let pageicon: AppIconTemp = $derived(currentPage.iconset.alt);
 
-    let titletxtcfg: TextBlockCfgTemp = $derived.by(() => {
-        let cfg: TextBlockCfgTemp = {
-            font: "Mulish",
-            lvl: "tbar",
-            color: "#404040",
-            fontstyle: "normal",
-            letspace: .18,
-            txtalign: "left",
-            shdwstyle: "1px 1px 2px rgba(48, 48, 48, 0.25)",
-            fxstyle: "font-feature-settings: 'case' on, 'liga' off;",
-        }
-        return cfg
+    let titletxtcfg: TextBlockCfgTemp = $derived({
+        font: "Mulish",
+        lvl: "tbar",
+        color: "#404040",
+        fontstyle: "normal",
+        letspace: .18,
+        txtalign: "left",
+        shdwstyle: "1px 1px 2px rgba(48, 48, 48, 0.25)",
+        fxstyle: "font-feature-settings: 'case' on, 'liga' off;",
     });
 
     let mainpgs: AppPageCfgTemp[] = $derived(pages.filter((pg) => pg.parent === 0));
@@ -43,7 +45,7 @@
 
 <div class="titlebar">
     <div class="titlebox">
-        <img class="icon" src={APP_ICON.src} alt={APP_ICON.alt} />
+        <img class="icon" src={appicon.src} alt={appicon.alt} />
 
         <div class="separatorbox">
             <div class="separator"></div>
@@ -56,9 +58,10 @@
         {/if}
     </div>
 
+  {#if (tbwidth) && (tbwidth >= deskminwidth)}
     <div class="navbar">
         {#each mainpgs as p}
-            <TbTab tabPage={p} {currentPage} />
+            <TbTab tabpagecfg={p} activpgcfg={currentPage} />
         {/each}
     </div>
 
@@ -66,7 +69,8 @@
         {#each links as link}
             <Qlink {link} accentcolor={pagecolor} />
         {/each}
-    </div>
+    </div> 
+  {/if}
 </div>
 
 

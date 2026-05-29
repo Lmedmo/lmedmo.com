@@ -6,8 +6,8 @@
     let { 
         hdrtxt,
         pos = "left", 
-        hasImg = true, 
         ord = "*:txt", 
+        hasImg = true, 
         imgtype = "icon", 
         imgpath = "", 
         boxBgfill = "background: transparent"
@@ -78,7 +78,6 @@
             color: color,
             fontstyle: "normal",
             letspace: ls,
-            //letspace: `${ls}` + "%;",
             txtalign: "left",
             shdwstyle: "text-shadow: 3px 3.5px 8px rgba(64, 64, 64, 0.30);"
         };
@@ -115,27 +114,9 @@
         align-items: center;
     }
     .headercontentbox {
-        /* border: 1px solid black; */
         display: flex;        
         align-items: center;
         align-content: center;
         flex-wrap: wrap;
-        
-        /* STANDARD:
-        padding: 0 10px 0 20px;
-        align-items: center;
-        align-content: center;
-        gap: 15px 25px;
-        flex: 1 0 0;
-        flex-wrap: wrap;
-        */
-        /* CENTERED:
-        padding: 20px 10px;
-        justify-content: center;
-        align-items: center;
-        align-content: center;
-        flex: 1 0 0;
-        flex-wrap: wrap;
-        */
     }  
 </style>

@@ -1,4 +1,4 @@
-<script lang="ts">
+<!-- <script lang="ts">
     import { DownloadIcon } from '$lib/components';
     import { CV_PDF } from '$lib/config';
 
@@ -113,4 +113,4 @@
         line-height: normal;
         letter-spacing: -1.5px;
     }
-</style>
+</style> -->

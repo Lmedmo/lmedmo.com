@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { DEFAULT_TXT_CFG, to_style } from "$lib/config";
+    import { DEFAULT_TXT_CFG, to_txtstyle } from "$lib/config";
     import type { TextBlockCfgTemp } from "$lib/config";
 
     let { 
@@ -7,10 +7,10 @@
         txtstylecfg = DEFAULT_TXT_CFG 
     }: { 
         txt: string, 
-        txtstylecfg?: TextBlockCfgTemp 
+        txtstylecfg: TextBlockCfgTemp 
     } = $props();
 
-    let style = $derived(to_style(txtstylecfg));
+    let style = $derived(to_txtstyle(txtstylecfg));
 
 </script>
 

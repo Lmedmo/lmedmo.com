@@ -1,28 +1,30 @@
 <script lang="ts">
-    import { asset } from '$app/paths';
-    import { Titlebar } from "$lib/ui";
-    import { BasicInfo } from "$lib/data";
-    import { AppConfig } from "$lib/config";
-    import type { BasicInfoObj, LinkedAcctObj } from "$lib/data";
+    import type { BasicInfoTemp, LinkTemp } from "$lib/data";
     import type { AppPageCfgTemp } from "$lib/config";
+    import { asset } from '$app/paths';
+    import { AppConfig } from "$lib/config";
+    import { BASIC_INFO } from "$lib/data";
+    import { Titlebar } from "$lib/ui";
 
 	let { children } = $props();
 
-    let info: BasicInfoObj = BasicInfo;
     let pages: AppPageCfgTemp[] = AppConfig.pages;
-
-    let title: string = $derived(`${info.first_name} ${info.last_name}`);
-    let links: LinkedAcctObj[] = $derived(info.linked_accounts);
+    let info: BasicInfoTemp = BASIC_INFO;
+    
+    let fullname: string = $derived(`${info.first_name} ${info.last_name}`);
+    let links: LinkTemp[] = $derived(info.meta.links);
 
     let fontpath = $derived(asset('/fonts/fonts.css'));
 </script>
 
 <svelte:head>
+    <title>{fullname}</title>
+    <meta name="description" content="Personal Website" />
 	<link rel="stylesheet" href={fontpath} />
 </svelte:head>
 
 <div class="f0">
-    <Titlebar {title} {pages} {links} />
+    <Titlebar title={fullname} {pages} {links} />
     <div class="f1_pageBox">
         {@render children()}
     </div> 

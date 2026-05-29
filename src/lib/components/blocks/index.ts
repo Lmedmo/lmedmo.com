@@ -1,6 +1,6 @@
 export * from './dividers';
 export * from './headings';
-export * from './numeric';
+// export * from './numeric';
 
 
 export { default as Block } from './block.svelte';

@@ -1,119 +1,108 @@
 <script lang="ts">
-    import type { SkillsetTemp } from '$lib/data';
-    import type { AppPageCfgTemp } from '$lib/config';
-    import { SkillsInfo } from '$lib/data';
-    import { PageViewframe, SidebarMenu } from '$lib/ui';
-    import { Section, PageHeader, InfoBlock, InfoClusterBlock, NestedInfoBlock, AsideBlock, TopicTag, Heading, BulletTxt } from '$lib/components';
-    import { SKILLS_PAGE_CFG, SKILLS_TILE, setPage, AppConfig, NODEGRID_TILEPATH } from '$lib/config';
+    import type { MainSkillsetTemp } from '$lib/data';
+    import type { AppPageCfgTemp, AppPageSidebarCfgTemp } from '$lib/config';
+    import { SKILLS_INFO } from '$lib/data';
+    import { PageViewframe } from '$lib/ui';
+    import { Section, PageHeader, InfoClusterBlock, NestedInfoBlock, AsideBlock, TopicTag, Heading, BulletTxt } from '$lib/components';
+    import { SKILLS_PAGECFG, SKILLS_TILE, setPage, ABOUT_PAGECFGS, NODEGRID_TILEPATH } from '$lib/config';
 
-    let pageconf: AppPageCfgTemp = SKILLS_PAGE_CFG;
+    let pagecfg: AppPageCfgTemp = SKILLS_PAGECFG;
 
-    setPage(pageconf);
+    setPage(pagecfg);
 
-  //~ UI init variables ~//
-    let pagecolor = pageconf.colors.main;
-    let framecolor = pageconf.colors.frameStroke;
-    let pageshadcolor = pageconf.colors.frameShad;
-    let pagegradLight = pageconf.colors.frameGradL;
-    let pagegradDark = pageconf.colors.frameGradD;
+    let tileimgpath = SKILLS_TILE;
+    let accentcolor = pagecfg.colors.main;
+    let textcolor = pagecfg.colors.txtcolor;
+    let headericon = pagecfg.iconset.std;
 
-    let icons = pageconf.icons;
-    let headericon = icons.headericon;
-    let resumepages = AppConfig.pages.filter(p => p.parent === 1);
+    let resumepgs = ABOUT_PAGECFGS;
+    let sidebarcfg: AppPageSidebarCfgTemp = {
+        display: "left",
+        options: resumepgs
+    };
 
   //~ Layer/Component Background Styles ~//
-    let framebgstyle = $derived(`
-        box-shadow: 6px 6px 20px 0 rgba(77, 77, 77, 0.20) inset, -6px -6px 20px 0 ${pageshadcolor}66 inset;
-        background: 
-            linear-gradient(180deg, rgba(255, 255, 255, 0.00) 80%, #FFF 98%),
-            linear-gradient(97deg, ${pagegradDark} 2.36%, ${pagegradLight} 84.47%);
-    `);
-    let canvasbgstyle = $derived(`
-        background: url(${SKILLS_TILE}) 0px 0px / 4% auto repeat;
-        backdrop-filter: blur(32.5px);
-    `);
-    let hdr_bg = $derived(`background: linear-gradient(180deg, #ffffff00 0%, #FFF 65%);`);
-    let body_bg = $derived(`
-        background:
-            url(${NODEGRID_TILEPATH}) 0px 0px / 2% auto repeat,
-            linear-gradient(180deg, #FFF 0%, #fffffff5 30%, #fffffff5 60%, #FFF 100%);
-        background-blend-mode: plus-lighter, normal;
-    `);
+    // let framebgstyle = $derived(`
+    //     box-shadow: 6px 6px 20px 0 rgba(77, 77, 77, 0.20) inset, -6px -6px 20px 0 ${pageshadcolor}66 inset;
+    //     background: 
+    //         linear-gradient(180deg, rgba(255, 255, 255, 0.00) 80%, #FFF 98%),
+    //         linear-gradient(97deg, ${pagegradDark} 2.36%, ${pagegradLight} 84.47%);
+    // `);
+    // let canvasbgstyle = $derived(`
+    //     background: url(${SKILLS_TILE}) 0px 0px / 4% auto repeat;
+    //     backdrop-filter: blur(32.5px);
+    // `);
+    // let hdr_bg = $derived(`background: linear-gradient(180deg, #ffffff00 0%, #FFF 65%);`);
+    // let body_bg = $derived(`
+    //     background:
+    //         url(${NODEGRID_TILEPATH}) 0px 0px / 2% auto repeat,
+    //         linear-gradient(180deg, #FFF 0%, #fffffff5 30%, #fffffff5 60%, #FFF 100%);
+    //     background-blend-mode: plus-lighter, normal;
+    // `);
 
-  //$ Skills Page variables $//
-    let ss: SkillsetTemp[] = SkillsInfo.content;
+    let ss: MainSkillsetTemp[] = SKILLS_INFO;
+
+    let sklset_a = ss[0];
+    let sklset_b = ss[1];
+    let sklset_c = ss[2];
+    let sklset_d = ss[3];
+    let sklset_e = ss[4];
+    let sklset_f = ss[5];
+    let sklset_g = ss[6];
 </script>
 
 
-<!--$ Page ViewFrame  -->
-<PageViewframe {framecolor} {framebgstyle} {canvasbgstyle}
-    sidebarSide={"left"}
-    sidebarMenu={sidebar}
-    canvas={content}
-/>
+<!--$ Page Formatter -->
+<PageViewframe {contents} {pagecfg} {tileimgpath} {sidebarcfg} />
 
-<!-- ~ Sidebar -->
-{#snippet sidebar()}
-    <SidebarMenu options={resumepages} selected={pageconf} />
-{/snippet}
 
-<!-- >> Canvas Contents << -->
-{#snippet content()}
-    <PageHeader hdrtxt={pageconf.name} 
+<!--& Canvas Contents -->
+{#snippet contents()}
+    <PageHeader hdrtxt={pagecfg.name} 
         pos={"left"} 
         ord={"*:txt"} 
         hasImg={true} 
         imgpath={headericon.src} 
-        imgtype={"icon"} 
-        boxBgfill={hdr_bg}
+        imgtype={"icon"}
     />
 
-    <div class="bodyBox" style={body_bg}>
-        <Section content={sec_content_i} heading={sec_head_i}
+    <div class="bodyBox">
+        <Section content={sec_content_a} heading={sec_head_a} {accentcolor}
             showblockspan={true}
-            accentcolor={pagecolor}
         />
-        <Section content={sec_content_ii} heading={sec_head_ii}
+        <Section content={sec_content_b} heading={sec_head_b} {accentcolor}
             showblockspan={true}
-            accentcolor={pagecolor}
         />
-        <Section content={sec_content_iii} heading={sec_head_iii}
+        <Section content={sec_content_c} heading={sec_head_c} {accentcolor}
             showblockspan={true}
-            accentcolor={pagecolor}
         />
-        <Section content={sec_content_iv} heading={sec_head_iv}
+        <Section content={sec_content_d} heading={sec_head_d} {accentcolor}
             showblockspan={true}
-            accentcolor={pagecolor}
         />
-        <Section content={sec_content_v} heading={sec_head_v}
+        <Section content={sec_content_e} heading={sec_head_e} {accentcolor}
             showblockspan={true}
-            accentcolor={pagecolor}
         />
-        <Section content={sec_content_vi} heading={sec_head_vi}
+        <Section content={sec_content_f} heading={sec_head_f} {accentcolor}
             showblockspan={true}
-            accentcolor={pagecolor}
         />
-        <Section content={sec_content_vii} heading={sec_head_vii}
+        <Section content={sec_content_g} heading={sec_head_g} {accentcolor}
             showblockspan={true}
-            accentcolor={pagecolor}
         />
     </div>
 {/snippet}
 
 
-<!-- )) Sections (( -->
-<!--$ Section 1 ------------------------------------------------------------------>
-{#snippet sec_head_i()}
-    <Heading htxt={ss[0].skillset_name} lvl={"h1"} accentcolor={pagecolor} />
+<!--) Section A (Programming) --------------------------------------------------------------->
+{#snippet sec_head_a()}
+    <Heading htxt={sklset_a.name} lvl={"h1"} {accentcolor} />
 {/snippet}
 
-{#snippet sec_content_i()}
-  {#each ss[0].subsets as sub}
-    <InfoClusterBlock blocks={blocks} accentcolor={pagecolor} htxtbox={subhtxtbox} />
+{#snippet sec_content_a()}
+  {#each sklset_a.subsets as sub}
+    <InfoClusterBlock blocks={blocks} {accentcolor} htxtbox={subhtxtbox} />
 
     {#snippet subhtxtbox()}
-        <Heading htxt={sub.subsetname} lvl={"h2"}
-            accentcolor={pagecolor}
+        <Heading htxt={sub.name} lvl={"h2"} {accentcolor}
             iconkey={sub.iconkey}
             showiconpane={true}
         />
@@ -121,28 +110,26 @@
 
     {#snippet blocks()}
       {#each sub.skills as skl}
-        <NestedInfoBlock blocks={ssblocks} accentcolor={pagecolor} htxtbox={subskillhtxtbox} />
+        <NestedInfoBlock blocks={ssblocks} {accentcolor} htxtbox={subskillhtxtbox} />
 
         {#snippet subskillhtxtbox()}
-            <Heading htxt={skl.name} lvl={"h3"}
-                accentcolor={pagecolor}
-                iconkey={skl.iconkey}
+            <Heading htxt={skl.name} lvl={"h3"} {accentcolor}
+                iconkey={skl.meta.iconkey}
                 showiconpane={true}
             />
         {/snippet}
         
         {#snippet ssblocks()}
-            <BulletTxt txt={skl.details} bullet={"deltaarrow"} bulletcolor={pagecolor} />
+            <BulletTxt txt={skl.details} bullet={"deltaarrow"} bulletcolor={accentcolor} />
             
-          {#if skl.topickeys.length > 0}
-            <AsideBlock blocks={tags} labeltxt={"Referenced Technology"}
-                accentcolor={pagecolor}
+          {#if skl.meta.topickeys.length > 0}
+            <AsideBlock blocks={tags} labeltxt={"Referenced Technology"} {accentcolor}
                 labeliconkey={"info"} 
             />
           {/if}
 
             {#snippet tags()}
-              {#each skl.topickeys as key}
+              {#each skl.meta.topickeys as key}
                 <TopicTag keyword={key} />
               {/each}
             {/snippet}
@@ -153,38 +140,36 @@
 {/snippet}
 
 
-<!--$ Section 2 ------------------------------------------------------------------>
-{#snippet sec_head_ii()}
-    <Heading htxt={ss[1].skillset_name} lvl={"h1"} accentcolor={pagecolor} />
+<!--) Section B (Databases) ------------------------------------------------------------------>
+{#snippet sec_head_b()}
+    <Heading htxt={sklset_b.name} lvl={"h1"} {accentcolor} />
 {/snippet}
 
-{#snippet sec_content_ii()}
-    <InfoClusterBlock blocks={blocks} accentcolor={pagecolor} />
+{#snippet sec_content_b()}
+    <InfoClusterBlock blocks={blocks} {accentcolor} />
 
     {#snippet blocks()}
-      {#each ss[1].skills as s}
-        <NestedInfoBlock blocks={blocks} accentcolor={pagecolor} htxtbox={htxtbox} />
+      {#each sklset_b.skills as s}
+        <NestedInfoBlock blocks={blocks} {accentcolor} htxtbox={htxtbox} />
 
         {#snippet htxtbox()}
-            <Heading htxt={s.name} lvl={"h3"}
-                accentcolor={pagecolor}
-                iconkey={s.iconkey}
+            <Heading htxt={s.name} lvl={"h3"} {accentcolor}
+                iconkey={s.meta.iconkey}
                 showiconpane={true}
             />
         {/snippet}
         
         {#snippet blocks()}
-            <BulletTxt txt={s.details} bullet={"deltaarrow"} bulletcolor={pagecolor} />
+            <BulletTxt txt={s.details} bullet={"deltaarrow"} bulletcolor={accentcolor} />
             
-          {#if s.topickeys.length > 0}
-            <AsideBlock blocks={tags} labeltxt={"Referenced Technology"}
-                accentcolor={pagecolor}
+          {#if s.meta.topickeys.length > 0}
+            <AsideBlock blocks={tags} labeltxt={"Referenced Technology"} {accentcolor}
                 labeliconkey={"info"} 
             />
           {/if}
 
             {#snippet tags()}
-              {#each s.topickeys as key} <TopicTag keyword={key} /> {/each}
+              {#each s.meta.topickeys as key} <TopicTag keyword={key} /> {/each}
             {/snippet}
         {/snippet}
       {/each}
@@ -192,38 +177,36 @@
 {/snippet}
 
 
-<!--$ Section 3 ------------------------------------------------------------------>
-{#snippet sec_head_iii()}
-    <Heading htxt={ss[2].skillset_name} lvl={"h1"} accentcolor={pagecolor} />
+<!--) Section C (SysAdmin) ------------------------------------------------------------------>
+{#snippet sec_head_c()}
+    <Heading htxt={sklset_c.name} lvl={"h1"} {accentcolor} />
 {/snippet}
 
-{#snippet sec_content_iii()}
-    <InfoClusterBlock blocks={blocks} accentcolor={pagecolor} />
+{#snippet sec_content_c()}
+    <InfoClusterBlock blocks={blocks} {accentcolor} />
 
     {#snippet blocks()}
-      {#each ss[2].skills as s}
-        <NestedInfoBlock blocks={blocks} accentcolor={pagecolor} htxtbox={htxtbox} />
+      {#each sklset_c.skills as s}
+        <NestedInfoBlock blocks={blocks} {accentcolor} htxtbox={htxtbox} />
 
         {#snippet htxtbox()}
-            <Heading htxt={s.name} lvl={"h3"}
-                accentcolor={pagecolor}
-                iconkey={s.iconkey}
+            <Heading htxt={s.name} lvl={"h3"} {accentcolor}
+                iconkey={s.meta.iconkey}
                 showiconpane={true}
             />
         {/snippet}
         
         {#snippet blocks()}
-            <BulletTxt txt={s.details} bullet={"deltaarrow"} bulletcolor={pagecolor} />
+            <BulletTxt txt={s.details} bullet={"deltaarrow"} bulletcolor={accentcolor} />
             
-          {#if s.topickeys.length > 0}
-            <AsideBlock blocks={tags} labeltxt={"Referenced Technology"}
-                accentcolor={pagecolor}
+          {#if s.meta.topickeys.length > 0}
+            <AsideBlock blocks={tags} labeltxt={"Referenced Technology"} {accentcolor}
                 labeliconkey={"info"} 
             />
           {/if}
 
             {#snippet tags()}
-              {#each s.topickeys as key} <TopicTag keyword={key} /> {/each}
+              {#each s.meta.topickeys as key} <TopicTag keyword={key} /> {/each}
             {/snippet}
         {/snippet}
       {/each}
@@ -231,65 +214,36 @@
 {/snippet}
 
 
-<!--$ Section 4 ------------------------------------------------------------------>
-{#snippet sec_head_iv()}
-    <Heading htxt={ss[3].skillset_name} lvl={"h1"} accentcolor={pagecolor} />
+<!--) Section D (Network) ------------------------------------------------------------------>
+{#snippet sec_head_d()}
+    <Heading htxt={sklset_d.name} lvl={"h1"} {accentcolor} />
 {/snippet}
 
-{#snippet sec_content_iv()}
-    <InfoBlock blocks={blocks} accentcolor={pagecolor} />
+{#snippet sec_content_d()}
+    <InfoClusterBlock blocks={blocks} {accentcolor} />
 
     {#snippet blocks()}
-      {#each ss[3].skills as s}
-        <BulletTxt txt={s.details} bullet={"deltaarrow"} bulletcolor={pagecolor} />
+      {#each sklset_d.skills as s}
+        <NestedInfoBlock blocks={blocks} {accentcolor} htxtbox={htxtbox} />
+
+        {#snippet htxtbox()}
+            <Heading htxt={s.name} lvl={"h3"} {accentcolor}
+                iconkey={s.meta.iconkey}
+                showiconpane={true}
+            />
+        {/snippet}
         
-          {#if s.topickeys.length > 0}
-            <AsideBlock blocks={tags} labeltxt={"Referenced Technology"}
-                accentcolor={pagecolor}
-                labeliconkey={"info"} 
-            />
-          {/if}
-
-        {#snippet tags()}
-          {#each s.topickeys as key} <TopicTag keyword={key} /> {/each}
-        {/snippet}
-      {/each}
-    {/snippet}
-{/snippet}
-
-
-<!--$ Section 5 ------------------------------------------------------------------>
-{#snippet sec_head_v()}
-    <Heading htxt={ss[4].skillset_name} lvl={"h1"} accentcolor={pagecolor} />
-{/snippet}
-
-{#snippet sec_content_v()}
-    <InfoClusterBlock blocks={blocks} accentcolor={pagecolor} />
-
-    {#snippet blocks()}
-      {#each ss[4].skills as s}
-        <NestedInfoBlock blocks={blocks} accentcolor={pagecolor} htxtbox={htxtbox} />
-
-        {#snippet htxtbox()}
-            <Heading htxt={s.name} lvl={"h3"}
-                accentcolor={pagecolor}
-                iconkey={s.iconkey}
-                showiconpane={true}
-            />
-        {/snippet}
-
         {#snippet blocks()}
-            <BulletTxt txt={s.details} bullet={"deltaarrow"} bulletcolor={pagecolor} />
+            <BulletTxt txt={s.details} bullet={"deltaarrow"} bulletcolor={accentcolor} />
             
-          {#if s.topickeys.length > 0}
-            <AsideBlock blocks={tags} labeltxt={"Referenced Technology"}
-                accentcolor={pagecolor}
+          {#if s.meta.topickeys.length > 0}
+            <AsideBlock blocks={tags} labeltxt={"Referenced Technology"} {accentcolor}
                 labeliconkey={"info"} 
             />
           {/if}
 
             {#snippet tags()}
-              {#each s.topickeys as key}<TopicTag keyword={key} />{/each}
+              {#each s.meta.topickeys as key} <TopicTag keyword={key} /> {/each}
             {/snippet}
         {/snippet}
       {/each}
@@ -297,38 +251,36 @@
 {/snippet}
 
 
-<!--$ Section 6 ------------------------------------------------------------------>
-{#snippet sec_head_vi()}
-    <Heading htxt={ss[5].skillset_name} lvl={"h1"} accentcolor={pagecolor} />
+<!--) Section E (InfoSec) ------------------------------------------------------------------>
+{#snippet sec_head_e()}
+    <Heading htxt={sklset_e.name} lvl={"h1"} {accentcolor} />
 {/snippet}
 
-{#snippet sec_content_vi()}
-    <InfoClusterBlock blocks={blocks} accentcolor={pagecolor} />
+{#snippet sec_content_e()}
+    <InfoClusterBlock blocks={blocks} {accentcolor} />
 
     {#snippet blocks()}
-      {#each ss[5].skills as s}
-        <NestedInfoBlock blocks={blocks} accentcolor={pagecolor} htxtbox={htxtbox} />
+      {#each sklset_e.skills as s}
+        <NestedInfoBlock blocks={blocks} {accentcolor} htxtbox={htxtbox} />
 
         {#snippet htxtbox()}
-            <Heading htxt={s.name} lvl={"h3"}
-                accentcolor={pagecolor}
-                iconkey={s.iconkey}
+            <Heading htxt={s.name} lvl={"h3"} {accentcolor}
+                iconkey={s.meta.iconkey}
                 showiconpane={true}
             />
         {/snippet}
 
         {#snippet blocks()}
-            <BulletTxt txt={s.details} bullet={"deltaarrow"} bulletcolor={pagecolor} />
-
-          {#if s.topickeys.length > 0}
-            <AsideBlock blocks={tags} labeltxt={"Referenced Technology"}
-                accentcolor={pagecolor}
+            <BulletTxt txt={s.details} bullet={"deltaarrow"} bulletcolor={accentcolor} />
+            
+          {#if s.meta.topickeys.length > 0}
+            <AsideBlock blocks={tags} labeltxt={"Referenced Technology"} {accentcolor}
                 labeliconkey={"info"} 
             />
           {/if}
 
             {#snippet tags()}
-              {#each s.topickeys as key}<TopicTag keyword={key} />{/each}
+              {#each s.meta.topickeys as key}<TopicTag keyword={key} />{/each}
             {/snippet}
         {/snippet}
       {/each}
@@ -336,43 +288,84 @@
 {/snippet}
 
 
-<!--$ Section 7 ------------------------------------------------------------------>
-{#snippet sec_head_vii()}
-    <Heading htxt={ss[6].skillset_name} lvl={"h1"} accentcolor={pagecolor} />
+<!--) Section F (ProjMgmt) ---------------------------------------------------------------->
+{#snippet sec_head_f()}
+    <Heading htxt={sklset_f.name} lvl={"h1"} {accentcolor} />
 {/snippet}
 
-{#snippet sec_content_vii()}
-  <InfoClusterBlock blocks={blocks} accentcolor={pagecolor} />
+{#snippet sec_content_f()}
+    <InfoClusterBlock blocks={blocks} {accentcolor} />
 
     {#snippet blocks()}
-      {#each ss[6].skills as s}
-        <NestedInfoBlock blocks={blocks} accentcolor={pagecolor} htxtbox={htxtbox} />
+      {#each sklset_f.skills as s}
+        <NestedInfoBlock blocks={blocks} {accentcolor} htxtbox={htxtbox} />
 
         {#snippet htxtbox()}
-            <Heading htxt={s.name} lvl={"h3"}
-                accentcolor={pagecolor}
-                iconkey={s.iconkey}
+            <Heading htxt={s.name} lvl={"h3"} {accentcolor}
+                iconkey={s.meta.iconkey}
                 showiconpane={true}
             />
         {/snippet}
 
         {#snippet blocks()}
-            <BulletTxt txt={s.details} bullet={"deltaarrow"} bulletcolor={pagecolor} />
+            <BulletTxt txt={s.details} bullet={"deltaarrow"} bulletcolor={accentcolor} />
 
-          {#if s.topickeys.length > 0}
-            <AsideBlock blocks={tags} labeltxt={"Referenced Technology"}
-                accentcolor={pagecolor}
+          {#if s.meta.topickeys.length > 0}
+            <AsideBlock blocks={tags} labeltxt={"Referenced Technology"} {accentcolor}
                 labeliconkey={"info"} 
             />
           {/if}
 
             {#snippet tags()}
-              {#each s.topickeys as key}<TopicTag keyword={key} />{/each}
+              {#each s.meta.topickeys as key}<TopicTag keyword={key} />{/each}
             {/snippet}
         {/snippet}
       {/each}
     {/snippet}
 {/snippet}
+
+
+<!--) Section G (Design) ------------------------------------------------------------------>
+{#snippet sec_head_g()}
+    <Heading htxt={sklset_g.name} lvl={"h1"} {accentcolor} />
+{/snippet}
+
+{#snippet sec_content_g()}
+    
+    <InfoClusterBlock blocks={blocks} {accentcolor} />
+    <!-- <InfoBlock blocks={blocks} {accentcolor} /> -->
+
+    {#snippet blocks()}
+        {#each sklset_g.skills as s}
+            <NestedInfoBlock htxtbox={htxtbox} blocks={blocks} {accentcolor} />
+    
+            {#snippet htxtbox()}
+                <Heading htxt={s.name} lvl={"h3"} {accentcolor}
+                    iconkey={s.meta.iconkey}
+                    showiconpane={true}
+                />
+            {/snippet}
+        
+            {#snippet blocks()}
+                <BulletTxt txt={s.details} bullet={"deltaarrow"} bulletcolor={accentcolor} />
+        
+                {#if s.meta.topickeys.length > 0}
+                <AsideBlock blocks={tags} labeltxt={"Referenced Technology"} {accentcolor}
+                    labeliconkey={"info"} 
+                />
+                {/if}
+        
+                {#snippet tags()}
+                    {#each s.meta.topickeys as key}<TopicTag keyword={key} />{/each}
+                {/snippet}
+            {/snippet}
+        {/each}
+    
+    {/snippet}
+
+    
+{/snippet}
+
 
 
 <style>

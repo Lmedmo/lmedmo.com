@@ -5,7 +5,7 @@
         showFx = false, 
         color = "i", 
         size = 1024, 
-        lighten = false 
+        //lighten = false 
     }:
     {
         kind: "full" | "cap" | "turn",
@@ -13,7 +13,7 @@
         showFx: boolean,
         color: string,
         size: number,
-        lighten?: boolean
+        //lighten?: boolean
     } = $props();
 
     const INIT_COLOR: string = "#000000"; //) <-- Define here

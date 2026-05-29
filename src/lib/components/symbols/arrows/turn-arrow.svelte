@@ -8,6 +8,7 @@
     } = $props();
 
     let color = $derived(accentcolor);
+    
     let { deg, svg }: { deg: number, svg: number } = $derived.by(() => {
         switch (orientation) {
             case "s2e":

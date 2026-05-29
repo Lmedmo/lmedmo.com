@@ -1,6 +1,6 @@
 <script lang="ts">
     import { Tdiv } from "$lib/components";
-    import { to_style } from "$lib/config";
+    import { to_txtstyle } from "$lib/config";
     import type { TextBlockCfgTemp } from "$lib/config";
 
     let { 
@@ -17,7 +17,7 @@
         accentcolor?: string
     } = $props();
 
-    let style = $derived(to_style(stylecfg));
+    let style = $derived(to_txtstyle(stylecfg));
 </script>
 
 

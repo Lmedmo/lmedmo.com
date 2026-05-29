@@ -18,15 +18,12 @@
         </div>
         <div class="description">
             <p>Page should not be accessed. Page configured for routing (redirects=true), but was unable to redirect to a specified default sub-page or nested route.</p>
-            <!-- <p> -->
-                <!-- Page identifier unspecified or cannot be determined ~ Verify that page and routing condition(s) exist and can be reached. -->
-            <!-- </p> -->
             <p>
                 [value]: 'page.id' = {ps.id}
                 [value]: 'page.url' = {ps.url}
                 [value]: 'page.redirects' = {ps.redirects}
                 [value]: 'page.name' = {ps.name}
-                [value]: 'page.icon' = {ps.icons}
+                [value]: 'page.icon' = {ps.iconset}
                 [value]: 'page.childOf' = {ps.parent}
             </p>                    
         </div>

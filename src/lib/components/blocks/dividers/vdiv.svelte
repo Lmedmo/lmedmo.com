@@ -8,7 +8,6 @@
         rightpad = 10,
         translucent = false,
         showfx = true
-        //style = "solid",
     }: {
         color: string,
         width: 1 | 2 | 3,
@@ -18,7 +17,6 @@
         rightpad?: number,
         translucent?: boolean,
         showfx?: boolean
-        //style: "solid" | "dashed" | "dotted",
     } = $props();
 
     let boxstyle = $derived(`padding: ${toppad}px ${rightpad}px ${botpad}px ${leftpad}px;`);

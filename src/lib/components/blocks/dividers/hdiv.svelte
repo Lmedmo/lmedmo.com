@@ -4,7 +4,6 @@
         vertpad = 10,
         horzpad = 2,
         color,
-        //style = "solid",
         translucent = false,
         showfx = true
     }: {
@@ -12,7 +11,6 @@
         vertpad?: number,
         horzpad?: number,
         color: string,
-        //style: "solid" | "dashed" | "dotted",
         translucent?: boolean,
         showfx?: boolean
     } = $props();

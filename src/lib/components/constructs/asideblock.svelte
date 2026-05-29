@@ -15,13 +15,14 @@
     } = $props();
 
     let color = $derived(accentcolor);
+    let iconkey = $derived(labeliconkey ? labeliconkey : "info");
 
     let bordercolor = $derived(`hsl(from ${accentcolor} h calc(s - 50) calc(l + 1))`);
     let labelcolor = $derived(`hsl(from ${accentcolor} calc(h - 2) calc(s - 35) 75%)`);
 
     let cornerstyle: string = `border-radius: 14px; corner-shape: squircle;`;
 
-    let panestyle: string = $derived(
+    let panefill: string = $derived(
        `${cornerstyle}   
         background:
             linear-gradient(0deg, rgba(255, 255, 255, 0.80) 0%, rgba(255, 255, 255, 0.80) 100%),
@@ -29,11 +30,11 @@
         background-blend-mode: hard-light, normal;`
     );
 
-    let borderstyle: string = $derived(
+    let dashborder: string = $derived(
        `border: 2px dashed ${bordercolor}; ${cornerstyle}`
     );
 
-    let labelstyle: string = $derived(
+    let labelbg: string = $derived(
        `background: ${labelcolor};`
     );
 
@@ -41,11 +42,10 @@
 
 
 <div class="asideblock">
-    <div class="asidepane" style={panestyle}>
-        <div class="dashoutlinebox" style={borderstyle}>
-            <div class="labeltxtbox" style={labelstyle}>
-                <Heading htxt={labeltxt} lvl={"h4"} accentcolor={color}
-                    iconkey={labeliconkey}
+    <div class="asidepane" style={panefill}>
+        <div class="dashoutlinebox" style={dashborder}>
+            <div class="labeltxtbox" style={labelbg}>
+                <Heading htxt={labeltxt} lvl={"h4"} accentcolor={color} {iconkey}
                     showiconpane={false} 
                     eolchar={"arrow"}
                 />

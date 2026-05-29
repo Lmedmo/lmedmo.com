@@ -1,27 +1,26 @@
 <script lang="ts">
     import type { TextBlockCfgTemp } from "$lib/config";
-    import { to_style } from "$lib/config";
+    import { to_txtstyle } from "$lib/config";
 
     let { txtarr }: { txtarr: string[] } = $props();
     
     let last: number = $derived(txtarr.length - 1);
 
-    let style: string = $derived.by(() => {
-        let cfg: TextBlockCfgTemp = {
-            font: "Red-Hat-Mono",
-            lvl: "none",
-            size: 15,
-            wght: 500,
-            polychromatic: false,
-            color: "#A0A0A0",
-            fontstyle: "italic",
-            letspace: -0.15,
-            txtalign: "left",
-            shdwstyle: "1px 1px 3px rgba(32, 32, 32, 0.20)",
-            fxstyle: "font-variant-numeric: stacked-fractions; font-feature-settings: 'ss01' on;",
-        }
-        return to_style(cfg);
-    });
+    let cfg: TextBlockCfgTemp = {
+        font: "Red-Hat-Mono",
+        lvl: "none",
+        size: 15,
+        wght: 500,
+        // polychromatic: false,
+        color: "#A0A0A0",
+        fontstyle: "italic",
+        letspace: -0.15,
+        txtalign: "left",
+        shdwstyle: "1px 1px 3px rgba(32, 32, 32, 0.20)",
+        fxstyle: "font-variant-numeric: stacked-fractions; font-feature-settings: 'ss01' on;"
+    }
+
+    let style: string = $derived(to_txtstyle(cfg));
 </script>
 
 
@@ -66,7 +65,6 @@
     }
     .pathtxt {
         display: inline-flex;
-        /* padding-right: 2px; */
     }
     .wackbox {
         display: flex;
@@ -75,13 +73,6 @@
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        /* display: flex;
-        width: 8px;
-        padding: 1px 0;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        align-self: stretch; */
     }
     svg {
         width: 10px;

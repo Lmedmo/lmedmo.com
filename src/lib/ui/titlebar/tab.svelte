@@ -4,17 +4,17 @@
     import { Iconblock, Txt } from "$lib/components";
 
     let { 
-        tabPage,
-        currentPage
+        tabpagecfg,
+        activpgcfg
     }: { 
-        tabPage: AppPageCfgTemp,
-        currentPage: AppPageCfgTemp
+        tabpagecfg: AppPageCfgTemp,
+        activpgcfg: AppPageCfgTemp
     } = $props();
 
-    let tabicon: AppIconTemp = $derived(tabPage.icons.tabicon);
-    let color_main = $derived(currentPage.colors.main);
-    let color_gradL = $derived(currentPage.colors.tabGradL);
-    let color_gradD = $derived(currentPage.colors.tabGradD);
+    let tabicon: AppIconTemp = $derived(tabpagecfg.iconset.tab);
+    let color_main = $derived(activpgcfg.colors.main);
+    let color_gradL = $derived(activpgcfg.colors.tabGradL);
+    let color_gradD = $derived(activpgcfg.colors.tabGradD);
 
     let selStyle = $derived(`
         cursor: default;
@@ -29,10 +29,10 @@
     `);
 
     let tabUrl = $derived.by(() => {
-        if (tabPage.redirects) {
+        if (tabpagecfg.redirects) {
             let rtps = AppConfig.rt_pages;
 
-            let rtp = rtps.find((rtpg) => rtpg.page_id === tabPage.id);
+            let rtp = rtps.find((rtpg) => rtpg.page_id === tabpagecfg.id);
 
             if (typeof(rtp) !== 'undefined') {
                 let destination = AppConfig.pages.find((pg) => pg.id === rtp.default_redirect_page_id);
@@ -43,8 +43,8 @@
                 }
             }
         } else {
-            console.log(`Tab page '${tabPage.name}' (${tabPage.url}) does not redirect`);
-            return tabPage.url
+            console.log(`Tab page '${tabpagecfg.name}' (${tabpagecfg.url}) does not redirect`);
+            return tabpagecfg.url
         }
     });
 
@@ -64,20 +64,21 @@
 
     function onclick() {
         // hovered = false;
-        setPage(tabPage);
+        //setPage(tabpagecfg);
+        console.log(`test click`);
 	}
 </script>
 
 
-{#if (isSelected(tabPage, currentPage))}
+{#if (isSelected(tabpagecfg, activpgcfg))}
     <a class="tab" href={tabUrl} style={selStyle}>
         <Iconblock icon={tabicon} style={"tab"} showpane={false} />
-        <Txt txt={tabPage.name} txtstylecfg={txtstyle} />
+        <Txt txt={tabpagecfg.name} txtstylecfg={txtstyle} />
     </a>
 {:else}
     <a class="tab" href={tabUrl} onclick={onclick} style={normalStyle}>
         <Iconblock icon={tabicon} style={"tab"} showpane={false} />
-        <Txt txt={tabPage.name} txtstylecfg={txtstyle} />
+        <Txt txt={tabpagecfg.name} txtstylecfg={txtstyle} />
     </a>
 {/if}
    
