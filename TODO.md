@@ -9,7 +9,6 @@
 * [ ] Push initial commit to '/icons' github repository
 * [ ] Fix/consolidate directories on git01
 
-
 ## Bugs & Fixes
 
 * [ ] Titlebar:
@@ -23,17 +22,11 @@
 * [ ] NestedKVP: Adjust font 'wght' and arrow sizes
 * [ ] Sidebar:
   * [ ] Fix 'jiggle' on hoverstate
-  * [ ] Add selectState indicators to sidebar buttons
-* [ ] MobileActionBar:
-  * [ ] fix position of centergroup when settings drawer open
-  * [ ] buttons not navigating
-  * [ ] Add selectState indicators to mobileActionBar buttons
 * [ ] Fix icons:
   * [ ] ssms
   * [ ] dbeaver
   * [ ] surrealdb
   * [ ] containrz
-
 
 ## Features
 
@@ -51,7 +44,6 @@
   * [ ] generating gradients
   * [ ] ...
 * [ ] Dark mode
-
 
 ## Assets
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { blur, fly } from "svelte/transition";
     import type { AppPageCfgTemp } from "$lib/config";
     import MenuButton from "./sidebar-button.svelte";
 
@@ -40,8 +41,8 @@
 </script>
 
 
-<div class="sidebarnav" {style}>
-    <div class="buttonbar">
+<div class="sidebarnav" {style} transition:fly={{ x: -100, duration: 100 }} >
+    <div class="buttonbar" transition:blur={{ duration: 50 }}>
       {#each pages as pg}
         <MenuButton linkpagecfg={pg} {activepagecfg} />
       {/each}
@@ -60,18 +61,17 @@
     }
     .buttonbar {
         display: flex;
-        box-sizing: border-box;
         flex-direction: column;
         justify-content: center;
-        align-items: flex-start;
         padding: 10px 5px;
+        align-items: flex-start;
         gap: 30px;
-        border-radius: 15px;
-        background: rgba(80, 80, 80, 0.90);
-        box-shadow: 
-            -2px -2px 3px 0 rgba(0, 0, 0, 0.16) inset,
-            2px 2px 3px 0 rgba(255, 255, 255, 0.30) inset,
-            3px 4px 4px 0 rgba(0, 0, 0, 0.25);
-        backdrop-filter: blur(2.5px);
+        border-radius: 18px;
+        background: rgba(208, 208, 208, 0.60);
+        box-shadow:
+            -3px -3px 4px 0 rgba(255, 255, 255, 0.40) inset,
+            3px 2px 4px 0 rgba(255, 255, 255, 0.55) inset,
+            5px 6px 15px 0 rgba(0, 0, 0, 0.25);
+        backdrop-filter: blur(5px);
     }
 </style>

@@ -89,37 +89,57 @@ export function geticonstyle(opt: AppIconStyleOpt, usepaneshd: boolean): AppIcon
     let xy: number, br: number, shd: string;
 
     switch (opt) {
-        case "phdr": xy = 96; br = 18.28; shd = "5.152px 5.152px 19.318px 0 rgba(0, 0, 0, 0.15)"; break;
-        case "cnav": { xy = 96; br = 18.28; shd = "none";
+        case "phdr": {
+            xy = 96; br = 18.28; shd = "5.152px 5.152px 19.318px 0 rgba(0, 0, 0, 0.15)"; break;
+        }
+        case "cnav": { 
+            xy = 96; br = 18.28; shd = "none";
             // shd = "5.152px 5.152px 19.318px 0 rgba(0, 0, 0, 0.15)";
             break;
         }
-        case "h1": { xy = 75; br = 14.28;
+        case "h1": { 
+            xy = 75; br = 14.28;
             shd = (usepaneshd) ? "1.172px 1.172px 2.344px 0 rgba(37, 37, 37, 0.20)" : "5.152px 5.152px 19.318px 0 rgba(0, 0, 0, 0.15)";
             break;
         }
-        case "h2": { xy = 64; br = 12.19;
+        case "h2": { 
+            xy = 64; br = 12.19;
             shd = (usepaneshd) ? "1px 1px 2px 0 rgba(37, 37, 37, 0.20)" : "5.152px 5.152px 19.318px 0 rgba(0, 0, 0, 0.15)";
             break;
         }
-        case "alt_h1": { xy = 58; br = 0; shd = "none";
+        case "alt_h1": { 
+            xy = 58; br = 0; shd = "none";
             // shd = "1.5px 1.5px 3px 0 rgba(37, 37, 37, 0.35)";
             break;
         }
-        case "h3": { xy = 46; br = 8.76;
+        case "h3": { 
+            xy = 46; br = 8.76;
             shd = (usepaneshd) ? "0.5px 0.5px 1.5px 0 rgba(37, 37, 37, 0.20)" : "4px 4px 15px 0 rgba(0, 0, 0, 0.15)";
             break;
         }
-        case "side": xy = 42; br = 8; shd = "1px 1px 3px 0 rgba(37, 37, 37, 0.25)"; break;
-        case "mobl": xy = 42; br = 0; shd = "none"; break;
-        case "tbar": { xy = 42; br = 0; shd = "none";
+        case "side": {
+            xy = 42; br = 8; shd = "1px 1px 3px 0 rgba(37, 37, 37, 0.25)"; break;
+        }
+        case "mobl": { xy = 42; br = 0; shd = "none"; break; }
+        case "tbar": { 
+            xy = 42; br = 0; shd = "none";
             // shd = "box-shadow: 0.25px 0.75px 1px 0 rgba(37, 37, 37, 0.20);";
             break;
         }
-        case "hbtn": xy = 40; br = 0; shd = "0.25px 0.75px 1px 0 rgba(37, 37, 37, 0.20)"; break;
-        case "h4": xy = 26; br = 7.57; shd = "0.586px 0.586px 1.758px 0 rgba(61, 61, 61, 0.15)"; break;
-        case "btn": xy = 22; br = 0; shd = "0.9px 0.6px 1.5px 0 rgba(48, 48, 48, 0.30)"; break;
-        case "tag": xy = 22; br = 4.19; shd = "0.6px 0.4px 2px 0 rgba(32, 32, 32, 0.20)"; break;
+        case "hbtn": {
+            xy = 40; br = 0; shd = "0.25px 0.75px 1px 0 rgba(37, 37, 37, 0.20)"; break;
+        }
+        case "h4": {
+            xy = 26; br = 7.57;
+            shd = "0.586px 0.586px 1.758px 0 rgba(61, 61, 61, 0.15)";
+            break;
+        }
+        case "btn": {
+            xy = 22; br = 0; shd = "0.9px 0.6px 1.5px 0 rgba(48, 48, 48, 0.30)"; break;
+        }
+        case "tag": { 
+            xy = 22; br = 4.19; shd = "0.6px 0.4px 2px 0 rgba(32, 32, 32, 0.20)"; break;
+        }
         case "tab": { xy = 20; br = 0; shd = "none";
             // shd = "0.9px 0.7px 1px 0 rgba(32, 32, 32, 0.35)";
             break;

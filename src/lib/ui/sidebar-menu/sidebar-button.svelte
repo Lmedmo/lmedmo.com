@@ -16,6 +16,7 @@
     let color = $derived(linkpagecfg.colors.main);
 
     let isActive = $derived(linkpagecfg.id === activepagecfg.id);
+    let indicatorcolor = $derived(isActive ? `background: ${color}` : "background: transparent");
 
     // let style = $derived(`
     //     background: ${color};
@@ -32,23 +33,15 @@
             <Iconblock icon={icon} style={"side"} showpane={false} />
         </div>
 
-        <!-- {#if isExpanded}
-            <div class="label">{txt}</div>
-        {/if} -->
-
-        <!-- <div class="indicatorbox">
-            <div class="indicator" style={style}></div>
-        </div> -->
+        <div class="indicatorbox">
+            <div class="indicator" style={indicatorcolor}></div>
+        </div>
     </a>
 {:else}
     <a class="menubutton" href={link} >
         <div class="iconbox" id="normal">
             <Iconblock icon={icon} style={"side"} showpane={false} />
         </div>
-
-        <!-- {#if isExpanded}
-            <div class="label">{txt}</div>
-        {/if} -->
     </a>
 {/if}
 
@@ -56,17 +49,17 @@
 <style>
     .menubutton {
         display: flex;
-        padding: 5px;
-        justify-content: center;
+        box-sizing: border-box;
+        padding: 5px 0 5px 5px;
         align-items: center;
-        background-color: transparent;
-        gap: 7px;
+        gap: 3px;
+        align-self: stretch;
+        border-radius: 13px;
     }
     .menubutton:hover {
-        border-radius: 13px;
-        border: 1px solid rgba(119, 119, 119, 0.20);
-        background: rgba(208, 208, 208, 0.50);
-        box-shadow: 2px 2px 5px 0 rgba(53, 53, 53, 0.20);
+        border: 1px solid #FFF;
+        background: rgba(255, 255, 255, 0.20);
+        box-shadow: 2px 2px 6px 0 rgba(37, 37, 37, 0.25);
     }
     .iconbox {
         display: flex;
@@ -74,19 +67,26 @@
         justify-content: center;
         align-items: center;
     }
-    /* .indicatorbox {
+    .indicatorbox {
         display: flex;
-        padding: 8px 0;
+        width: 2px;
+        padding: 6px 0;
         align-items: center;
         align-self: stretch;
     }
     .indicator {
         display: flex;
-        width: 3px;
-        
+        width: 2px;
         flex-direction: column;
-        align-items: flex-start;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
         align-self: stretch;
         border-radius: 1.5px;
-    } */
+        background: #0080FF;
+        /* box-shadow: 
+            0.5px 0.5px 2px 0 rgba(240, 240, 240, 0.35) inset,
+            -0.5px -0.5px 2px 0 rgba(17, 17, 17, 0.35) inset,
+            0 0 5px 1px rgba(48, 48, 48, 0.35); */
+    }
 </style>

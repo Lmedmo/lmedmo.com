@@ -1,19 +1,8 @@
-import type { AppPageIconSet } from '$lib/config';
+import type { AppPageIconSet, AppPageColorSet } from '$lib/config';
 import { AppConfig } from '$lib/config';
 
 
 //$ Models ------------------------------------------------------- */
-export interface AppPageColorSet {
-    main: string;
-    frameGradL: string;
-    frameGradD: string;
-    tabGradL: string;
-    tabGradD: string;
-    frameStroke: string;
-    frameShad: string;
-    txtcolor: string;
-}
-
 export interface AppPageCfgTemp {
     id: number;
     url: string;
@@ -109,6 +98,7 @@ export function isSelected(tabpage: AppPageCfgTemp, statepage: AppPageCfgTemp ):
     return false;
 }
 
+//~ Used in Titlebar
 export function getPageByUrl(url: string): AppPageCfgTemp {
     console.log("[fn]: getPageByUrl, [arg]: 'url' = ", url);
 

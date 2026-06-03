@@ -1,34 +1,35 @@
 <script lang="ts">
-    import type { AppIconTemp, SidebarDisplayOpt } from '$lib/config';
-    import { IconButton } from '$lib/components';
-    import { MAB_HOME, MAB_SIDEBAR, MAB_RESUME, MAB_SETTINGS, LIGHTMODE_ICON, DARKMODE_ICON } from '$lib/config';
+    import type { AppPageCfgTemp, AppIconTemp, SidebarDisplayOpt } from '$lib/config';
+    import { slide } from 'svelte/transition';
+    import { 
+        MAB_HOME, MAB_SIDEBAR, MAB_RESUME, MAB_SETTINGS, LIGHTMODE_ICON, DARKMODE_ICON
+    } from '$lib/config';
+    import ActionbarButton from './actionbarbutton.svelte';
+    import MuiNavButton from './navbutton.svelte';
 
     let {
+        currentpage,
         sidebardisplay,
         sidebartoggle = $bindable(false)
     }: {
+        currentpage: AppPageCfgTemp;
         sidebardisplay: SidebarDisplayOpt;
         sidebartoggle: boolean // appconfig: AppConfigTemp
     } = $props();
 
+    let activepagecfg: AppPageCfgTemp = $derived(currentpage);
+    let url = $derived(activepagecfg.url);
+    let color = $derived(activepagecfg.colors.main);
+
+    let homebtnstate: boolean = $derived(activepagecfg.url === "/");
+    let aboutbtnstate: boolean = $derived(!homebtnstate);
     let draweropen: boolean = $state(false);
     let lightmode: boolean = $state(true);
     let darkmode: boolean = $derived(!lightmode);
 
-    let buttonbxstyle = $derived(`
-        padding: 10px;
-        border-radius: 16px;
-        background: rgba(80, 80, 80, 0.90);
-        box-shadow:
-            2px 2px 3px 0 rgba(255, 255, 255, 0.30) inset,
-            -2px -2px 3px 0 rgba(0, 0, 0, 0.16) inset,
-            3px 4px 4px 0 rgba(0, 0, 0, 0.25);
-        backdrop-filter: blur(2.5px);
-    `);
-
     let sidebaricon: AppIconTemp = MAB_SIDEBAR;
     let homeicon: AppIconTemp = MAB_HOME;
-    let resumeicon: AppIconTemp = MAB_RESUME;
+    let abouticon: AppIconTemp = MAB_RESUME;
     let settingsicon: AppIconTemp = MAB_SETTINGS;
     let lightmodeicon: AppIconTemp = LIGHTMODE_ICON;
     let darkmodeicon: AppIconTemp = DARKMODE_ICON;
@@ -39,33 +40,28 @@
     <div class="contentbox">
       <!--% Left Corner -->
       {#if sidebardisplay !== "none"}
-        <div class="buttonbox" style={buttonbxstyle}>
-            <IconButton action={"flipto"} btnstyle={"mobl"} href="" bind:selected={sidebartoggle} icon={sidebaricon} iconstyle={"mobl"}/>
+        <div class="buttonbox">
+            <ActionbarButton bind:selected={sidebartoggle} icon={sidebaricon} iconstyleopt={'mobl'} {color} />
         </div>
       {/if}
         
       <!--% Center -->
         <div class="groupbox">
-            <div class="buttongroup" style={buttonbxstyle}>
-                <IconButton action={"navto"} btnstyle={"mobl"} href="" icon={homeicon} iconstyle={"mobl"} />
-                <IconButton action={"navto"} btnstyle={"mobl"} href="" icon={resumeicon} iconstyle={"mobl"} />
-            </div>
+            <MuiNavButton bind:selected={homebtnstate} icon={homeicon} iconstyleopt={'mobl'} link="/" {color}/>
+            <MuiNavButton bind:selected={aboutbtnstate} icon={abouticon} iconstyleopt={'mobl'} link="/resume/skills" {color}/>
         </div>
         
       <!--% Right Corner -->
         <div class="buttondrawer">
           {#if draweropen}
-            <div class="drawerbuttons">
-                <div class="themebutton">
-                    <IconButton action={"flipto"} btnstyle={"mobl"} href="" bind:selected={lightmode} icon={lightmodeicon} iconstyle={"mobl"}/>
-                </div>
-                <div class="themebutton">
-                    <IconButton action={"flipto"} btnstyle={"mobl"} href="" bind:selected={darkmode} icon={darkmodeicon} iconstyle={"mobl"}/>
-                </div>
+            <div class="drawerbuttons" transition:slide={{duration: 200, axis: 'y'}}>
+                <ActionbarButton bind:selected={lightmode} icon={lightmodeicon} iconstyleopt={'mobl'} {color}/>
+                <ActionbarButton bind:selected={darkmode} icon={darkmodeicon} iconstyleopt={'mobl'} {color}/>
+                
             </div>
           {/if}
-            <div class="buttonbox" style={buttonbxstyle}>
-                <IconButton action={"flipto"} btnstyle={"mobl"} href="" bind:selected={draweropen} icon={settingsicon} iconstyle={"mobl"}/>
+            <div class="buttonbox">
+                <ActionbarButton bind:selected={draweropen} icon={settingsicon} iconstyleopt={'mobl'} {color}/>
             </div>
         </div>
     </div>
@@ -78,6 +74,7 @@
         position: sticky;
         bottom: 0px;
         left: 0px;
+        right: 0px;
 
         /* Layout */
         display: flex;
@@ -95,7 +92,7 @@
     }
     .contentbox {
         display: flex;
-        justify-content: center;
+        justify-content: space-between;
         align-items: flex-end;
         align-self: stretch;
         flex: 1 0 0;
@@ -104,24 +101,23 @@
         display: inline-flex;
         justify-content: center;
         align-items: center;
+        padding: 6px;
+        border-radius: 18px;
+        border: 1px solid #E0E0E0;
+        background: rgba(32, 32, 32, 0.75);
+        box-shadow: -2px -2px 3px 0 rgba(0, 0, 0, 0.16) inset, 3px 4px 4px 0 rgba(0, 0, 0, 0.25);
+        backdrop-filter: blur(2.5px);
     }
     .groupbox {
         display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        align-self: stretch;
-        flex: 1 0 0;
-    }
-    .buttongroup {
-        display: flex;
-        padding: 10px;
+        padding: 6px 7px;
         justify-content: center;
         align-items: center;
-        gap: 8px;
-        border-radius: 16px;
-        background: rgba(80, 80, 80, 0.90);
+        gap: 6px;
+        border-radius: 18px;
+        border: 1px solid #E0E0E0;
+        background: rgba(32, 32, 32, 0.75);
         box-shadow:
-            2px 2px 3px 0 rgba(255, 255, 255, 0.30) inset,
             -2px -2px 3px 0 rgba(0, 0, 0, 0.16) inset,
             3px 4px 4px 0 rgba(0, 0, 0, 0.25);
         backdrop-filter: blur(2.5px);
@@ -135,29 +131,15 @@
     }
     .drawerbuttons {
         display: flex;
-        padding: 8px;
+        padding: 7px 6px;
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        gap: 8px;
-        border-radius: 16px;
-        background: rgba(208, 208, 208, 0.55);
-        box-shadow:
-            2px 2px 3px 0 rgba(255, 255, 255, 0.30) inset,
-            -2px -2px 3px 0 rgba(255, 255, 255, 0.16) inset,
-            3px 4px 6px 0 rgba(0, 0, 0, 0.10);
-        backdrop-filter: blur(2.5px);
-    }
-    .themebutton {
-        display: flex;
-        padding: 2px;
-        justify-content: center;
-        align-items: center;
-        border-radius: 8px;
-        background: rgba(255, 255, 255, 0.20);
-        box-shadow:
-            1px 1px 1px 0 rgba(255, 255, 255, 0.45) inset,
-            -1px -1px 1px 0 rgba(255, 255, 255, 0.45) inset,
-            1px 1px 3px 0 rgba(0, 0, 0, 0.15);
+        gap: 6px;
+        border-radius: 18px;
+        border: 1px solid #FFF;
+        background: rgba(226, 226, 226, 0.75);
+        box-shadow: 3px 3px 5px 0 rgba(85, 85, 85, 0.15);
+        backdrop-filter: blur(2px);
     }
 </style>

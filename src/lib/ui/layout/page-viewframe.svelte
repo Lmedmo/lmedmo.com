@@ -68,7 +68,7 @@
         {@render contents()}
 
       {#if mobileUIshown}
-        <MobileActionBar bind:sidebartoggle={sbtoggle} sidebardisplay={sbdisplay} />
+        <MobileActionBar bind:sidebartoggle={sbtoggle} sidebardisplay={sbdisplay} currentpage={pgcfg} />
       {/if}
     </div>
 
