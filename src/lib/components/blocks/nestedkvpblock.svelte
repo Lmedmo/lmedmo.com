@@ -1,33 +1,28 @@
 <script lang="ts">
-    import { ArrowTurn, ArrowLong } from '$lib/components';
-    import { to_txtstyle } from "$lib/config";
     import type { TextBlockCfgTemp } from '$lib/config';
-    import type { CharSymbolOpt } from '$lib/components';
+    import { to_txtstyle, FONTCFG_MULISH } from "$lib/config";
+    import { ArrowTurn } from '$lib/components';
 
     let { 
         sublvl = 0,
         keytxt = "",
         valuetxt = "",
-        accentcolor = "#AAAAAA",
-        sepchar = ":",
-        sepcharcolor,
+        accentcolor = "#AAAAAA"
     }: { 
         sublvl: number;
         keytxt: string;
         valuetxt: string;
         accentcolor: string;
-        sepchar?: CharSymbolOpt;
-        sepcharcolor?: string;
     } = $props();
+
+    let color = $derived(accentcolor);
 
     let k: TextBlockCfgTemp = $derived.by(() => {
         let cfg: TextBlockCfgTemp = {
-            font: "Mulish",
-            lvl: "bold",
-            //polychromatic: false,
-            color: `hsl(from ${accentcolor} h calc(s - 15) calc(l + 22))`,
+            fontlvloptvals: FONTCFG_MULISH.bold,
+            fontfam: FONTCFG_MULISH.fontfamily,
+            color: `hsl(from ${color} h calc(s - 15) calc(l + 22))`,
             fontstyle: "italic",
-            letspace: 0.18,
             txtalign: "left",
             shdwstyle: "text-shadow: 1px 0.75px 2px rgba(32, 32, 32, 0.20);",
             fxstyle: "font-feature-settings: 'case' on, 'liga' off;"
@@ -38,12 +33,10 @@
 
     let v: TextBlockCfgTemp = $derived.by(() => {
         let cfg: TextBlockCfgTemp = {
-            font: "Mulish",
-            lvl: "reg",
-            //polychromatic: false,
+            fontlvloptvals: FONTCFG_MULISH.reg,
+            fontfam: FONTCFG_MULISH.fontfamily,
             color: "#707070",
             fontstyle: "italic",
-            letspace: 0.18,
             txtalign: "left",
             shdwstyle: "text-shadow: 1px 1px 2px rgba(16, 16, 16, 0.20);",
             fxstyle: "font-feature-settings: 'case' on, 'liga' off;"
@@ -62,41 +55,58 @@
         let s = `padding-left: ${lpad}px;`;
 
         return s;
-    })
-    
-    let sepcolor = $derived(sepcharcolor ? sepcharcolor : accentcolor); // if not provided, use keytxtcfg color;
+    });
 
-    let keytxtstyle = $derived(`${to_txtstyle(k)}`);
+    let keytxtstyle = $derived(to_txtstyle(k));
 
-    let valuetxtstyle = $derived(`${to_txtstyle(v)}`);
+    let valuetxtstyle = $derived(to_txtstyle(v));
 </script>
 
 
 <div class="nestedkvp" style={style}>
     <div class="subarrowcharbox">
-        <ArrowTurn orientation="s2e" accentcolor={sepcolor} />
+        <ArrowTurn orientation="s2e" accentcolor={color} />
     </div>
+
+    <div class="txtblock">
+      {#if keytxt !== ""}
+        <div class="keybox">
+            <div class="subkeytxt" style={keytxtstyle}>
+                {keytxt}:
+            </div>
+        </div>
+      {/if}
     
-    <div class="subkeytxt" style={keytxtstyle}>
-        {keytxt}
+        <span class="subvaluetxt" style={valuetxtstyle}>{valuetxt}</span>
     </div>
-
-  {#if sepchar === "-->" && keytxt !== ""}
-    <div class="charbox">
-        <ArrowLong direction={"right"} color={sepcolor} size={20} /> 
-    </div>
-  {/if}
-
-    <span class="subvaluetxt" style={valuetxtstyle}>{valuetxt}</span>
 </div>
 
 
 <style>
     .nestedkvp {
         /* border: 1px solid #007fee; */
-        display: inline;
+        display: flex;
+        box-sizing: border-box;
         align-items: flex-start;
         align-self: stretch;
+        word-spacing: normal;
+        white-space: normal;
+        line-height: normal;
+        /* flex-wrap: wrap; */
+    }
+    .txtblock {
+        display: inline;
+        box-sizing: border-box;
+        align-items: flex-start;
+        align-self: stretch;
+        word-spacing: normal;
+        white-space: normal;
+        line-height: normal;
+    }
+    .keybox {
+        display: inline-flex;
+        box-sizing: border-box;
+        align-items: flex-start;
         word-spacing: normal;
         white-space: normal;
         line-height: normal;
@@ -104,12 +114,7 @@
     .subarrowcharbox {
         display: inline-flex;
         padding-bottom: 2px;
-        justify-content: center;
-        align-items: flex-start;
-    }
-    .charbox {
-        display: flex;
-        padding-top: 2px;
+        padding-left: 2px;
         justify-content: center;
         align-items: flex-start;
     }

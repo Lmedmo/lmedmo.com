@@ -1,10 +1,10 @@
 <script lang="ts">
-    import type { AppPageCfgTemp, AppPageSidebarCfgTemp } from '$lib/config';
+    import type { AppPageCfgTemp, AppPageSidebarCfgTemp, TextBlockCfgTemp } from '$lib/config';
     import type { BasicInfoTemp, CVDefTemp } from "$lib/data";
     import { BASIC_INFO, CV_DEF } from '$lib/data';
-    import { PageViewframe } from '$lib/ui';
-    import { setPage, AppConfig, HOME_PAGECFG, DUOLEAF_TILEPATH, LMEDMO_HDR_PIXELTXT } from '$lib/config';
-    import { Section, CodeEditor, DashLnBxInfoBlock, PageHeader, CanvasNav, IconLinkButton, DashLineBoxHeading, DetailBlock } from '$lib/components';
+    import { PageViewframe, CanvasNav, IconLinkButton } from '$lib/ui';
+    import { setPage, AppConfig, HOME_PAGECFG, DUOLEAF_TILEPATH, LMEDMO_HDR_PIXELTXT, DOC_CV, FONTCFG_MULISH } from '$lib/config';
+    import { Section, CodeEditor, DashLnBxInfoBlock, PageHeader, DashLineBoxHeading, DetailBlock, Txt, IconTxtButton } from '$lib/components';
 
     let pagecfg: AppPageCfgTemp = HOME_PAGECFG;
 
@@ -12,55 +12,41 @@
 
     let tileimgpath = DUOLEAF_TILEPATH;
     let accentcolor = pagecfg.colors.main;
-    // let framecolor = pagecfg.colors.frameStroke;
-    // let pagegradLight = pagecfg.colors.frameGradL;
-    // let pagegradDark = pagecfg.colors.frameGradD;
 
     let info: BasicInfoTemp = BASIC_INFO;
     let cv: CVDefTemp = CV_DEF;
+
+    let btnmsg: TextBlockCfgTemp = {
+        fontlvloptvals: FONTCFG_MULISH.bold,
+        fontfam: "Mulish",
+        color: "rgba(48, 48, 48, 0.70)",
+        fontstyle: "normal",
+        txtalign: "left",
+        shdwstyle: "2px 1px 2px rgba(0, 0, 0, 0.22)",
+        fxstyle: "font-feature-settings: 'case' on, 'liga' off;"
+    }
 
     let resumepgs: AppPageCfgTemp[] = AppConfig.pages.filter(p => p.parent === 1);
     let sidebarcfg: AppPageSidebarCfgTemp = {
         display: "none",
         options: []
     };
-
-  //~ Layer/Component Background Styles ~//
-    // let framebgstyle = $derived(`
-    //     box-shadow: 6px 6px 20px 0 rgba(77, 77, 77, 0.20) inset, -6px -6px 20px 0 #204d0066 inset;
-    //     background: 
-    //         linear-gradient(108deg, #ddff99a6 0%, #49b000a6 50%, #ddff99a6 100%),
-    //         url(${DUOLEAF_TILEPATH}) 0px 0px / 120% auto repeat;
-    // `);
-    // let canvasbgstyle = $derived(`
-    //     background: url(${NODEGRID_TILEPATH}) 0px 0px / 1% auto repeat;
-    //     background-blend-mode: overlay;
-    //     backdrop-filter: blur(32.5px);
-    // `);
-    let hdr_bg = $derived(`
-        background: linear-gradient(179deg, #ffffff0d 0.64%, #ffffffd9 59.87%, #ffffffe6 99.36%);
-    `);
-    let body_bg = $derived(`
-        background: 
-            linear-gradient(180deg, #ffffffe6 0%, #ffffffcc 10%, #ffffffe6 40%, #ffffffe6 70%, #FFF 90%);
-    `);
 </script>
 
 
 <PageViewframe {contents} {pagecfg} {tileimgpath} {sidebarcfg} />
 
 {#snippet contents()}
-    <PageHeader 
+    <PageHeader
         hdrtxt={"Developed by"}
         pos={"center"}
         hasImg={true}
-        ord={"txt:*"} 
+        ord={"txt:*"}
         imgpath={LMEDMO_HDR_PIXELTXT}
-        imgtype={"textimg"} 
-        boxBgfill={hdr_bg}
+        imgtype={"textimg"}
     />
-    
-    <div class="bodyBox" style={body_bg}>
+
+    <div class="bodyBox">
         <Section content={sec_content_i} heading={sec_head_i} {accentcolor} showblockspan={false} />
         <Section content={sec_content_ii} heading={sec_head_ii} {accentcolor} showblockspan={false} />
     </div>
@@ -84,7 +70,19 @@
 
 {#snippet sec_content_ii()}
     <CanvasNav iconnavbuttons={links} />
-    
+
+    <div class="btnbox">
+        <Txt txt={"Or if you prefer..."} txtstylecfg={btnmsg} />
+        <IconTxtButton
+            action={"download"}
+            btnstyle={"normal"}
+            href={DOC_CV.filepath}
+            assetname={DOC_CV.filename}
+            maintxt={"Download CV"}
+            subtxt={"(.pdf)"}
+        />
+    </div>
+
     {#snippet links()}
         {#each resumepgs as p}
             <IconLinkButton accentcolor={p.colors.main} url={p.url} labeltxt={p.name} icon={p.iconset.std} />
@@ -113,13 +111,17 @@
 <style>
     .bodyBox {
         display: flex;
-        min-width: 364px;
         padding-bottom: 40px;
         flex-direction: column;
         align-items: center;
         align-self: stretch;
-        color: #ffffffcc;
-        text-shadow: 1px 1px 2px #00000040;
-        background-color: #000000b3;
+    }
+    .btnbox {
+        display: flex;
+        padding: 7px;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        align-self: stretch;
     }
 </style>

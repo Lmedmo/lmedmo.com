@@ -3,7 +3,7 @@
     import type { AppPageCfgTemp, AppPageSidebarCfgTemp } from '$lib/config';
     import { CERTS_INFO } from '$lib/data';
     import { PageViewframe } from '$lib/ui';
-    import { CERTS_PAGECFG, CERT_TILE, setPage, ABOUT_PAGECFGS, NODEGRID_TILEPATH } from '$lib/config';
+    import { CERTS_PAGECFG, CERT_TILE, setPage, ABOUT_PAGECFGS, FONTCFG_MULISH } from '$lib/config';
     import { Section, PageHeader, Heading, InfoBlock, KVP } from '$lib/components';
 
     let pagecfg: AppPageCfgTemp = CERTS_PAGECFG;
@@ -15,6 +15,9 @@
     let textcolor = pagecfg.colors.txtcolor;
     let headericon = pagecfg.iconset.std;
 
+    let font = "Mulish";
+    let fc = FONTCFG_MULISH;
+
     let resumepgs = ABOUT_PAGECFGS;
     let sidebarcfg: AppPageSidebarCfgTemp = {
         display: "left",
@@ -24,7 +27,7 @@
   //~ Layer/Component Background Styles ~//
     // let framebg = $derived(`
     //     box-shadow: 6px 6px 20px 0 rgba(77, 77, 77, 0.20) inset, -6px -6px 20px 0 ${pageshadcolor}66 inset;
-    //     background: 
+    //     background:
     //         linear-gradient(180deg, rgba(255, 255, 255, 0.00) 80%, #FFF 98%),
     //         linear-gradient(97deg, ${pagegradDark} 2.36%, ${pagegradLight} 84.47%);
     // `);
@@ -57,12 +60,12 @@
 
 <!--& Canvas Contents -->
 {#snippet contents()}
-    <PageHeader hdrtxt={pagecfg.name} 
-        pos={"left"} 
-        ord={"*:txt"} 
-        hasImg={true} 
-        imgpath={headericon.src} 
-        imgtype={"icon"} 
+    <PageHeader hdrtxt={pagecfg.name}
+        pos={"left"}
+        ord={"*:txt"}
+        hasImg={true}
+        imgpath={headericon.src}
+        imgtype={"icon"}
     />
 
     <div class="bodyBox">
@@ -81,7 +84,7 @@
 
 <!--) Section A ------------------------------------------------------------------>
 {#snippet sec_head_a()}
-    <Heading htxt={"Industry Certifications"} lvl={"h1"} {accentcolor} />
+    <Heading htxt={"Industry Certifications"} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} />
 {/snippet}
 
 {#snippet sec_content_a()}
@@ -89,7 +92,7 @@
     <InfoBlock blocks={blocks_b} {accentcolor} htxtbox={htxtbox_b} />
 
     {#snippet htxtbox_a()}
-        <Heading htxt={crd_a.name} lvl={"h2"} {accentcolor}
+        <Heading htxt={crd_a.name} hlvl={"h2"} {accentcolor} {font} flovs={fc.hii ? fc.hii : fc.reg}
             iconkey={crd_a.meta.iconkey}
             showiconpane={true}
         />
@@ -100,7 +103,7 @@
     {/snippet}
 
     {#snippet htxtbox_b()}
-        <Heading htxt={crd_b.name} lvl={"h2"} {accentcolor}
+        <Heading htxt={crd_b.name} hlvl={"h2"} {accentcolor} {font} flovs={fc.hii ? fc.hii : fc.reg}
             iconkey={crd_b.meta.iconkey}
             showiconpane={true}
         />
@@ -114,21 +117,21 @@
 
 <!--) Section B ------------------------------------------------------------------>
 {#snippet sec_head_b()}
-    <Heading htxt={"Educational Certificates"} lvl={"h1"} {accentcolor} />
+    <Heading htxt={"Educational Certificates"} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} />
 {/snippet}
 
 {#snippet sec_content_b()}
     <InfoBlock blocks={blocks} {accentcolor} htxtbox={htxtbox} />
 
     {#snippet htxtbox()}
-        <Heading htxt={crd_d.name} lvl={"h2"} {accentcolor}
+        <Heading htxt={crd_d.name} hlvl={"h2"} {accentcolor} {font} flovs={fc.hii ? fc.hii : fc.reg}
             iconkey={crd_d.meta.iconkey}
             showiconpane={true}
         />
     {/snippet}
 
     {#snippet blocks()}
-      
+
         <KVP keytxt={"Description"} valuetxt={crd_d.description} {accentcolor} />
     {/snippet}
 {/snippet}
@@ -136,21 +139,21 @@
 
 <!--) Section C ------------------------------------------------------------------>
 {#snippet sec_head_c()}
-    <Heading htxt={"Background Checks / Security Clearances"} lvl={"h1"} {accentcolor} />
+    <Heading htxt={"Background Checks / Security Clearances"} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} />
 {/snippet}
 
 {#snippet sec_content_c()}
     <InfoBlock blocks={blocks} {accentcolor} htxtbox={htxtbox} />
 
     {#snippet htxtbox()}
-        <Heading htxt={crd_c.name} lvl={"h2"} {accentcolor}
+        <Heading htxt={crd_c.name} hlvl={"h2"} {accentcolor} {font} flovs={fc.hii ? fc.hii : fc.reg}
             iconkey={crd_c.meta.iconkey}
             showiconpane={true}
         />
     {/snippet}
 
     {#snippet blocks()}
-      
+
         <KVP keytxt={"Description"} valuetxt={crd_c.description} {accentcolor} />
     {/snippet}
 {/snippet}
@@ -159,11 +162,11 @@
 <style>
     .bodyBox {
         display: flex;
-        min-width: 372px;
+        /*min-width: 372px;*/
         padding-bottom: 40px;
         flex-direction: column;
         align-items: center;
         align-self: stretch;
-        flex: 1 0 0;
+        /*flex: 1 0 0;*/
     }
 </style>

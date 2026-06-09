@@ -8,21 +8,36 @@
 * [ ] Create project README.md
 * [ ] Push initial commit to '/icons' github repository
 * [ ] Fix/consolidate directories on git01
+* [x] Refactored 'fontlib' to 'typography' -> Precursor to mobile font textlevels
+* [x] Refactored 'iconlib' to 'icons'
+* [x] Readded homepage resume download button
+* 
 
 ## Bugs & Fixes
 
+* [ ] Refine/Update 'Quoteblock' styles
+* [ ] Refine/Update 'Infocard' styles
+* [ ] Refine/Update 'Titlebar' styles
+* [ ] Update 'Section' styles
 * [ ] Titlebar:
-  * [ ] Remove/hide 'link' titlebar button
+  * [x] Fix 'email' titlebar button
   * [ ] Update tab gradients
 * [ ] CanvasNav:
-  * [ ] Fix border-radius on canvasnavbtn icons
+  * [X] Fix border-radius on canvasnavbtn icons
+* [ ] Icons:
+  * [ ] Fix Heading icon border-radius (browser specific options)
+* [ ] TopicTags:
+  * [ ] Fix border-radius (browser specific options)
+* [ ] PageHeader:
+  * [X] Fix 'Homepage' text/img wrapping for mobile UI
 * [ ] Headingblock:
+  * [ ] Mobile UI sizes
   * [ ] Fix 'info' icon (on AsideBlock-Label / H4)
   * [ ] Fix Headingblock separator-arrow color ~ (See '/resume/references' page)
-* [ ] NestedKVP: Adjust font 'wght' and arrow sizes
+* [X] NestedKVP: Adjust font 'wght' and arrow sizes
 * [ ] Sidebar:
   * [ ] Fix 'jiggle' on hoverstate
-* [ ] Fix icons:
+* [ ] Missing Icons:
   * [ ] ssms
   * [ ] dbeaver
   * [ ] surrealdb
@@ -44,12 +59,15 @@
   * [ ] generating gradients
   * [ ] ...
 * [ ] Dark mode
+* [ ] Site Version (in settings or fineprint in corner/footer)
 
 ## Assets
 
-* [ ] Doc -> reference letters
-* [ ] Doc -> certs
+* [ ] Doc (download/view) -> updated resume
+* [ ] Doc (download/view) -> reference letters
+* [ ] Doc (download/view) -> certs
+* [ ] Doc (download/view) -> security papers
+* [ ] Doc (download/view) -> educational transcripts
+* [ ] Link -> Reference contact link(s)
 * [ ] Img -> Project screenshots
 * [ ] Img -> Design system
-* [ ] Doc -> security papers
-* [ ] Doc -> educational transcripts

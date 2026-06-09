@@ -1,13 +1,15 @@
 <script lang="ts">
     import type { TextBlockCfgTemp } from '$lib/config';
     import { LeftQuotation, RightQuotation } from '$lib/components';
-    import { to_txtstyle } from '$lib/config';
+    import { FONTCFG_ALEO, to_txtstyle } from '$lib/config';
 
     let { quotxt, color }: { quotxt: string, color: string } = $props();
 
     let quotetxtstyle: TextBlockCfgTemp = {
-        font: "Aleo",
-        lvl: "qt",
+        fontlvloptvals: FONTCFG_ALEO.qt,
+        fontfam: FONTCFG_ALEO.fontfamily,
+        // fontfam: "Aleo",
+        // lvl: "qt",
         color: "#505050",
         fontstyle: "italic",
         txtalign: "left",

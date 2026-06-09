@@ -1,6 +1,6 @@
 <script lang="ts">
-    import type { FontFamilyOpt, TextBlockCfgTemp } from "$lib/config";
-    import { AppConfig } from "$lib/config";
+    import type { TextBlockCfgTemp } from "$lib/config";
+    import { AppConfig, FONTCFG_BE_VIETNAM_PRO } from "$lib/config";
     import { Txt } from "$lib/components";
 
     let { 
@@ -9,8 +9,7 @@
         ord = "*:txt", 
         hasImg = true, 
         imgtype = "icon", 
-        imgpath = "", 
-        boxBgfill = "background: transparent"
+        imgpath = ""
     }:
     {
         hdrtxt: string,
@@ -18,17 +17,16 @@
         ord: "*:txt" | "txt:*",
         hasImg: boolean,
         imgtype?: "icon" | "textimg",
-        imgpath?: string,
-        boxBgfill?: string
+        imgpath?: string
     } = $props();
+
+    let maxW = AppConfig.contentmaxwidth;
 
     let src: string = $derived(imgpath);
     let alt: string = "header-image-text";
 
-    let style: string = $derived.by(() => {
-        let maxW = AppConfig.contentmaxwidth;
-        
-        let flexdir = (ord === "txt:*") ? "flex-direction: row-reverse;" : "flex-direction: row;";
+    let style: string = $derived.by(() => {    
+        let flexdir = (ord === "txt:*") ? "flex-direction: row-reverse; flex-wrap: wrap-reverse;" : "flex-direction: row; flex-wrap: wrap;";
 
         let posStyle = (pos === "center") ? "justify-content: center; align-self: stretch;" : "flex: 1 0 0;";
 
@@ -63,23 +61,24 @@
 
     let htxtcfg: TextBlockCfgTemp = $derived.by(() => {
         let color = "#303030";
-        let font: FontFamilyOpt = "Mulish";
-        let ls: number = -1;
+        //let font: FontFamilyOpt = "Mulish";
+        //let ls: number = -1;
 
         if (pos === "center") {
             color = "#000000";
-            font = "Be-Vietnam-Pro";
-            ls = -3
+            //font = "Be-Vietnam-Pro";
+            //ls = -3
         }
 
         let s: TextBlockCfgTemp = {
-            font: font,
-            lvl: "h0",
+            fontlvloptvals: FONTCFG_BE_VIETNAM_PRO.hdr,
+            fontfam: FONTCFG_BE_VIETNAM_PRO.fontfamily,
+            // lvl: "h0",
             color: color,
             fontstyle: "normal",
-            letspace: ls,
+            // letspace: ls,
             txtalign: "left",
-            shdwstyle: "text-shadow: 3px 3.5px 8px rgba(64, 64, 64, 0.30);"
+            shdwstyle: "3px 3.5px 8px rgba(64, 64, 64, 0.30)"
         };
 
         return s;
@@ -87,7 +86,7 @@
 </script>
 
 
-<div class="headerblock" style={boxBgfill}>
+<div class="headerblock">
     <div class="headercontentbox" {style}>
       {#if hasImg}
         <div class="imgbox">
@@ -103,7 +102,7 @@
 <style>
     .headerblock {
         display: flex;
-        min-width: 378px;
+        /* min-width: 378px; */
         padding-top: 80px;
         justify-content: center; 
         align-items: center;
@@ -117,6 +116,5 @@
         display: flex;        
         align-items: center;
         align-content: center;
-        flex-wrap: wrap;
     }  
 </style>

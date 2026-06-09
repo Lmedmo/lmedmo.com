@@ -1,70 +1,85 @@
-import type { AppIconStyleOpt, AppIconTemp } from "./iconlib";
+import type { AppIconStyleOpt, AppIconTemp } from "./icons";
 
 //~ Buttons */
-export type ButtonActionOpt = "download" | "mailto" | "navto" | "linkto" | "flipto" | "findir";
+export type ButtonActionOpt =
+  | "download"
+  | "mailto"
+  | "navto"
+  | "linkto"
+  | "flipto"
+  | "findir";
+
 export type ButtonStyleOpt = "normal" | "tab" | "side" | "mobl";
 
 export interface ButtonStyleTemp {
-    padstyle: string;
-    brstyle: string;
-    bgfill: string;
-    hovfill?: string;
-    shadstyle: string;
-    fxstyle: string;
+  padstyle: string;
+  brstyle: string;
+  bgfill: string;
+  hovfill?: string;
+  shadstyle: string;
+  fxstyle: string;
 }
 
 export interface ButtonCfgTemp {
-    action: ButtonActionOpt;
-    btnstyle: ButtonStyleOpt;
-    href: string; // email_address, asset_filepath, link(external), page(internal), directory(host)
-    assetname?: string; // Only used for "download" action
-    selected?: boolean; // Only used for "flipto" action
-    icon?: AppIconTemp;
-    iconstyle?: AppIconStyleOpt;
-    maintxt?: string,
-    subtxt?: string,
+  action: ButtonActionOpt;
+  btnstyle: ButtonStyleOpt;
+  href: string; // email_address, asset_filepath, link(external), page(internal), directory(host)
+  assetname?: string; // Only used for "download" action
+  selected?: boolean; // Only used for "flipto" action
+  icon?: AppIconTemp;
+  iconstyle?: AppIconStyleOpt;
+  maintxt?: string;
+  subtxt?: string;
 }
 
 export function toBtnStyle(bso: ButtonStyleOpt, hovered: boolean) {
-    let s: ButtonStyleTemp;
+  let s: ButtonStyleTemp;
 
-    switch (bso) {
-        case "normal": s = NormalBtnStyle; break; 
-        case "tab": s = TabBtnStyle; break;
-        case "side": s = SideBtnStyle; break;
-        case "mobl": s = MobileBtnStyle; break;
-        default: {
-            console.warn(`Invalid ButtonStyleOpt: ${bso}. Defaulting to "normal".`);
-            s = NormalBtnStyle;
-            break;
-        }
+  switch (bso) {
+    case "normal":
+      s = NormalBtnStyle;
+      break;
+    case "tab":
+      s = TabBtnStyle;
+      break;
+    case "side":
+      s = SideBtnStyle;
+      break;
+    case "mobl":
+      s = MobileBtnStyle;
+      break;
+    default: {
+      console.warn(`Invalid ButtonStyleOpt: ${bso}. Defaulting to "normal".`);
+      s = NormalBtnStyle;
+      break;
     }
+  }
 
-    let fill = hovered && s.hovfill ? s.hovfill : s.bgfill;
-    let style = `${s.padstyle} ${s.brstyle} ${fill} ${s.shadstyle} ${s.fxstyle}`;
+  let fill = hovered && s.hovfill ? s.hovfill : s.bgfill;
+  let style = `${s.padstyle} ${s.brstyle} ${fill} ${s.shadstyle} ${s.fxstyle}`;
 
-    return style
+  return style;
 }
 
 export const NormalBtnStyle: ButtonStyleTemp = {
-    padstyle: "padding: 10px 9px;",
-    brstyle: "border-radius: 12px;",
-    bgfill: `
-        background: linear-gradient(278deg, 
-            rgba(32, 32, 32, 0.80) 25.13%, 
-            rgba(0, 0, 0, 0.75) 49.79%, 
+  padstyle: "padding: 10px 9px;",
+  brstyle: "border-radius: 12px;",
+  bgfill: `
+        background: linear-gradient(278deg,
+            rgba(32, 32, 32, 0.80) 25.13%,
+            rgba(0, 0, 0, 0.75) 49.79%,
             rgba(32, 32, 32, 0.80) 74.44%
         );
     `,
-    hovfill: `
-        background: linear-gradient(273deg, 
-            rgba(147, 242, 13, 0.80) 0%, 
-            rgba(153, 229, 0, 0.85) 50%, 
+  hovfill: `
+        background: linear-gradient(273deg,
+            rgba(147, 242, 13, 0.80) 0%,
+            rgba(153, 229, 0, 0.85) 50%,
             rgba(170, 255, 51, 0.80) 100%
         );
     `,
-    
-    shadstyle: `
+
+  shadstyle: `
         box-shadow:
             3px 3px 5px 0 rgba(255, 255, 255, 0.20) inset,
             1px 1px 2px 0 rgba(255, 255, 255, 0.35) inset,
@@ -72,29 +87,29 @@ export const NormalBtnStyle: ButtonStyleTemp = {
             -1px -2px 2px 0 rgba(255, 255, 255, 0.25) inset,
             4px 3px 5px 0 rgba(0, 0, 0, 0.25);
     `,
-    fxstyle: ""
+  fxstyle: "",
 };
 export const MobileBtnStyle: ButtonStyleTemp = {
-    padstyle: "padding: 0px;",
-    brstyle: "border-radius: 0px;",
-    bgfill: `background: transparent;`,
-    hovfill: `background: transparent;`,
-    shadstyle: `box-shadow: none;`,
-    fxstyle: "backdrop-filter: none;"
+  padstyle: "padding: 0px;",
+  brstyle: "border-radius: 0px;",
+  bgfill: `background: transparent;`,
+  hovfill: `background: transparent;`,
+  shadstyle: `box-shadow: none;`,
+  fxstyle: "backdrop-filter: none;",
 };
 export const TabBtnStyle: ButtonStyleTemp = {
-    padstyle: "padding: 0px;",
-    brstyle: "border-radius: 0px;",
-    bgfill: `background: transparent;`,
-    hovfill: `background: transparent;`,
-    shadstyle: `box-shadow: none;`,
-    fxstyle: "backdrop-filter: none;"
+  padstyle: "padding: 0px;",
+  brstyle: "border-radius: 0px;",
+  bgfill: `background: transparent;`,
+  hovfill: `background: transparent;`,
+  shadstyle: `box-shadow: none;`,
+  fxstyle: "backdrop-filter: none;",
 };
 export const SideBtnStyle: ButtonStyleTemp = {
-    padstyle: "padding: 0px;",
-    brstyle: "border-radius: 0px;",
-    bgfill: `background: transparent;`,
-    hovfill: `background: transparent;`,
-    shadstyle: `box-shadow: none;`,
-    fxstyle: "backdrop-filter: none;"
+  padstyle: "padding: 0px;",
+  brstyle: "border-radius: 0px;",
+  bgfill: `background: transparent;`,
+  hovfill: `background: transparent;`,
+  shadstyle: `box-shadow: none;`,
+  fxstyle: "backdrop-filter: none;",
 };

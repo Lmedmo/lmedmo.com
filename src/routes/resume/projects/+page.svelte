@@ -3,7 +3,7 @@
     import type { AppPageCfgTemp, AppPageSidebarCfgTemp } from '$lib/config';
     import { PageViewframe } from '$lib/ui';
     import { PageHeader, Section, Heading, InfoBlock, KVP, AsideBlock, TopicTag } from '$lib/components';
-    import { PROJ_PAGECFG, PROJX_TILE, setPage, ABOUT_PAGECFGS, NODEGRID_TILEPATH } from '$lib/config';
+    import { PROJ_PAGECFG, PROJX_TILE, setPage, ABOUT_PAGECFGS, FONTCFG_MULISH } from '$lib/config';
     import { PROJECTS_INFO } from '$lib/data';
 
     let pagecfg: AppPageCfgTemp = PROJ_PAGECFG;
@@ -15,6 +15,9 @@
     let textcolor = pagecfg.colors.txtcolor;
     let headericon = pagecfg.iconset.std;
 
+    let font = "Mulish";
+    let fc = FONTCFG_MULISH;
+
     let resumepgs = ABOUT_PAGECFGS;
     let sidebarcfg: AppPageSidebarCfgTemp = {
         display: "left",
@@ -24,7 +27,7 @@
   //~ Layer/Component Background Styles ~//
     // let framebgstyle = $derived(`
     //     box-shadow: 6px 6px 20px 0 rgba(77, 77, 77, 0.20) inset, -6px -6px 20px 0 ${pageshadcolor}66 inset;
-    //     background: 
+    //     background:
     //         linear-gradient(180deg, rgba(255, 255, 255, 0.00) 80%, #FFF 98%),
     //         linear-gradient(97deg, ${pagegradDark} 2.36%, ${pagegradLight} 84.47%);
     // `);
@@ -55,12 +58,12 @@
 
 <!--& Canvas Contents -->
 {#snippet contents()}
-    <PageHeader hdrtxt={pagecfg.name} 
-        pos={"left"} 
-        ord={"*:txt"} 
-        hasImg={true} 
-        imgpath={headericon.src} 
-        imgtype={"icon"} 
+    <PageHeader hdrtxt={pagecfg.name}
+        pos={"left"}
+        ord={"*:txt"}
+        hasImg={true}
+        imgpath={headericon.src}
+        imgtype={"icon"}
     />
 
     <div class="bodyBox">
@@ -76,7 +79,7 @@
 
 <!--) Section A ------------------------------------------------------------------>
 {#snippet sec_head_a()}
-    <Heading htxt={"Software Development"} lvl={"h1"} {accentcolor} />
+    <Heading htxt={"Software Development"} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} />
 {/snippet}
 
 {#snippet sec_content_a()}
@@ -84,7 +87,7 @@
     <InfoBlock blocks={blocks} {accentcolor} htxtbox={htxtbox} />
 
     {#snippet htxtbox()}
-        <Heading htxt={codeprj.name} lvl={"h2"} {accentcolor}
+        <Heading htxt={codeprj.name} hlvl={"h2"} {accentcolor} {font} flovs={fc.hii ? fc.hii : fc.reg}
             iconkey={codeprj.meta.iconkey}
             showiconpane={true}
         />
@@ -95,7 +98,7 @@
             sepchar={"-->"}
         />
         <AsideBlock blocks={tags} labeltxt={"Technologies/Stack"} {accentcolor}
-            labeliconkey={"info"} 
+            labeliconkey={"info"}
         />
 
         {#snippet tags()}
@@ -104,13 +107,13 @@
           {/each}
         {/snippet}
     {/snippet}
-  {/each} 
+  {/each}
 {/snippet}
 
 
 <!--) Section B ------------------------------------------------------------------>
 {#snippet sec_head_b()}
-    <Heading htxt={"Systems, Networking, & Services"} lvl={"h1"} {accentcolor} />
+    <Heading htxt={"Systems, Networking, & Services"} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} />
 {/snippet}
 
 {#snippet sec_content_b()}
@@ -118,7 +121,7 @@
     <InfoBlock blocks={blocks} {accentcolor} htxtbox={htxtbox} />
 
     {#snippet htxtbox()}
-        <Heading htxt={sysprj.name} lvl={"h2"} {accentcolor}
+        <Heading htxt={sysprj.name} hlvl={"h2"} {accentcolor} {font} flovs={fc.hii ? fc.hii : fc.reg}
             iconkey={sysprj.meta.iconkey}
             showiconpane={true}
         />
@@ -129,7 +132,7 @@
             sepchar={"-->"}
         />
         <AsideBlock blocks={tags} labeltxt={"Technologies/Stack"} {accentcolor}
-            labeliconkey={"info"} 
+            labeliconkey={"info"}
         />
 
         {#snippet tags()}
@@ -138,18 +141,18 @@
           {/each}
         {/snippet}
     {/snippet}
-  {/each} 
+  {/each}
 {/snippet}
 
 
 <style>
     .bodyBox {
         display: flex;
-        min-width: 372px;
+        /*min-width: 372px;*/
         padding-bottom: 40px;
         flex-direction: column;
         align-items: center;
         align-self: stretch;
-        flex: 1 0 0;
+        /*flex: 1 0 0;*/
     }
 </style>

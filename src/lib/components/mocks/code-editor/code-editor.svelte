@@ -1,7 +1,7 @@
 <script lang="ts">
-    import { AppConfig, to_txtstyle } from '$lib/config';
     import type { TextBlockCfgTemp } from '$lib/config';
     import type { BasicInfoTemp } from '$lib/data';
+    import { AppConfig, FONTCFG_RED_HAT_MONO, to_txtstyle } from '$lib/config';
     import Bracket from './bracket.svelte';
     import Field from './field.svelte';
     import FiletabBar from './filetab-bar.svelte';
@@ -21,11 +21,13 @@
     
     let lnumtxtstyle: string = $derived.by(() => {
         let cfg: TextBlockCfgTemp = {
-            font: "Red-Hat-Mono",
-            lvl: "reg",
+            fontlvloptvals: FONTCFG_RED_HAT_MONO.reg,
+            fontfam: FONTCFG_RED_HAT_MONO.fontfamily,
+            // fontfam: "Red-Hat-Mono",
+            // lvl: "reg",
             color: "#808080",
             fontstyle: "normal",
-            letspace: -0.36,
+            // letspace: -0.36,
             txtalign: "left",
             shdwstyle: "1px 1px 2px rgba(16, 16, 16, 0.20)",
             fxstyle: "font-variant-numeric: stacked-fractions; font-feature-settings: 'case' on, 'ss01' on;",
@@ -149,6 +151,7 @@
             -2px 1px 5px 0 rgba(255, 255, 255, 0.40) inset, 
             -10px -5px 20px 0 rgba(186, 255, 137, 0.05);
         mask-image: linear-gradient(rgb(255, 255, 255) 0%, rgb(255, 255, 255) 60%, transparent);
+        backdrop-filter: blur(17.5px);
     }
     .body {
         display: flex;

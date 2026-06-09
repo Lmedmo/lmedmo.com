@@ -1,12 +1,13 @@
 <script lang="ts">
     import type { TextBlockCfgTemp } from "$lib/config";
-    import { to_txtstyle } from "$lib/config";
+    import { FONTCFG_SONO, to_txtstyle } from "$lib/config";
 
     let txt: string = $derived("basic.json");
 
     let txtstyle: string = $derived.by(() => {
         let cfg: TextBlockCfgTemp = {
-            font: "Sono",
+            // fontlvloptvals: FONTCFG_SONO.cap,
+            fontfam: FONTCFG_SONO.fontfamily,
             lvl: "none",
             size: 15,
             wght: 480,

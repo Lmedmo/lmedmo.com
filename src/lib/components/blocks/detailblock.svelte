@@ -1,5 +1,6 @@
 <script lang="ts">
     import type { TextBlockCfgTemp } from '$lib/config';
+    import { FONTCFG_MULISH, FONTCFG_SONO, FONTCFG_ALEO } from "$lib/config";
     import { ArrowLong, Txt } from '$lib/components';
 
     let { 
@@ -18,11 +19,13 @@
 
     let l: TextBlockCfgTemp = $derived.by(() => {
         let cfg: TextBlockCfgTemp = {
-            font: "Sono",
+            fontlvloptvals: FONTCFG_SONO.hiv,
+            fontfam: FONTCFG_SONO.fontfamily,
+            // fontfam: "Sono",
             lvl: "h4",
             color: "#505050",
             fontstyle: "normal",
-            letspace: -0.4,
+            // letspace: -0.4,
             txtalign: "left",
             shdwstyle: "1.5px 1.5px 2.5px rgba(32, 32, 32, 0.20)",
             fxstyle: "font-variant-numeric: slashed-zero; font-feature-settings: 'case' on, 'ss03' on;"
@@ -33,11 +36,12 @@
 
     let v: TextBlockCfgTemp = $derived.by(() => {
         let cfg: TextBlockCfgTemp = {
-            font: "Aleo",
-            lvl: "reg",
+            fontlvloptvals: FONTCFG_ALEO.reg,
+            fontfam: FONTCFG_ALEO.fontfamily,
+            // lvl: "reg",
             color: "#7F7F7F",
             fontstyle: "normal",
-            letspace: 0.72,
+            // letspace: 0.72,
             txtalign: "left",
             shdwstyle: "1.5px 1.5px 2.5px rgba(32, 32, 32, 0.20)",
             fxstyle: "font-feature-settings: 'case' on, 'liga' off;"

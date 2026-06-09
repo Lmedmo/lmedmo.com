@@ -2,9 +2,8 @@
     import type { Snippet } from "svelte";
     import type{ TextBlockCfgTemp } from "$lib/config";
     import { asset } from "$app/paths";
-    import { AppState } from "$lib/config";
-    import { Txt } from "$lib/components";
-    import { BoxSelectNode } from "$lib/components";
+    import { AppState, FONTCFG_ALEO } from "$lib/config";
+    import { Txt, BoxSelectNode } from "$lib/components";
     // import Node from "./boxselectnode.svelte";
 
     let { 
@@ -24,8 +23,10 @@
     let vert_style = $derived(`background: url(${vert_dash}) 0px 0px / contain repeat-y;`);
 
     let cardheadingcfg: TextBlockCfgTemp = {
-        lvl: "h3", // 'size: 24', and 'wght: 640' implied by def,
-        font: "Aleo",
+        fontlvloptvals: FONTCFG_ALEO.hiii,
+        fontfam: FONTCFG_ALEO.fontfamily,
+        // fontfam: "Aleo",
+        // lvl: "h3", // 'size: 24', and 'wght: 640' implied by def,
         color: "#303030",
         fontstyle: "italic",
         shdwstyle: `text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.25);`,

@@ -1,12 +1,14 @@
 <script lang="ts">
     import type { Snippet } from "svelte";
-    import type { AppIconTemp, FontFamilyOpt, TextBlockCfgTemp, TextLevelOpt } from "$lib/config";
-    import { DEFAULT_ICON, findicon, AppConfig } from "$lib/config";
+    import type { AppIconTemp, FontFamilyOpt, TextBlockCfgTemp, TextLevelOpt, TxtStyleDefTemp } from "$lib/config";
+    import { DEFAULT_ICON, findicon, AppConfig, FONTCFG_MULISH, FONTCFG_GEIST_PX_SQR } from "$lib/config";
     import { Iconblock, InfoIcon, ArrowCap, ArrowVec, ArrowThin, Txt } from "$lib/components";
     
     let {
         htxt,
-        lvl,
+        hlvl,
+        font,
+        flovs,
         accentcolor,
         iconkey,
         showiconpane,
@@ -15,16 +17,18 @@
         buttons
     }: {
         htxt: string,
-        lvl: "h1" | "h2" | "h3" | "h4" | "alt_h1",
+        hlvl: "h1" | "h2" | "h3" | "h4" | "alt_h1",
+        font: FontFamilyOpt,
+        flovs: TxtStyleDefTemp | undefined,
         accentcolor: string,
-        iconkey?: string;// AppIconTemp,
+        iconkey?: string;
         showiconpane?: boolean,
         sepchar?: "arrowcap" | "",
         eolchar?: "arrow" | "longarrow" | "",
         buttons?: Snippet
     } = $props();
 
-
+    let maxW = AppConfig.contentmaxwidth;
     let hicon: AppIconTemp = $derived(iconkey ? findicon(iconkey) : DEFAULT_ICON);
 
     let hblockstyle = $derived.by(() => {
@@ -33,83 +37,60 @@
         let l = 0;
         let r = 0;
 
-        switch (lvl) {
-            case "h1": { top = 30; bot = 2; l = 3; break; }
-            case "h2": { top = 3; bot = 3; break; }
-            case "h3": { top = 3; bot = 3; break; }
-            case "h4": { top = 4; bot = 4; l = 4; r = 4; break; }
+        switch (hlvl) {
+            case "h1": { top = 30; bot = 2; l = 3; r = 0; break; }
+            case "h2": { top = 3;  bot = 3; l = 0; r = 0; break; }
+            case "h3": { top = 3;  bot = 3; l = 0; r = 0; break; }
+            case "h4": { top = 4;  bot = 4; l = 4; r = 4; break; }
             case "alt_h1": { top = 35; bot = 2; l = 5; r = 5; break; }
         }
 
-        let s = `
+        return `
             padding: ${top}px ${r}px ${bot}px ${l}px; 
-            max-width: ${AppConfig.contentmaxwidth}px;
-        `;
-        
-        return s
+            max-width: ${maxW}px;
+        `
     });
 
     let htxtcfg: TextBlockCfgTemp = $derived.by(() => {
-        let ff: FontFamilyOpt = "Mulish";
-        let txtlvl: TextLevelOpt = "reg"
-        let color: string = "#000000";
+        let color: string = accentcolor;
         let shd: string = "none";
-        let fx: string = "";
-        let ls: number = 0;
+        let ff: FontFamilyOpt = font;
 
-        switch (lvl) {
+        switch (hlvl) {
             case "h1": {
-                txtlvl = "h1";
-                color = accentcolor; 
                 shd = "2.5px 2.8px 5px rgba(48, 48, 48, 0.20)";
-                ls = -0.38;
-                fx = "font-feature-settings: 'case' on, 'liga' off;"
                 break; 
             }
             case "h2": { 
-                txtlvl = "h2";
                 color = "#707070";
                 shd = "2.5px 2.5px 5px rgba(48, 48, 48, 0.20)";
-                ls = -0.96;
-                fx = "font-feature-settings: 'case' on, 'liga' off;"
                 break;
             }
             case "h3": {
-                txtlvl = "h3";
                 color = `hsl(from ${accentcolor} h calc(s - 15) calc(l + 15))`;
                 shd = "2.5px 2.8px 8px rgba(61, 61, 61, 0.25)";
-                ls = -0.56;
-                fx = "font-feature-settings: 'case' on, 'liga' off;"
                 break;
             }
             case "h4": {
-                txtlvl = "h4";
                 ff = "Geist-Pixel-Sqr";
                 color = `hsl(from ${accentcolor} h calc(s - 25) calc(l - 20))`;
                 shd = "1px 1px 2.2px rgba(48, 48, 48, 0.25)";
-                ls = 0;
-                fx = "font-feature-settings: 'case' on, 'liga' off;"
                 break; 
             }
             case "alt_h1": {
-                txtlvl = "h1";
-                color = accentcolor; 
                 shd = "2.5px 2.8px 5px rgba(48, 48, 48, 0.20)";
-                ls = -0.38;
-                fx = "font-feature-settings: 'case' on, 'liga' off;"
                 break; 
             }
         }
 
         let s: TextBlockCfgTemp = {
-            font: ff,
-            lvl: txtlvl,
+            fontlvloptvals: flovs,
+            fontfam: ff,
             color: color,
-            fontstyle: "normal",
-            letspace: ls,
+            fontstyle: flovs ? flovs.style : "normal",
             txtalign: "left",
             shdwstyle: shd,
-            fxstyle: fx
+            fxstyle: "font-feature-settings: 'case' on, 'liga' off;"
         };
 
         console.log("[Heading]: 'htxtcfg' = ", s);
@@ -120,7 +101,7 @@
     let iconboxpad = $derived.by(() => {
         let pad: number = 0;
 
-        switch (lvl) {
+        switch (hlvl) {
             case "h1": { pad = 20; break; }
             case "h2": { pad = 18; break; }
             case "h3": { pad = 12; break; }
@@ -135,7 +116,7 @@
         let sz = 0;
         let c = "#000000";
         
-        switch (lvl) {
+        switch (hlvl) {
             case "h1": { sz = 40; c = `${accentcolor}`; break; }
             case "h2": { sz = 32; c = `${accentcolor}`; break; }
             case "h3": { sz = 28; c = `${accentcolor}`; break; }
@@ -152,11 +133,11 @@
 <div class="headingblock" style={hblockstyle}>
   {#if iconkey}
     <div class="iconbox" style={iconboxpad}>
-      {#if lvl !== "h4"}
+      {#if hlvl !== "h4"}
       <!-- {#if lvl === "h4"}
         <InfoIcon accentcolor={accentcolor} sizeXY={charsize} />
       {:else} -->
-        <Iconblock icon={hicon} style={lvl} showpane={showiconpane} panecolor={accentcolor} />
+        <Iconblock icon={hicon} style={hlvl} showpane={showiconpane} panecolor={accentcolor} />
       {/if}
     </div>
   {/if}
@@ -171,7 +152,7 @@
 
   {#if eolchar}
     <div class="charbox" style={charstyle}>
-      {#if lvl === "h4"}
+      {#if hlvl === "h4"}
         <ArrowThin accentcolor={charcolor} size={charsize} />
       {:else}
         <ArrowVec kind="full" points="right" showFx={true} color={accentcolor} size={charsize} />

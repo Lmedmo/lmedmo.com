@@ -1,14 +1,32 @@
 <script lang="ts">
-    let { variant, sizeXY }: { 
-        variant: "light-normal" | "dark-normal" | "light-hover" | "dark-hover",
+    let {
+        hovered = $bindable(false),
+        sizeXY
+    }: {
+        hovered: boolean,
+        // variant: "light-normal" | "dark-normal" | "light-hover" | "dark-hover",
         sizeXY: number
     } = $props();
+
+    //let hovered: boolean = $state(false);
+
+	function onmouseenter(){
+        // iconfill = "#FFFFFF";
+        // bgfill = color;
+        hovered = true;
+	}
+	function onmouseleave(){
+        // iconfill = color;
+        // bgfill = "none";
+        hovered = false;
+	}
 
     let style: string = $derived(`width: ${sizeXY}px; height: ${sizeXY}px;`);
 </script>
 
 <div class="download-icon" {style}>
-{#if ((variant === "dark-normal") || (variant === "light-hover"))}
+<!-- {#if ((variant === "dark-normal") || (variant === "light-hover"))} -->
+{#if (hovered)}
     <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
         <g id="container" clip-path="url(#clip0_882_10158)">
             <g id="Vector" filter="url(#filter0_ddii_882_10158)">

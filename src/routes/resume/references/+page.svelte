@@ -1,10 +1,10 @@
 <script lang="ts">
     import type { ReferenceInfoTemp } from '$lib/data';
-    import type { AppPageCfgTemp, AppPageSidebarCfgTemp } from '$lib/config';
+    import type { AppPageCfgTemp, AppPageSidebarCfgTemp, TxtStyleDefTemp } from '$lib/config';
     import { REFS_INFO } from '$lib/data';
     import { PageViewframe } from '$lib/ui';
-    import { Section, PageHeader, Heading, InfoBlock, KVP, Quote, EmailBasic } from '$lib/components';
-    import { REFS_PAGECFG, REFS_TILE, setPage, ABOUT_PAGECFGS, NODEGRID_TILEPATH } from '$lib/config';
+    import { Section, PageHeader, Heading, InfoBlock, KVP, Quote, EmailBtn } from '$lib/components';
+    import { FONTCFG_MULISH, REFS_PAGECFG, REFS_TILE, setPage, ABOUT_PAGECFGS } from '$lib/config';
 
     let pagecfg: AppPageCfgTemp = REFS_PAGECFG;
 
@@ -22,10 +22,13 @@
         options: resumepgs
     };
 
+    let font = "Mulish";
+    let flovs: TxtStyleDefTemp = FONTCFG_MULISH.hi ? FONTCFG_MULISH.hi : FONTCFG_MULISH.reg;
+
   //~ Layer/Component Background Styles ~//
     // let framebgstyle = $derived(`
     //     box-shadow: 6px 6px 20px 0 rgba(77, 77, 77, 0.20) inset, -6px -6px 20px 0 ${pageshadcolor}66 inset;
-    //     background: 
+    //     background:
     //         linear-gradient(180deg, rgba(255, 255, 255, 0.00) 80%, #FFF 98%),
     //         linear-gradient(97deg, ${pagegradDark} 2.36%, ${pagegradLight} 84.47%);
     // `);
@@ -61,12 +64,12 @@
 
 <!--& Canvas Contents -->
 {#snippet contents()}
-    <PageHeader hdrtxt={pagecfg.name} 
-        pos={"left"} 
-        ord={"*:txt"} 
-        hasImg={true} 
-        imgpath={headericon.src} 
-        imgtype={"icon"} 
+    <PageHeader hdrtxt={pagecfg.name}
+        pos={"left"}
+        ord={"*:txt"}
+        hasImg={true}
+        imgpath={headericon.src}
+        imgtype={"icon"}
     />
 
     <div class="bodyBox">
@@ -85,14 +88,14 @@
 
 <!--) Section A ------------------------------------------------------------------>
 {#snippet sec_head_a()}
-    <Heading htxt={aname} lvl={"alt_h1"} {accentcolor}
+    <Heading htxt={aname} hlvl={"alt_h1"} {font} {flovs} {accentcolor}
         iconkey={headingicon.key}
         showiconpane={false}
         sepchar={"arrowcap"}
         buttons={hbtns}
     />
     {#snippet hbtns()}
-        <EmailBasic color={accentcolor} />
+        <EmailBtn color={accentcolor} size={56} />
     {/snippet}
 {/snippet}
 
@@ -110,14 +113,14 @@
 
 <!--) Section B ------------------------------------------------------------------>
 {#snippet sec_head_b()}
-    <Heading htxt={bname} lvl={"alt_h1"} {accentcolor}
+    <Heading htxt={bname} hlvl={"alt_h1"} {font} {flovs} {accentcolor}
         iconkey={headingicon.key}
         showiconpane={false}
         sepchar={"arrowcap"}
         buttons={hbtns}
     />
     {#snippet hbtns()}
-        <EmailBasic color={accentcolor} />
+        <EmailBtn color={accentcolor} size={56} />
     {/snippet}
 {/snippet}
 
@@ -135,14 +138,14 @@
 
 <!--) Section C ------------------------------------------------------------------>
 {#snippet sec_head_c()}
-    <Heading htxt={cname} lvl={"alt_h1"} {accentcolor}
+    <Heading htxt={cname} hlvl={"alt_h1"} {font} {flovs} {accentcolor}
         iconkey={headingicon.key}
         showiconpane={false}
         sepchar={"arrowcap"}
         buttons={hbtns}
     />
     {#snippet hbtns()}
-        <EmailBasic color={accentcolor} />
+        <EmailBtn color={accentcolor} size={56} />
     {/snippet}
 {/snippet}
 
@@ -161,11 +164,11 @@
 <style>
     .bodyBox {
         display: flex;
-        min-width: 372px;
+        /*min-width: 372px;*/
         padding-bottom: 40px;
         flex-direction: column;
         align-items: center;
         align-self: stretch;
-        flex: 1 0 0;
+        /*flex: 1 0 0;*/
     }
 </style>

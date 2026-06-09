@@ -1,7 +1,7 @@
 <script lang="ts">
     import type { ButtonCfgTemp, TextBlockCfgTemp } from '$lib/config';
     import { Txt } from '$lib/components';
-    import { toBtnStyle } from '$lib/config';
+    import { FONTCFG_SONO, toBtnStyle } from '$lib/config';
 
     let { 
         action,
@@ -23,37 +23,41 @@
     //let assetname = $derived(btncfg.assetname ? btncfg.assetname : "");
 
     let regMaintxt: TextBlockCfgTemp = {
-        font: "Sono",
-        lvl: "btn",
+        fontlvloptvals: FONTCFG_SONO.btn,
+        fontfam: "Sono",
+        // lvl: "btn",
         color: "#A6FF66",
         fontstyle: "normal",
-        letspace: -0.75,
-        shdwstyle: "text-shadow: 2px 1px 2px rgba(0, 0, 0, 0.22);",
+        // letspace: -0.75,
+        shdwstyle: "2px 1px 2px rgba(0, 0, 0, 0.22)",
     };
     let regSubtxt: TextBlockCfgTemp = {
-        font: "Sono",
-        lvl: "btn",
+        fontlvloptvals: FONTCFG_SONO.btn,
+        fontfam: "Sono",
+        // lvl: "btn",
         color: "#A9A9A9",
         fontstyle: "normal",
-        letspace: -1.5,
-        shdwstyle: "text-shadow: 2px 1px 2px rgba(0, 0, 0, 0.22);",
+        // letspace: -1.5,
+        shdwstyle: "2px 1px 2px rgba(0, 0, 0, 0.22)",
     };
 
     let hovMaintxt: TextBlockCfgTemp = {
-        font: "Sono",
-        lvl: "btn",
+        fontlvloptvals: FONTCFG_SONO.btn,
+        fontfam: "Sono",
+        // lvl: "btn",
         color: "rgba(48, 48, 48, 0.90)",
         fontstyle: "normal",
-        letspace: -0.75,
-        shdwstyle: "text-shadow: -0.8px -0.4px 1.8px rgba(255, 255, 255, 0.60), 0.6px 0.5px 1.5px rgba(0, 0, 0, 0.30);",
+        // letspace: -0.75,
+        shdwstyle: "-0.8px -0.4px 1.8px rgba(255, 255, 255, 0.60), 0.6px 0.5px 1.5px rgba(0, 0, 0, 0.30)",
     };
     let hovSubtxt: TextBlockCfgTemp = {
-        font: "Sono",
-        lvl: "btn",
+        fontlvloptvals: FONTCFG_SONO.btn,
+        fontfam: "Sono",
+        // lvl: "btn",
         color: "rgba(251, 251, 251, 0.95)",
         fontstyle: "normal",
-        letspace: -1.5,
-        shdwstyle: "text-shadow: -0.8px -0.4px 1.9px rgba(255, 255, 255, 0.50), 0.8px 0.6px 1.8px rgba(0, 0, 0, 0.25);",
+        // letspace: -1.5,
+        shdwstyle: "-0.8px -0.4px 1.9px rgba(255, 255, 255, 0.50), 0.8px 0.6px 1.8px rgba(0, 0, 0, 0.25)",
     };
 
 

@@ -1,6 +1,6 @@
 <script lang="ts">
     import type { AppIconTemp, AppPageCfgTemp, TextBlockCfgTemp } from "$lib/config";
-    import { AppConfig, setPage, isSelected } from "$lib/config";
+    import { AppConfig, setPage, isSelected, FONTCFG_MULISH } from "$lib/config";
     import { Iconblock, Txt } from "$lib/components";
 
     let { 
@@ -48,17 +48,16 @@
         }
     });
 
-    let txtstyle: TextBlockCfgTemp = $derived.by(() => {
+    let txtcfg: TextBlockCfgTemp = $derived.by(() => {
         let cfg: TextBlockCfgTemp = {
-            font: "Mulish",
-            lvl: "tab",
+            fontlvloptvals: FONTCFG_MULISH.tab,
+            fontfam: "Mulish",
             color: "#FFF",
             fontstyle: "normal",
-            letspace: 0.18,
             txtalign: "left",
             shdwstyle: "1px 1px 2px rgba(48, 48, 48, 0.25)",
-            fxstyle: "font-feature-settings: 'case' on, 'liga' off; text-decoration: none;",
-        }
+            fxstyle: "font-feature-settings: 'case' on, 'liga' off; text-decoration: none;"
+        };
         return cfg
     });
 
@@ -73,12 +72,12 @@
 {#if (isSelected(tabpagecfg, activpgcfg))}
     <a class="tab" href={tabUrl} style={selStyle}>
         <Iconblock icon={tabicon} style={"tab"} showpane={false} />
-        <Txt txt={tabpagecfg.name} txtstylecfg={txtstyle} />
+        <Txt txt={tabpagecfg.name} txtstylecfg={txtcfg} />
     </a>
 {:else}
     <a class="tab" href={tabUrl} onclick={onclick} style={normalStyle}>
         <Iconblock icon={tabicon} style={"tab"} showpane={false} />
-        <Txt txt={tabpagecfg.name} txtstylecfg={txtstyle} />
+        <Txt txt={tabpagecfg.name} txtstylecfg={txtcfg} />
     </a>
 {/if}
    

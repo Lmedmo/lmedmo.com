@@ -1,6 +1,6 @@
 <script lang="ts">
     import type { TextBlockCfgTemp, AppIconTemp } from "$lib/config";
-    import { findicon, DEFAULT_ICON } from "$lib/config";
+    import { FONTCFG_MULISH, findicon, DEFAULT_ICON } from "$lib/config";
     import { Iconblock, Txt, Tdiv } from "$lib/components";
 
     let {
@@ -22,22 +22,26 @@
     let hicon: AppIconTemp = $derived(iconkey ? findicon(iconkey) : DEFAULT_ICON);
     
     let htxtcfg: TextBlockCfgTemp = $derived({
-        font: "Mulish",
-        lvl: "h1",
+        fontfam: FONTCFG_MULISH.fontfamily,
+        fontlvloptvals: FONTCFG_MULISH.hi,
+        // fontfam: "Mulish",
+        // lvl: "Mh1",
         color: "#606060",
         fontstyle: "normal",
-        letspace: -0.48,
+        // letspace: -0.48,
         txtalign: "left",
         shdwstyle: "2.5px 2.5px 5px 0 rgba(48, 48, 48, 0.20)",
         fxstyle: "font-feature-settings: 'case' on, 'liga' off;",
     });
 
     let subhtxtcfg: TextBlockCfgTemp = $derived({
-        font: "Mulish",
-        lvl: "h3",
+        fontfam: FONTCFG_MULISH.fontfamily,
+        fontlvloptvals: FONTCFG_MULISH.hiii,
+        // fontfam: "Mulish",
+        // lvl: "h3",
         color: textcolor,
         fontstyle: "italic",
-        letspace: -0.56,
+        // letspace: -0.56,
         txtalign: "left",
         shdwstyle: "2.5px 2.8px 8px 0 rgba(61, 61, 61, 0.25)",
         fxstyle: "font-feature-settings: 'case' on, 'liga' off;",
@@ -52,7 +56,7 @@
 
     <div class="textboxcolumn">
         <div class="maintxt">
-          {#if mainhtxts.length > 1}
+          <!-- {#if mainhtxts.length > 1} -->
             {#each mainhtxts as mainhtxt, i }
               {#if ((i + 1) === mainhtxts.length)}
                 <Txt txt={mainhtxt} txtstylecfg={htxtcfg} />
@@ -61,9 +65,9 @@
                 <Tdiv accentcolor={color} />
               {/if}
             {/each}
-          {:else}
+          <!-- {:else}
             <Txt txt={mainhtxts[0]} txtstylecfg={htxtcfg} />
-          {/if}
+          {/if} -->
         </div>
 
         <div class="subtxt">
@@ -76,8 +80,10 @@
 <style>
     .dual-tier-heading {
         display: flex;
+        align-self: stretch;
         align-items: flex-start;
         padding: 35px 0 2px 3px;
+        flex-wrap: wrap;
     }
     .iconbox {
         display: flex;
@@ -95,10 +101,13 @@
     .maintxt {
         display: flex;
         align-items: center;
-        gap: 15px;
+        column-gap: 15px;
+        row-gap: 0px;
         align-self: stretch;
+        flex-wrap: wrap;
     }
     .subtxt {
-        display: inline-flex;
+        display: flex;
+        flex-wrap: wrap;
     }
 </style>

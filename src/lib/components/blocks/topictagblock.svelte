@@ -1,6 +1,6 @@
 <script lang="ts">
     import type { TextBlockCfgTemp, TopicTagTemp } from '$lib/config';
-    import { findtopic } from '$lib/config';
+    import { findtopic, FONTCFG_SONO } from '$lib/config';
     import { Txt, Iconblock } from '$lib/components';
 
     let { keyword }: { keyword: string } = $props();
@@ -14,11 +14,13 @@
     let boost = $derived(icon.boostcontrast);
 
     let txtstylecfg: TextBlockCfgTemp = $derived({
-        font: "Sono",
-        lvl: "tag",
+        fontlvloptvals: FONTCFG_SONO.tag,
+        fontfam: FONTCFG_SONO.fontfamily,
+        // fontfam: "Sono",
+        // lvl: "tag",
         color: color,
         fontstyle: "normal",
-        letspace: -1.44,
+        // letspace: -1.44,
         txtalign: "left",
         shdwstyle: "0.9px 0.7px 2px rgba(32, 32, 32, 0.30)",
         fxstyle: "font-kerning: none; font-feature-settings: 'ss03' on;",

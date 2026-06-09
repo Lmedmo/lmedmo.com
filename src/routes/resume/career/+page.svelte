@@ -4,17 +4,17 @@
     import { CAREER_INFO } from '$lib/data';
     import { PageViewframe } from '$lib/ui';
     import { Section, PageHeader, DualTierHeading, InfoBlock, KVP, NestedKVP } from '$lib/components';
-    import { CAREER_PAGECFG, CAREER_TILE, setPage, ABOUT_PAGECFGS, NODEGRID_TILEPATH } from '$lib/config';
+    import { CAREER_PAGECFG, CAREER_TILE, setPage, ABOUT_PAGECFGS } from '$lib/config';
 
     let pagecfg: AppPageCfgTemp = CAREER_PAGECFG;
-    
+
     setPage(pagecfg);
-    
+
     let tileimgpath = CAREER_TILE;
     let accentcolor = pagecfg.colors.main;
     let textcolor = pagecfg.colors.txtcolor;
     let headericon = pagecfg.iconset.std;
-    
+
     // let textcolor = `hsl(from ${accentcolor} h calc(s - 25) calc(l - 12))`;
 
     let resumepgs = ABOUT_PAGECFGS;
@@ -23,29 +23,8 @@
         options: resumepgs
     };
 
-  //~ Layer/Component Background Styles ~//
-    // let framebgstyle = $derived(`
-    //     box-shadow: 6px 6px 20px 0 rgba(77, 77, 77, 0.20) inset, -6px -6px 20px 0 ${pageshadcolor}66 inset;
-    //     background: 
-    //         linear-gradient(180deg, rgba(255, 255, 255, 0.00) 80%, #FFF 98%),
-    //         linear-gradient(97deg, ${pagegradDark} 2.36%, ${pagegradLight} 84.47%);
-    // `);
-    // let canvasbgstyle = $derived(`
-    //     background: url(${CAREER_TILE}) 0px 0px / 4% auto repeat;
-    //     backdrop-filter: blur(32.5px);
-    // `);
-    let hdr_bg = $derived(`
-        background: linear-gradient(180deg, #ffffff00 0%, #FFF 65%);
-    `);
-    let body_bg = $derived(`
-        background:
-            url(${NODEGRID_TILEPATH}) 0px 0px / 2% auto repeat,
-            linear-gradient(180deg, #FFF 0%, #fffffff5 30%, #fffffff5 60%, #FFF 100%);
-        background-blend-mode: plus-lighter, normal;
-    `);
-
     let jobs: JobTemp[] = CAREER_INFO;
-    
+
     let job_a = jobs[0];
     let job_b = jobs[1];
     let job_c = jobs[2];
@@ -62,16 +41,15 @@
 
 <!--& Canvas Contents -->
 {#snippet contents()}
-    <PageHeader hdrtxt={pagecfg.name} 
-        pos={"left"} 
-        ord={"*:txt"} 
-        hasImg={true} 
-        imgpath={headericon.src} 
-        imgtype={"icon"} 
-        boxBgfill={hdr_bg}
+    <PageHeader hdrtxt={pagecfg.name}
+        pos={"left"}
+        ord={"*:txt"}
+        hasImg={true}
+        imgpath={headericon.src}
+        imgtype={"icon"}
     />
 
-    <div class="bodyBox" style={body_bg}>
+    <div class="bodyBox">
         <Section content={sec_content_a} heading={sec_head_a} {accentcolor}
             showblockspan={true}
         />
@@ -92,7 +70,7 @@
 
 {#snippet sec_content_a()}
     <InfoBlock blocks={blocks} {accentcolor} />
-    
+
     {#snippet blocks()}
         <KVP accentcolor={textcolor} keytxt={"Tenure:"} valuetxt={`
             ${job_a.tenure.start} - ${job_a.tenure.is_current ? "Current" : job_a.tenure.end}
@@ -134,7 +112,7 @@
 
 {#snippet sec_content_c()}
     <InfoBlock blocks={blocks} {accentcolor} />
-    
+
     {#snippet blocks()}
         <KVP accentcolor={textcolor} keytxt={"Tenure:"} valuetxt={`
             ${job_c.tenure.start} - ${job_c.tenure.is_current ? "Current" : job_c.tenure.end}
@@ -152,11 +130,11 @@
 <style>
     .bodyBox {
         display: flex;
-        min-width: 372px;
+        /*min-width: 372px;*/
         padding-bottom: 40px;
         flex-direction: column;
         align-items: center;
         align-self: stretch;
-        flex: 1 0 0;
+        /*flex: 1 0 0;*/
     }
 </style>

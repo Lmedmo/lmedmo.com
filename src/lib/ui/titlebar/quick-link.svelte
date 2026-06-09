@@ -1,6 +1,6 @@
 <script lang="ts">
     import type { LinkTemp } from "$lib/data";
-    import { LinkIcon, GithubIcon, LinkedinIcon, XIcon } from "$lib/components/symbols";
+    import { LinkBtn, GithubBtn, LinkedinBtn, XBtn, EmailBtn } from "$lib/components/symbols";
 
     let {
         link,
@@ -12,19 +12,21 @@
 
     let color = $derived(accentcolor);
 
-    let size: number = 42;
+    let size: number = 46;
 
     let desc = $derived(link.type);
 </script>
 
 <a href={link.url} target="_blank" rel="noopener noreferrer">
     {#if (desc === "GitHub")}
-        <GithubIcon {color} {size} />
+        <GithubBtn {color} {size} />
     {:else if (desc === "X")}
-        <XIcon {color} {size} />
+        <XBtn {color} {size} />
     {:else if (desc === "LinkedIn")}
-        <LinkedinIcon {color} {size}/>
+        <LinkedinBtn {color} {size}/>
+    {:else if (desc === "Email")}
+        <EmailBtn {color} {size} />
     {:else}
-        <LinkIcon {color} {size} />
+        <LinkBtn {color} {size} />
     {/if}
 </a>

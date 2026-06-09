@@ -3,16 +3,19 @@
     import { Txt } from "$lib/components";
     import { asset } from "$app/paths";
     import { BoxSelectNode } from "$lib/components";
+    import { FONTCFG_MULISH, FONTCFG_SONO } from "$lib/config";
     // import Node from "./boxselectnode.svelte";
 
     let { htxt, nodecolor }: { htxt: string, nodecolor: string } = $props();
 
     let txtstyle: TextBlockCfgTemp = {
-        font: "Sono",
-        lvl: "h1",
+        fontlvloptvals: FONTCFG_SONO.hi,
+        fontfam: FONTCFG_SONO.fontfamily,
+        // fontfam: "Sono",
+        // lvl: "h1",
         color: "#4d4d4d",
         fontstyle: "normal",
-        letspace: -3.36,
+        // letspace: -3.36,
         txtalign: "center",
         shdwstyle: "2.5px 2.8px 5px 0 rgba(48, 48, 48, 0.20)",
         fxstyle: "font-variant-numeric: slashed-zero; font-feature-settings: 'case' on, 'ss03' on;",

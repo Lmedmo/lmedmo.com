@@ -1,6 +1,6 @@
 <script lang="ts">
     import type { TextBlockCfgTemp } from "$lib/config";
-    import { to_txtstyle } from "$lib/config";
+    import { FONTCFG_RED_HAT_MONO, to_txtstyle } from "$lib/config";
 
     let { txt, indentLvl }: { txt: string, indentLvl: number } = $props();
 
@@ -9,11 +9,10 @@
     let txtstyle = $derived.by(() => {
         let color: string = (indentLvl === 1) ? "#99CC00" : (indentLvl === 2) ? "#FF8700" : "#CACACA";
         let cfg: TextBlockCfgTemp = {
-            font: "Red-Hat-Mono",
-            lvl: "reg",
+            fontlvloptvals: FONTCFG_RED_HAT_MONO.reg,
+            fontfam: FONTCFG_RED_HAT_MONO.fontfamily,
             color: color,
             fontstyle: "normal",
-            letspace: -0.36,
             txtalign: "left",
             shdwstyle: "1px 1px 2px rgba(16, 16, 16, 0.20)",
             fxstyle: "font-variant-numeric: stacked-fractions; font-feature-settings: 'case' on, 'ss01' on;",

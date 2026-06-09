@@ -2,7 +2,7 @@
     import type { TextBlockCfgTemp } from '$lib/config';
     import type { CharSymbolOpt } from '$lib/components';
     import { ArrowLong } from '$lib/components';
-    import { to_txtstyle } from "$lib/config";
+    import { to_txtstyle, FONTCFG_MULISH } from "$lib/config";
 
     let { 
         keytxt = "",
@@ -19,30 +19,28 @@
     } = $props();
 
     let k: TextBlockCfgTemp = $derived({
-        font: "Mulish",
-        lvl: "bold",
+        fontlvloptvals: FONTCFG_MULISH.bold,
+        fontfam: FONTCFG_MULISH.fontfamily,
         polychromatic: false,
         color: accentcolor,
         fontstyle: "normal",
-        letspace: 0.18,
         txtalign: "left",
         shdwstyle: "1px 1px 2px 0 rgba(32, 32, 32, 0.20)",
         fxstyle: "font-feature-settings: 'case' on, 'liga' off;"
     });
 
     let v: TextBlockCfgTemp = {
-        font: "Mulish",
-        lvl: "reg",
+        fontlvloptvals: FONTCFG_MULISH.reg,
+        fontfam: FONTCFG_MULISH.fontfamily,
         polychromatic: false,
         color: "#282828",
         fontstyle: "normal",
-        letspace: 0.18,
         txtalign: "left",
         shdwstyle: "1px 1px 2px rgba(16, 16, 16, 0.20)",
         fxstyle: "font-feature-settings: 'case' on, 'liga' off;"
     };
 
-    let sepcolor = $derived(sepcharcolor ? sepcharcolor : accentcolor); // if not provided, use keytxtcfg color;
+    let sepcolor = $derived(sepcharcolor ? sepcharcolor : accentcolor);
 
     let keytxtstyle = $derived(to_txtstyle(k));
 

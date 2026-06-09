@@ -2,18 +2,21 @@
     import type { AppPageCfgTemp, AppPageSidebarCfgTemp } from '$lib/config';
     import type { EducationInfoTemp } from '$lib/data';
     import { PageViewframe } from '$lib/ui';
-    import { setPage, ABOUT_PAGECFGS, EDU_PAGECFG, EDUCATION_TILE } from '$lib/config';
+    import { setPage, ABOUT_PAGECFGS, EDU_PAGECFG, EDUCATION_TILE, FONTCFG_MULISH } from '$lib/config';
     import { Section, PageHeader, Heading, InfoBlock, KVP, NestedKVP } from '$lib/components';
     import { EDU_INFO } from '$lib/data';
 
     let pagecfg: AppPageCfgTemp = EDU_PAGECFG;
-    
+
     setPage(pagecfg);
 
     let tileimgpath = EDUCATION_TILE;
     let accentcolor = pagecfg.colors.main;
     let textcolor = pagecfg.colors.txtcolor;
     let headericon = pagecfg.iconset.std;
+
+    let font = "Mulish";
+    let fc = FONTCFG_MULISH;
 
     let resumepgs = ABOUT_PAGECFGS;
     let sidebarcfg: AppPageSidebarCfgTemp = {
@@ -24,7 +27,7 @@
   //~ Layer/Component Background Styles ~//
     // let framebgstyle = $derived(`
     //     box-shadow: 6px 6px 20px 0 rgba(77, 77, 77, 0.20) inset, -6px -6px 20px 0 ${pageshadcolor}66 inset;
-    //     background: 
+    //     background:
     //         linear-gradient(180deg, rgba(255, 255, 255, 0.00) 80%, #FFF 98%),
     //         linear-gradient(97deg, ${pagegradDark} 2.36%, ${pagegradLight} 84.47%);
     // `);
@@ -58,11 +61,11 @@
 
 <!--& Canvas Contents -->
 {#snippet contents()}
-    <PageHeader hdrtxt={pagecfg.name} 
-        pos={"left"} 
-        ord={"*:txt"} 
-        hasImg={true} 
-        imgpath={headericon.src} 
+    <PageHeader hdrtxt={pagecfg.name}
+        pos={"left"}
+        ord={"*:txt"}
+        hasImg={true}
+        imgpath={headericon.src}
         imgtype={"icon"}
     />
 
@@ -80,14 +83,14 @@
 <!-- )) Sections (( -->
 <!--$ Section A ------------------------------------------------------->
 {#snippet sec_head_a()}
-    <Heading htxt={hs.school.level} lvl={"h1"} {accentcolor} />
+    <Heading htxt={hs.school.level} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} />
 {/snippet}
 
 {#snippet sec_content_a()}
     <InfoBlock blocks={hsblocks} {accentcolor} htxtbox={htxtbox_hs} />
 
     {#snippet htxtbox_hs()}
-        <Heading htxt={hs.school.name} lvl={"h2"} {accentcolor}
+        <Heading htxt={hs.school.name} hlvl={"h2"} {accentcolor} {font} flovs={fc.hii ? fc.hii : fc.reg}
             iconkey={hs.school.meta.iconkey}
             showiconpane={true}
         />
@@ -95,7 +98,7 @@
 
     {#snippet hsblocks()}
         <KVP keytxt={"Location: "} valuetxt={hsloc} {accentcolor} />
-    
+
         <KVP keytxt={"Graduation (date): "} valuetxt={hs.date_graduated} {accentcolor} />
 
         <KVP keytxt={`Received ${hs.credential.type} (date): `} valuetxt={hs.credential.date_received} {accentcolor} />
@@ -106,14 +109,14 @@
 
 <!--$ Section B ------------------------------------------------------->
 {#snippet sec_head_b()}
-      <Heading htxt={ps.school.level} lvl={"h1"} {accentcolor} />
+      <Heading htxt={ps.school.level} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} />
 {/snippet}
 
 {#snippet sec_content_b()}
     <InfoBlock blocks={psblocks} {accentcolor} htxtbox={htxtbox_ps} />
 
     {#snippet htxtbox_ps()}
-        <Heading htxt={ps.school.name} lvl={"h2"} {accentcolor}
+        <Heading htxt={ps.school.name} hlvl={"h2"} {accentcolor} {font} flovs={fc.hii ? fc.hii : fc.reg}
             iconkey={ps.school.meta.iconkey}
             showiconpane={true}
         />
@@ -140,11 +143,11 @@
     .bodyBox {
         /* background-color: darkgray; */
         display: flex;
-        min-width: 378px;
+        /*min-width: 378px;*/
         padding-bottom: 40px;
         flex-direction: column;
         align-items: center;
-        flex: 1 0 0;
+        /*flex: 1 0 0;*/
         align-self: stretch;
     }
 </style>

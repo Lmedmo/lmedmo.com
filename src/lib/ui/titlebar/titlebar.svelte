@@ -3,7 +3,7 @@
     import type { LinkTemp } from "$lib/data";
     import { page } from "$app/state";
     import { innerWidth } from 'svelte/reactivity/window';
-    import { AppConfig, getPageByUrl } from "$lib/config";
+    import { AppConfig, getPageByUrl, FONTCFG_MULISH } from "$lib/config";
     import { Iconblock, Txt } from '$lib/components';
     import { TbTab, Qlink } from "$lib/ui";
 
@@ -21,22 +21,21 @@
     let deskminwidth = AppConfig.desktopminwidth;
 
     let tbwidth = $derived(innerWidth.current);
-    
+
     let url = $derived(page.url.pathname);
     let currentPage: AppPageCfgTemp = $derived(getPageByUrl(url));
-    
+
     let pagecolor: string = $derived(currentPage.colors.main);
     let pageicon: AppIconTemp = $derived(currentPage.iconset.alt);
 
     let titletxtcfg: TextBlockCfgTemp = $derived({
-        font: "Mulish",
-        lvl: "tbar",
+        fontlvloptvals: FONTCFG_MULISH.tbar,
+        fontfam: "Mulish",
         color: "#404040",
         fontstyle: "normal",
-        letspace: .18,
         txtalign: "left",
         shdwstyle: "1px 1px 2px rgba(48, 48, 48, 0.25)",
-        fxstyle: "font-feature-settings: 'case' on, 'liga' off;",
+        fxstyle: "font-feature-settings: 'case' on, 'liga' off;"
     });
 
     let mainpgs: AppPageCfgTemp[] = $derived(pages.filter((pg) => pg.parent === 0));
@@ -69,7 +68,7 @@
         {#each links as link}
             <Qlink {link} accentcolor={pagecolor} />
         {/each}
-    </div> 
+    </div>
   {/if}
 </div>
 
@@ -151,7 +150,7 @@
         box-sizing: border-box;
         justify-content: center;
         align-items: center;
-        gap: 10px;
+        gap: 8px;
         /* position: absolute; */
         /* right: 0; */
         /* align-self: stretch; */
