@@ -3,7 +3,7 @@ import type { AppIconTemp, AppPageIconSet } from "$lib/config";
 import { ABOUT_TABICON } from "$lib/config";
 
 
-const PG_PATH: string = "/icons/_ui/_pgs/skills";
+const PG_PATH: string = "/icons/_ui/_pageicons/skills";
 
 
 export const SKILLS_STDICON: AppIconTemp = {

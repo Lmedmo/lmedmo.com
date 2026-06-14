@@ -2,7 +2,7 @@ import { asset } from "$app/paths";
 import type { AppIconTemp, AppPageIconSet } from "$lib/config";
 import { ABOUT_TABICON } from "$lib/config";
 
-const PG_PATH: string = "/icons/_ui/_pgs/edu";
+const PG_PATH: string = "/icons/_ui/_pageicons/edu";
 
 export const EDU_STDICON: AppIconTemp = {
     key: "icon",

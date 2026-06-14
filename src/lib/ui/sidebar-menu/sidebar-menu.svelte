@@ -3,7 +3,7 @@
     import type { AppPageCfgTemp } from "$lib/config";
     import MenuButton from "./sidebar-button.svelte";
 
-    let { 
+    let {
         pages,
         currentpage,
         normalposition
@@ -61,17 +61,18 @@
     }
     .buttonbar {
         display: flex;
+        box-sizing: border-box;
         flex-direction: column;
         justify-content: center;
         padding: 10px 5px;
         align-items: flex-start;
-        gap: 30px;
+        gap: 25px;
         border-radius: 18px;
         background: rgba(208, 208, 208, 0.60);
         box-shadow:
             -3px -3px 4px 0 rgba(255, 255, 255, 0.40) inset,
             3px 2px 4px 0 rgba(255, 255, 255, 0.55) inset,
             5px 6px 15px 0 rgba(0, 0, 0, 0.25);
-        backdrop-filter: blur(5px);
+        backdrop-filter: blur(10px);
     }
 </style>

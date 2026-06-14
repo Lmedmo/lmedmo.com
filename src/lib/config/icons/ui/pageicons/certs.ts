@@ -3,7 +3,7 @@ import { asset } from "$app/paths";
 import { ABOUT_TABICON } from "$lib/config";
 
 
-const PG_PATH: string = "/icons/_ui/_pgs/certs";
+const PG_PATH: string = "/icons/_ui/_pageicons/certs";
 
 
 export const CERTS_STDICON: AppIconTemp = {

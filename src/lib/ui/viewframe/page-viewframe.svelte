@@ -5,28 +5,28 @@
     import { AppConfig } from "$lib/config";
     import { SidebarMenu, MobileActionBar } from "$lib/ui";
 
-    let { 
+    let {
         contents,
         pagecfg,
         tileimgpath,
         sidebarcfg,
-    }: { 
+    }: {
         contents: Snippet,
         pagecfg: AppPageCfgTemp,
         tileimgpath?: string,
         sidebarcfg: AppPageSidebarCfgTemp
     } = $props();
 
-    
+
     let pgcfg: AppPageCfgTemp = $derived(pagecfg);
 
     let framecolor = $derived(pgcfg.colors.frameStroke);
     let fgradL = $derived(pgcfg.colors.frameGradL);
     let fgradD = $derived(pgcfg.colors.frameGradD);
-    
+
     let deskminwidth = AppConfig.desktopminwidth;
     let vfwidth: number = $derived(innerWidth.current ? innerWidth.current : deskminwidth);
-    
+
     let sbtoggle: boolean = $state(false);
     let sbdisplay: SidebarDisplayOpt = $derived(sidebarcfg.display);
     let sbpages: AppPageCfgTemp[] = $derived(sidebarcfg.options);
@@ -39,8 +39,8 @@
         let style = `
             border-radius: 20px;
             border: 3px solid ${framecolor};
-            background: 
-                linear-gradient(180deg, 
+            background:
+                linear-gradient(180deg,
                     rgba(255, 255, 255, 0.00) 0%,
                     #FFF 10%,
                     rgba(255, 255, 255, 0.94) 50%,
@@ -96,7 +96,8 @@
         flex: 1 0 0;
         align-self: stretch;
         border-radius: 20px;
-        overflow: auto;
+        overflow-x: clip;
+        overflow-y: scroll;
         scrollbar-width: none;
         scrollbar-gutter: stable;
         scrollbar-color: rgba(0, 0, 0, 0.05) transparent;
@@ -143,7 +144,7 @@
     /* Experimenting (webkit-scrollbars) */
     /*
         .content-canvas::-webkit-scrollbar {
-            width: 10px;  ~ sets thickness of the whole vertical scrollbar 
+            width: 10px;  ~ sets thickness of the whole vertical scrollbar
             background-color: rgba(0, 0, 0, 0.0);  ~ sets background of the whole scrollbar area
         }
         .content-canvas::-webkit-scrollbar-track {

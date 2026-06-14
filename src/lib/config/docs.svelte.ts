@@ -9,7 +9,7 @@ export interface AppDocObj {
 
 //$ Document Mappings ---------------------------------------------------------------- */
 export const DOC_CV: AppDocObj = {
-    filepath: asset("/docs/v3.0.3-logan-edmondson-resume.pdf"),
+    filepath: asset("/docs/v3.0.6-logan-edmondson-resume.pdf"),
     filename: "v3.0.3-logan-edmondson-resume.pdf"
 }
 export const DOC_REF_ANOBLE_PDF: AppDocObj = {

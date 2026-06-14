@@ -1,9 +1,10 @@
 <script lang="ts">
     import type { Snippet } from "svelte";
-    import type { AppIconTemp, FontFamilyOpt, TextBlockCfgTemp, TextLevelOpt, TxtStyleDefTemp } from "$lib/config";
+    import type { AppIconTemp, FontFamilyOpt, TextBlockCfgTemp, TxtStyleDefTemp } from "$lib/config";
+    import { innerWidth } from 'svelte/reactivity/window';
     import { DEFAULT_ICON, findicon, AppConfig, FONTCFG_MULISH, FONTCFG_GEIST_PX_SQR } from "$lib/config";
-    import { Iconblock, InfoIcon, ArrowCap, ArrowVec, ArrowThin, Txt } from "$lib/components";
-    
+    import { Iconblock, ArrowCap, ArrowVec, ArrowThin, Txt } from "$lib/components";
+
     let {
         htxt,
         hlvl,
@@ -29,6 +30,9 @@
     } = $props();
 
     let maxW = AppConfig.contentmaxwidth;
+    let deskminwidth = AppConfig.desktopminwidth;
+    let vfwidth: number = $derived(innerWidth.current ? innerWidth.current : deskminwidth);
+    let mobileUIshown: boolean = $derived(vfwidth < deskminwidth);
     let hicon: AppIconTemp = $derived(iconkey ? findicon(iconkey) : DEFAULT_ICON);
 
     let hblockstyle = $derived.by(() => {
@@ -46,7 +50,7 @@
         }
 
         return `
-            padding: ${top}px ${r}px ${bot}px ${l}px; 
+            padding: ${top}px ${r}px ${bot}px ${l}px;
             max-width: ${maxW}px;
         `
     });
@@ -59,9 +63,9 @@
         switch (hlvl) {
             case "h1": {
                 shd = "2.5px 2.8px 5px rgba(48, 48, 48, 0.20)";
-                break; 
+                break;
             }
-            case "h2": { 
+            case "h2": {
                 color = "#707070";
                 shd = "2.5px 2.5px 5px rgba(48, 48, 48, 0.20)";
                 break;
@@ -75,11 +79,11 @@
                 ff = "Geist-Pixel-Sqr";
                 color = `hsl(from ${accentcolor} h calc(s - 25) calc(l - 20))`;
                 shd = "1px 1px 2.2px rgba(48, 48, 48, 0.25)";
-                break; 
+                break;
             }
             case "alt_h1": {
                 shd = "2.5px 2.8px 5px rgba(48, 48, 48, 0.20)";
-                break; 
+                break;
             }
         }
 
@@ -115,7 +119,7 @@
     let [charstyle, charsize, charcolor] = $derived.by(() => {
         let sz = 0;
         let c = "#000000";
-        
+
         switch (hlvl) {
             case "h1": { sz = 40; c = `${accentcolor}`; break; }
             case "h2": { sz = 32; c = `${accentcolor}`; break; }
@@ -159,7 +163,7 @@
       {/if}
     </div>
   {/if}
-    
+
   {#if buttons}
     <div class="buttonbox">
         {@render buttons()}
