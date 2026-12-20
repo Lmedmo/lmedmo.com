@@ -1,4 +1,4 @@
-import adapter from '@sveltejs/adapter-cloudflare';
+import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { defineConfig } from 'vite';
@@ -14,9 +14,9 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 
-			// Deployed on Cloudflare (same adapter the live site used before the SvelteKit 3 move).
+			// Deployed on Cloudflare Pages as a static SPA (ssr is off in +layout.ts).
 			// SvelteKit 3 no longer reads svelte.config.js, so kit options live here.
-			adapter: adapter()
+			adapter: adapter({ fallback: 'index.html' })
 		})
 	]
 });
