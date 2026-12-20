@@ -1,7 +1,9 @@
 <script lang="ts">
-    import type { AppIconTemp, TextBlockCfgTemp } from "$lib/config";
-    import { Txt } from "$lib/components";
-    import { findicon, DEFAULT_ICON, FONTCFG_SONO } from "$lib/config";
+    import { asset } from '$app/paths';
+    import type { AssetPath } from '$app/types';
+    import type { AppIconTemp, TextBlockCfgTemp } from "#lib/config";
+    import { Txt } from "#lib/components";
+    import { findicon, DEFAULT_ICON, FONTCFG_SONO } from "#lib/config";
 
     let { 
         url,
@@ -64,7 +66,7 @@
             `;
         }
     });
-
+    let btniconsrc = $derived(asset(`${btnicon.pack}/${btnicon.key}.svg` as AssetPath));
     let iconstyle = $derived.by(() => {
         if (hovered) {
             return `
@@ -87,7 +89,7 @@
 
 
 <a class="canvasnavbutton" href={url} {onmouseenter} {onmouseleave}>
-    <img class="icon" src={btnicon.src} alt={btnicon.alt} style={iconstyle} />
+    <img class="icon" src={btniconsrc} alt={btnicon.alt} style={iconstyle} />
   
     <div class="labelbox" style={labelstyle}>
         <Txt txt={labeltxt} txtstylecfg={txtstyle} />
@@ -120,8 +122,9 @@
         /* corner-shape: squircle; */
         /* corner-shape: superellipse(2); */
         /* border-radius: 18.28px; */
-        border-radius: 20px;
-        background: rgba(255, 255, 255, 0.00);
+        border-radius: 24px;
+        background: none;
+        /* background: rgba(255, 255, 255, 0.00); */
         flex-shrink: 0;
     }
     .labelbox {

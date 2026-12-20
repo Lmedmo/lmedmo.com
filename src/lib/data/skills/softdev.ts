@@ -1,4 +1,4 @@
-import type { SkillTemp } from "./sets";
+import type { MainSkillsetTemp, SkillTemp, SubSkillsetTemp } from "./sets";
 
 
 //) SKILL DEFINITIONS ---------------------------------------------------------------------- //
@@ -6,10 +6,10 @@ export const SKILL_SOFTWDES: SkillTemp = {
     name: "Design Patterns and Core Concepts",
     details: "Solid understanding of fundamental software design patterns and other core development concepts such as object-oriented programming, Model-View-Controller (MVC) architecture, Model-View-ViewModel (MVVM) architecture, the Agile Method, and more.",
     meta: { 
-        iconkey: "softwdes", 
+        iconkey: "softwaredes", 
         last_updated: "", 
         hide: false, 
-        topickeys: [ "sdlc" ],
+        topickeys: [ "sdlcL" ],
         links: []
     }
 };
@@ -18,7 +18,7 @@ export const SKILL_VERSCTRL: SkillTemp = {
     name: "Version Control",
     details: "Experienced using Git (CLI) and Git based tools / services, most notably GitHub, GitLab, GitButler, GitKraken, and Tower. Additional experience with building self-hosted Git / GitLab servers for use with document, media, and code repositories.",
     meta: { 
-        iconkey: "versctrl", 
+        iconkey: "versionctrl", 
         last_updated: "", 
         hide: false, 
         topickeys: ["git", "gitlab"], 
@@ -44,10 +44,10 @@ export const SKILL_PWRSHELL: SkillTemp = {
     details: "Experience authoring scripts to automate Windows endpoint and Active Directory related tasks such as modifying user & computer objects, deploying software packages and updates, gathering device metrics and more.",
     experience_level: "Advanced",
     meta: { 
-        iconkey: "powershell", 
+        iconkey: "powershellL", 
         last_updated: "", 
         hide: false, 
-        topickeys: ["ms_ad"], 
+        topickeys: ["ad"], 
         links: []
     }
 };
@@ -109,7 +109,7 @@ export const SKILL_OTHERLANG: SkillTemp = {
     details: "Bash / Zsh, Go (Golang), C# / .NET, Swift, Nim, and Elixir.",
     experience_level: "Beginner",
     meta: { 
-        iconkey: "codelang", 
+        iconkey: "programming", 
         last_updated: "", 
         hide: false, 
         topickeys: ["dotnet"], 
@@ -119,12 +119,9 @@ export const SKILL_OTHERLANG: SkillTemp = {
 
 
 //% SKILLS ---------------------------------------------------------------------- //
-export const DEVGEN_SKILLS: SkillTemp[] = [
+export const DEV_SKILLS: SkillTemp[] = [
     SKILL_SOFTWDES,
-    SKILL_VERSCTRL
-];
-
-export const CODELANGS_SKILLS: SkillTemp[] = [
+    SKILL_VERSCTRL,
     SKILL_RUST,
     SKILL_PWRSHELL,
     SKILL_PYTHON,
@@ -133,6 +130,22 @@ export const CODELANGS_SKILLS: SkillTemp[] = [
     SKILL_PHP,
     SKILL_OTHERLANG
 ];
+
+// export const CODELANGS_SKILLS: SkillTemp[] = [
+
+// ];
+
+//& SUBSKILLSETS ------------------------------------------------------------------- //
+// export const SUBSET_DEVGEN: SubSkillsetTemp = {
+//     name: "Software Development Practices",
+//     iconkey: "softwareeng",
+//     skills: DEVGEN_SKILLS
+// };
+// export const SUBSET_CODELANGS: SubSkillsetTemp = {
+//     name: "Languages",
+//     iconkey: "codelang",
+//     skills: CODELANGS_SKILLS
+// };
 
 
 

@@ -1,3 +1,5 @@
+import type { AppIconTemp } from "#lib/config";
+
 export interface LocationInfo {
   city: string;
   state: string;
@@ -8,8 +10,10 @@ export type LinkTypeOption = "GitHub" | "LinkedIn" | "X" | "Website" | "Email" |
 
 export interface LinkTemp {
     type: LinkTypeOption;
-    username: string;
-    url: string;
+    displayname: string;
+		url: string;
+		icon?: AppIconTemp;
+		hovicon?: AppIconTemp;
 }
 
 export interface InfoMetadataTemp {

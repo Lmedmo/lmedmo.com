@@ -1,6 +1,6 @@
 <script lang="ts">
-    import type { TextBlockCfgTemp } from "$lib/config";
-    import { to_txtstyle, FONTCFG_RED_HAT_MONO } from "$lib/config";
+    import type { TextBlockCfgTemp } from "#lib/config";
+    import { to_txtstyle, FONTCFG_RED_HAT_MONO } from "#lib/config";
 
     let { txtarr }: { txtarr: string[] } = $props();
     

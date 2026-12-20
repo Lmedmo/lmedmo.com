@@ -1,4 +1,4 @@
-import type { JobDutyTemp, EmployerTemp, InfoMetadataTemp } from "$lib/data";
+import type { JobDutyTemp, EmployerTemp, InfoMetadataTemp } from "#lib/data";
 import { EMPLOYER_CDI, EMPLOYER_TLPG, EMPLOYER_ABB } from "./employers";
 import { CDI_DUTIES, TLPG_DUTIES, ABB_DUTIES } from "./jobduties";
 
@@ -24,7 +24,7 @@ export const JOBINFO_CDI: JobTemp = {
     salary: "$XX,XXX.00 annually — Will provide upon request",
     duties: CDI_DUTIES,
     meta: { 
-        iconkey: "cdi", 
+        iconkey: "turfwayD", 
         last_updated: "", 
         hide: false, 
         topickeys: [ "cisco" ], 

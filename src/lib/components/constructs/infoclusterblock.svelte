@@ -1,5 +1,6 @@
 <script lang="ts">
     import type { Snippet } from "svelte";
+    import { AppState } from "#lib/config";
 
     let { 
         htxtbox,
@@ -11,12 +12,12 @@
         accentcolor: string,
     } = $props();
 
-    let panestyle = $derived.by(() => {
-        let s: string = `
-            border: 2px solid ${accentcolor}40;
-        `;
-        return s
-    });
+    // Glass pane from the v4 layout: light = frosted white, dark = smoked black. Same inner-highlight rim on both.
+    let panestyle = $derived(
+        AppState.theme === "dark"
+            ? "background: linear-gradient(96deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.35) 100%);"
+            : "background: linear-gradient(96deg, rgba(250, 250, 250, 0.60) 0%, rgba(250, 250, 250, 0.50) 100%);"
+    );
 </script>
 
 
@@ -55,14 +56,11 @@
         align-self: stretch;
         gap: 20px;
         flex-wrap: wrap;
-        border-radius: 28px;
-        corner-shape: squircle;
-        background: 
-            linear-gradient(0deg, rgba(0, 0, 0, 0.20) 0%, rgba(0, 0, 0, 0.20) 100%),
-            rgba(255, 255, 255, 0.95)
-        ;
-        background-blend-mode: difference, color-burn;
-        box-shadow: 4px 8px 15px 0 rgba(80, 80, 80, 0.15);
-        backdrop-filter: blur(15px);
+        border-radius: 22px;
+        box-shadow:
+            4px 4px 10px 0 rgba(64, 64, 64, 0.10),
+            2px 2px 5px 0 rgba(255, 255, 255, 0.35) inset,
+            -2px -2px 5px 0 rgba(255, 255, 255, 0.35) inset;
+        backdrop-filter: blur(2.5px);
     }
 </style>

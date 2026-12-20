@@ -1,4 +1,4 @@
-import type { InfoMetadataTemp } from '$lib/data';
+import type { InfoMetadataTemp } from '#lib/data';
 
 
 export interface ReferenceInfoTemp {
@@ -23,8 +23,8 @@ export const REF_DDRIFMEYER: ReferenceInfoTemp = {
         hide: false,
         topickeys: [],
         links: [
-            { type: "Email",     username: "",  url: "mailto:westdrif@gmail.com"    },
-            { type: "LinkedIn",  username: "",  url: "https://www.linkedin.com/in/" }
+            { type: "Email",     displayname: "",  url: "mailto:westdrif@gmail.com"    },
+            { type: "LinkedIn",  displayname: "",  url: "https://www.linkedin.com/in/" }
         ]
     }
 }
@@ -41,8 +41,8 @@ export const REF_ANOBLE: ReferenceInfoTemp = {
         hide: false,
         topickeys: [],
         links: [
-            { type: "Email",     username: "",  url: "mailto:anoble@abboptical.com" },
-            { type: "LinkedIn",  username: "",  url: "https://www.linkedin.com/in/" }
+            { type: "Email",     displayname: "",  url: "mailto:anoble@abboptical.com" },
+            { type: "LinkedIn",  displayname: "",  url: "https://www.linkedin.com/in/" }
         ]
     }
 }
@@ -59,8 +59,8 @@ export const REF_BJING: ReferenceInfoTemp = {
         hide: false,
         topickeys: [],
         links: [
-            { type: "Email",     username: "",  url: "mailto:bill.jing@kctcs.edu" },
-            { type: "LinkedIn",  username: "",  url: "https://www.linkedin.com/in/" }
+            { type: "Email",     displayname: "",  url: "mailto:bill.jing@kctcs.edu" },
+            { type: "LinkedIn",  displayname: "",  url: "https://www.linkedin.com/in/" }
         ]
     }
 }

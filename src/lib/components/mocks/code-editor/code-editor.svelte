@@ -1,7 +1,7 @@
 <script lang="ts">
-    import type { TextBlockCfgTemp } from '$lib/config';
-    import type { BasicInfoTemp } from '$lib/data';
-    import { AppConfig, FONTCFG_RED_HAT_MONO, to_txtstyle } from '$lib/config';
+    import type { TextBlockCfgTemp } from '#lib/config';
+    import type { BasicInfoTemp } from '#lib/data';
+    import { AppConfig, FONTCFG_RED_HAT_MONO, to_txtstyle } from '#lib/config';
     import Bracket from './bracket.svelte';
     import Field from './field.svelte';
     import FiletabBar from './filetab-bar.svelte';
@@ -11,14 +11,14 @@
     let { info }: { info: BasicInfoTemp } = $props();
 
     let breadcrumb = ["lmedmo", "resume", "src", "lib", "data", "basic.json"];
-    
+
     let fullname: string = $derived(`${info.first_name} ${info.last_name}`);
-    let email: string = $derived(info.meta.links.find(l => l.type === "Email")?.username || "");
-    let github: string = $derived(info.meta.links.find(l => l.type === "GitHub")?.username || "");
+    let email: string = $derived(info.meta.links.find(l => l.type === "Email")?.displayname || "");
+    let github: string = $derived(info.meta.links.find(l => l.type === "GitHub")?.displayname || "");
     let bg: string = $derived(info.background);
 
     let style = $derived(`max-width: ${AppConfig.contentmaxwidth}px;`);
-    
+
     let lnumtxtstyle: string = $derived.by(() => {
         let cfg: TextBlockCfgTemp = {
             fontlvloptvals: FONTCFG_RED_HAT_MONO.reg,
@@ -55,7 +55,7 @@
                     <div class="lnum" style={lnumtxtstyle}>1</div>
                     <div class="lntxt" style={calcpad(0)}>
                         <Bracket type="open" indentLvl={0} />
-                    </div> 
+                    </div>
                 </div>
                 <div class="line" id="ln-ii">
                     <div class="lnum" style={lnumtxtstyle}>2</div>
@@ -94,7 +94,7 @@
                         <Bracket type="close" indentLvl={1} />
                     </div>
                 </div>
-                
+
                 {@render blankline(8)}
 
                 <div class="line" id="ln-ix">
@@ -146,9 +146,9 @@
         flex: 1 0 0;
         border-radius: 25px 25px 0 0;
         background: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.00) 100%);
-        box-shadow: 
-            2px 2px 5px 0 rgba(255, 255, 255, 0.35) inset, 
-            -2px 1px 5px 0 rgba(255, 255, 255, 0.40) inset, 
+        box-shadow:
+            2px 2px 5px 0 rgba(255, 255, 255, 0.35) inset,
+            -2px 1px 5px 0 rgba(255, 255, 255, 0.40) inset,
             -10px -5px 20px 0 rgba(186, 255, 137, 0.05);
         mask-image: linear-gradient(rgb(255, 255, 255) 0%, rgb(255, 255, 255) 60%, transparent);
         backdrop-filter: blur(17.5px);

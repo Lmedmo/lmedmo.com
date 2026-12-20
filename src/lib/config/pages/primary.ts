@@ -1,5 +1,5 @@
-import type { AppPageCfgTemp } from "$lib/config";
-import { DEFAULT_ICON, HOME_TABICON, ABOUT_TABICON, LMEDMOSITE_ICON } from "$lib/config";
+import type { AppPageCfgTemp } from "#lib/config";
+import { DEFAULT_ICON, RESUME_D_NOFILL_ICON, LE_NOFILL_D_ICON, LE_NOFILL_L_ICON, HOME_D_NOFILL_ICON, HOME_L_NOFILL_ICON, RESUME_L_NOFILL_ICON } from "#lib/config";
 
 //$ Page Configs ------------------------------------------------------- */
 export const HOME_PAGECFG: AppPageCfgTemp = {
@@ -7,10 +7,12 @@ export const HOME_PAGECFG: AppPageCfgTemp = {
   url: "/",
   redirects: false,
   name: "Home",
+  // theme: "light",
   iconset: {
-      std: LMEDMOSITE_ICON,
+      std: LE_NOFILL_L_ICON,
       alt: DEFAULT_ICON,
-      tab: HOME_TABICON
+      tabDark: HOME_D_NOFILL_ICON,
+      tabLight: HOME_L_NOFILL_ICON
   },
   colors: {
     main: "#55CC00",
@@ -30,10 +32,12 @@ export const ABOUT_PAGECFG: AppPageCfgTemp = {
   url: "/resume",
   redirects: true,
   name: "Resumé",
+  // theme: "light",
   iconset: {
       std: DEFAULT_ICON,
       alt: DEFAULT_ICON,
-      tab: ABOUT_TABICON
+      tabDark: RESUME_D_NOFILL_ICON,
+      tabLight: RESUME_L_NOFILL_ICON
   },
   colors: {
     main: "#4D4D4D",

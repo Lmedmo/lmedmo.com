@@ -1,6 +1,6 @@
 <script lang="ts">
-    import { DEFAULT_TXT_CFG, to_txtstyle } from "$lib/config";
-    import type { TextBlockCfgTemp } from "$lib/config";
+    import { DEFAULT_TXT_CFG, to_txtstyle } from "#lib/config";
+    import type { TextBlockCfgTemp } from "#lib/config";
 
     let { 
         txt, 

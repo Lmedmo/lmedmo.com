@@ -1,7 +1,7 @@
 <script lang="ts">
-    import type { TextBlockCfgTemp, AppIconTemp } from "$lib/config";
-    import { FONTCFG_MULISH, findicon, DEFAULT_ICON } from "$lib/config";
-    import { Iconblock, Txt, Tdiv } from "$lib/components";
+    import type { TextBlockCfgTemp, AppIconTemp } from "#lib/config";
+    import { FONTCFG_MULISH, findicon, DEFAULT_ICON } from "#lib/config";
+    import { Iconblock, Txt, Tdiv } from "#lib/components";
 
     let {
         mainhtxts,
@@ -51,7 +51,7 @@
 
 <div class="dual-tier-heading">
     <div class="iconbox">
-        <Iconblock icon={hicon} style={"h1"} showpane={true} panecolor={color} />
+        <Iconblock icon={hicon} style={"h1"} />
     </div>
 
     <div class="textboxcolumn">

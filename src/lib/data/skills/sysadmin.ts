@@ -1,14 +1,14 @@
-import type { SkillTemp } from "$lib/data";
+import type { SkillTemp } from "#lib/data";
 
 
 export const SKILL_WINADMIN: SkillTemp = {
     name: "Windows Server Administration",
     details: "Experience with configuring Windows Server as a Domain Controller, WSUS Server, MS SQL Server, DNS Server, DHCP Server, and Configuration Manager Primary Site. Also experienced with creating network drives/shares, managing system backups, setting up RAID, creating drive partitions and logical volumes, configuring BitLocker, adding/updating registry keys, etc.",
     meta: { 
-        iconkey: "winserver", 
+        iconkey: "winserverL", 
         last_updated: "", 
         hide: false, 
-        topickeys: ["mssql"], 
+        topickeys: ["mssqlL"], 
         links: []
     }
 };
@@ -27,7 +27,7 @@ export const SKILL_MSADMIN: SkillTemp = {
     name: "Microsoft 365 Administration",
     details: "Experience performing administrative tasks related to M365 applications (Teams, Sharepoint, Exchange, PowerApps, etc.) such as enabling or disabling features, managing user permissions, etc.",
     meta: { 
-        iconkey: "m365", 
+        iconkey: "m365L", 
         last_updated: "", 
         hide: false, 
         topickeys: [], 

@@ -1,9 +1,9 @@
 <script lang="ts">
     import type { Snippet } from "svelte";
-    import type{ TextBlockCfgTemp } from "$lib/config";
+    import type{ TextBlockCfgTemp } from "#lib/config";
     import { asset } from "$app/paths";
-    import { AppState, FONTCFG_ALEO } from "$lib/config";
-    import { Txt, BoxSelectNode } from "$lib/components";
+    import { AppState, FONTCFG_ALEO } from "#lib/config";
+    import { Txt, BoxSelectNode } from "#lib/components";
     // import Node from "./boxselectnode.svelte";
 
     let { 
@@ -16,8 +16,8 @@
 
     let nodecolor = $derived(AppState.page.colors.main);
 
-    let lr_dash = asset("/imgs/dashes/flxdash--120x30px-XY--30px-padLR-hi_res-e5.png");
-    let vert_dash = asset("/imgs/dashes/flxdash--30x120px-XY--30px-padTB-hi_res-e5.png");
+    let lr_dash = asset("imgs/ui/dashes/flxdash--120x30px-XY--30px-padLR-hi_res-e5.png");
+    let vert_dash = asset("imgs/ui/dashes/flxdash--30x120px-XY--30px-padTB-hi_res-e5.png");
 
     let lr_style = $derived(`background: url(${lr_dash}) 0px 0px / contain repeat-x;`);
     let vert_style = $derived(`background: url(${vert_dash}) 0px 0px / contain repeat-y;`);

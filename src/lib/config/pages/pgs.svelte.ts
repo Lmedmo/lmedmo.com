@@ -1,8 +1,11 @@
-import type { AppPageIconSet, AppPageColorSet } from '$lib/config';
-import { AppConfig } from '$lib/config';
+import type { AppIconTemp, AppPageColorSet } from '#lib/config';
+import { AppConfig, defaultAppPage } from '#lib/config';
 
 
 //$ Models ------------------------------------------------------- */
+export type SidebarDisplayOpt = "left" | "right" | "none";
+
+
 export interface AppPageCfgTemp {
     id: number;
     url: string;
@@ -10,16 +13,19 @@ export interface AppPageCfgTemp {
     name: string;
     iconset: AppPageIconSet;
     colors: AppPageColorSet;
+    // theme: AppTheme;
     parent: number;
 }
-
-export type SidebarDisplayOpt = "left" | "right" | "none";
-
+export interface AppPageIconSet {
+    std: AppIconTemp;
+    alt: AppIconTemp;
+    tabDark: AppIconTemp;
+    tabLight: AppIconTemp;
+}
 export interface AppPageSidebarCfgTemp {
     display: SidebarDisplayOpt;
     options: AppPageCfgTemp[];
 }
-
 export interface AppRoutingPageCfgTemp {
     id: number;
     page_id: number;
@@ -32,22 +38,16 @@ export function isSelected(tabpage: AppPageCfgTemp, statepage: AppPageCfgTemp ):
     console.log("[fn]: isSelected, [args]: 'tabpage', 'statepage' = ", tabpage, statepage);
 
     if (tabpage.id === statepage.id) {
-        console.log(
-            "[fn]: isSelected, [result]: true, [info]: 'statepage.id' matches 'tabpage.id'"
-        );
+        console.log("[fn]: isSelected, [result]: true, [info]: 'statepage.id' matches 'tabpage.id'");
         return true;
     } else if (tabpage.id === 0) { // 'Home' tab
         if (statepage.id !== 0) {
-            console.log(
-                "[fn]: isSelected, [result]: false, [info]: 'tabpage.id' = 0 and 'statepage.id' != 0"
-            );
+            console.log("[fn]: isSelected, [result]: false, [info]: 'tabpage.id' = 0 and 'statepage.id' != 0");
             return false;
         }
     } else { // Not 'Home' tab  
         if (statepage.id === 0) { 
-            console.log(
-                "[fn]: isSelected, [result]: false, [info]: 'tabpage.id' != 0 and 'statepage.id' = 0"
-            );
+            console.log("[fn]: isSelected, [result]: false, [info]: 'tabpage.id' != 0 and 'statepage.id' = 0");
             return false;
         } else {
             let n: number = 1;
@@ -57,44 +57,29 @@ export function isSelected(tabpage: AppPageCfgTemp, statepage: AppPageCfgTemp ):
                 let statepageParent = AppConfig.pages.find((pg) => pg.id === statePageNthParentID);
 
                 if (typeof statepageParent === "undefined") {
-                    console.log(
-                        "[fn]: isSelected, [info]: 'statepageParent' is undefined, breaking loop..."
-                    );
+                    console.log("[fn]: isSelected, [info]: 'statepageParent' is undefined, breaking loop...");
                     break;
                 }
 
                 if (statepageParent.id === tabpage.id) {
-                    console.log(
-                        "[fn]: isSelected, [result]: true, [info]: statepageParent.id === tabpage.id"
-                    );
-
+                    console.log("[fn]: isSelected, [result]: true, [info]: statepageParent.id === tabpage.id");
                     return true;
                 } else if (statepageParent.id === 0) {
-                    console.log(
-                        "[fn]: isSelected, [result]: false, [info]: statepageParent.id === 0"
-                    );
-
+                    console.log("[fn]: isSelected, [result]: false, [info]: statepageParent.id === 0");
                     return false;
                 } else {
                     statePageNthParentID = statepageParent.parent;
                     n += 1;
 
-                    console.log(
-                        `[fn]: isSelected, [info]: iterating loop... n += ${n}`
-                    );
+                    console.log(`[fn]: isSelected, [info]: iterating loop... n += ${n}`);
                 }
             }
 
-            console.log(
-                "[fn]: isSelected, [result]: false, [info]: loop escaped without match"
-            );
-
+            console.log("[fn]: isSelected, [result]: false, [info]: loop escaped without match");
             return false;
         }
     }
-    console.log(
-        "[fn]: isSelected, [result]: false, [info]: no conditions met"
-    );
+    console.log("[fn]: isSelected, [result]: false, [info]: no conditions met");
     return false;
 }
 
@@ -117,7 +102,3 @@ export function getPageByUrl(url: string): AppPageCfgTemp {
 
 
 //) Default ('AppState') ---------------------------------- */
-export function defaultAppPage(): AppPageCfgTemp {
-    let p = AppConfig.pages[0];
-    return p
-}

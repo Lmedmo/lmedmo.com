@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { AppState } from '$lib/config';
+    import { AppState } from '#lib/config';
 
     let ps = $derived(AppState.page);
 </script>

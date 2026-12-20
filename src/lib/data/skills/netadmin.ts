@@ -1,4 +1,4 @@
-import type { SkillTemp } from "$lib/data";
+import type { SkillTemp } from "#lib/data";
 
 
 export const SKILL_NETPLAN: SkillTemp = {

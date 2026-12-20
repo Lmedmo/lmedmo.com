@@ -1,4 +1,6 @@
 <script lang="ts">
+    import { AppState } from "#lib/config";
+
     let {
         height = 2,
         vertpad = 10,
@@ -24,6 +26,9 @@
         background-blend-mode: multiply, multiply;
     `);
 
+    // Dark mode: a white line blended with "overlay" so it reads as a soft light seam on the dark pane
+    let darkfill = "background: #FFFFFF; mix-blend-mode: overlay;";
+
     let translucentfill = "background: #404040A6; background-blend-mode: color-burn;";
 
     let divfx = `
@@ -39,6 +44,8 @@
 
         if (translucent) {
             s += translucentfill;
+        } else if (AppState.theme === "dark") {
+            s += darkfill;
         } else {
             s += accentfill;
         }

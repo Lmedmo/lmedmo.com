@@ -1,7 +1,7 @@
 <script lang="ts">
-    import type { TextBlockCfgTemp, TopicTagTemp } from '$lib/config';
-    import { findtopic, FONTCFG_SONO } from '$lib/config';
-    import { Txt, Iconblock } from '$lib/components';
+    import type { TextBlockCfgTemp, TopicTagTemp } from '#lib/config';
+    import { findtopic, FONTCFG_SONO } from '#lib/config';
+    import { Txt, Iconblock } from '#lib/components';
 
     let { keyword }: { keyword: string } = $props();
 
@@ -45,7 +45,7 @@
 
 
 <div class="topictag" style={tagstyle}>
-    <Iconblock {icon} style={"tag"} showpane={false} />
+    <Iconblock {icon} style={"tag"} />
 
     <div class="txtbox">
         <Txt txt={name} {txtstylecfg} />

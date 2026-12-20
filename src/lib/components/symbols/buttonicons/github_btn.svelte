@@ -1,16 +1,20 @@
 <script lang="ts">
     let {
         color = "#000000",
-        size = 1024
+        size = 1024,
+        iconcolor
     }: {
         color: string;
         size: number;
+        iconcolor?: string
     } = $props();
 
     let label: string = "GitHub";
     let init_bg_color: string = "#001A4D";
 
-    let iconfill: string = $derived(color);
+    // Resting icon color; defaults to `color`, which also drives the hover background on some buttons
+    let restfill: string = $derived(iconcolor ?? color);
+    let iconfill: string = $derived(restfill);
     let style: string = $derived(`width: ${size}px; height: ${size}px;`);
     let hovered: boolean = $state(false);
 
@@ -19,7 +23,7 @@
         hovered = true;
     }
     function onmouseleave() {
-        iconfill = color;
+        iconfill = restfill;
         hovered = false;
     }
 </script>

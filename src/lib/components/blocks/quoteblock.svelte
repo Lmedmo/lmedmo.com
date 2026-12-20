@@ -1,37 +1,39 @@
 <script lang="ts">
-    import type { TextBlockCfgTemp } from '$lib/config';
-    import { LeftQuotation, RightQuotation } from '$lib/components';
-    import { FONTCFG_ALEO, to_txtstyle } from '$lib/config';
+    import type { TextBlockCfgTemp } from '#lib/config';
+    import { LeftQuotation, RightQuotation } from '#lib/components';
+    import { FONTCFG_ALEO, to_txtstyle, AppState, themequotetxt } from '#lib/config';
 
     let { quotxt, color }: { quotxt: string, color: string } = $props();
 
-    let quotetxtstyle: TextBlockCfgTemp = {
+    let theme = $derived(AppState.theme);
+
+    let quotetxtstyle: TextBlockCfgTemp = $derived({
         fontlvloptvals: FONTCFG_ALEO.qt,
         fontfam: FONTCFG_ALEO.fontfamily,
         // fontfam: "Aleo",
         // lvl: "qt",
-        color: "#505050",
+        color: themequotetxt(theme),
         fontstyle: "italic",
         txtalign: "left",
-        shdwstyle: "1px 1px 2px rgba(0, 0, 0, 0.25)",
+        shdwstyle: "none",
         fxstyle: `
             font-feature-settings: 'case' on, 'liga' off; 
-            line-height: 26px;`,
-    };
+            line-height: 24px;`,
+    });
 
-    let cardstyle = $derived(`
-        background:
-            linear-gradient(0deg, #858585a6 0%, #858585a6 100%),
-            ${color}bf;
-    `)
+    let cardstyle = $derived(`background: ${color}bf;`);
 
-    let style = to_txtstyle(quotetxtstyle);
+    // Light: translucent white card blended (hard-light) into the accent color. Dark: opaque-ish charcoal card.
+    let txtcardstyle = $derived(theme === "dark" ? "background: rgba(64, 64, 64, 0.90);" : "");
+    let txtcardclass = $derived(theme === "dark" ? "quotetxtcard dark" : "quotetxtcard light");
+
+    let style = $derived(to_txtstyle(quotetxtstyle));
 </script>
 
 
 <div class="quoteblock">
     <div class="quotecolorcard" style={cardstyle}>
-        <div class="quotetxtcard">
+        <div class={txtcardclass} style={txtcardstyle}>
             <div class="quotationbox-L">
                 <LeftQuotation accentcolor={color} />
             </div>
@@ -51,7 +53,7 @@
 <style>
     .quoteblock {
         display: flex;
-        padding: 10px 0 0 20px;
+        padding: 10px 0 0 10px;
         align-items: flex-start;
         align-self: stretch;
     }
@@ -63,31 +65,37 @@
         justify-content: center;
         align-items: flex-start;
         flex: 1 0 0;
-        border-radius: 23px;
-        corner-shape: squircle;
-        /* background:
-            linear-gradient(0deg, #858585a6 0%, #858585a6 100%),
-            #0088ffbf; */
-        background-blend-mode: hard-light, normal;
+        border-radius: 16px;
+        overflow: clip;
         box-shadow: 2px 2px 5px 0 rgba(21, 21, 21, 0.15);
-        backdrop-filter: blur(25px);
     }
     .quotetxtcard {
+        position: relative;
         display: flex;
         box-sizing: border-box;
         min-height: 65px;
-        padding: 0 15px;
+        padding: 0 8px;
         align-items: center;
         align-self: stretch;
-        border-radius: 20px 23px 23px 20px;
-        corner-shape: squircle;
-        border: 1px solid rgba(255, 255, 255, 0.80);
-        background: rgba(255, 255, 255, 0.85);
-        background-blend-mode: hard-light;
+        border-radius: 13px 16px 16px 13px;
+        box-shadow: 2px 2px 2px 0 rgba(255, 255, 255, 0.25) inset, -2px -2px 2px 0 rgba(255, 255, 255, 0.25) inset;
+    }
+    .quotetxtcard > * {
+        position: relative;
+    }
+    /* Light mode only: translucent white layer that blends into the accent-colored card behind it */
+    .quotetxtcard.light::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: rgba(255, 255, 255, 0.90);
+        mix-blend-mode: hard-light;
+        pointer-events: none;
     }
     .quotationbox-L {
         display: flex;
-        padding-top: 10px;
+        padding-top: 6px;
         flex-direction: column;
         align-items: flex-end;
         align-self: stretch;
@@ -102,7 +110,7 @@
     }
     .textblockbox {
         display: flex;
-        padding: 45px 5px 35px 15px;
+        padding: 36px 5px 35px 15px;
         flex-direction: column;
         justify-content: center;
         align-items: flex-start;

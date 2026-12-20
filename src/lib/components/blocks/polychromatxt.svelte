@@ -1,7 +1,7 @@
 <script lang="ts">
-    import { Tdiv } from "$lib/components";
-    import { to_txtstyle } from "$lib/config";
-    import type { TextBlockCfgTemp } from "$lib/config";
+    import { Tdiv } from "#lib/components";
+    import { to_txtstyle } from "#lib/config";
+    import type { TextBlockCfgTemp } from "#lib/config";
 
     let { 
         txtspanarr,

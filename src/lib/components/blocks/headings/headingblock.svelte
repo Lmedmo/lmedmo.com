@@ -1,9 +1,17 @@
 <script lang="ts">
     import type { Snippet } from "svelte";
-    import type { AppIconTemp, FontFamilyOpt, TextBlockCfgTemp, TxtStyleDefTemp } from "$lib/config";
+    import type { AppIconTemp, AppIconStyleOpt, FontFamilyOpt, TextBlockCfgTemp, TxtStyleDefTemp } from "#lib/config";
     import { innerWidth } from 'svelte/reactivity/window';
-    import { DEFAULT_ICON, findicon, AppConfig, FONTCFG_MULISH, FONTCFG_GEIST_PX_SQR } from "$lib/config";
-    import { Iconblock, ArrowCap, ArrowVec, ArrowThin, Txt } from "$lib/components";
+    import { 
+        DEFAULT_ICON,
+        AppConfig,
+        FONTCFG_MULISH,
+        FONTCFG_GEIST_PX_SQR,
+        AppState,
+        themetxt,
+        themebodytxt
+    } from "#lib/config";
+    import { Iconblock, ArrowCap, ArrowVec, ArrowThin, Txt } from "#lib/components";
 
     let {
         htxt,
@@ -11,7 +19,7 @@
         font,
         flovs,
         accentcolor,
-        iconkey,
+        icon,
         showiconpane,
         sepchar = "",
         eolchar = "",
@@ -22,7 +30,7 @@
         font: FontFamilyOpt,
         flovs: TxtStyleDefTemp | undefined,
         accentcolor: string,
-        iconkey?: string;
+        icon?: AppIconTemp;
         showiconpane?: boolean,
         sepchar?: "arrowcap" | "",
         eolchar?: "arrow" | "longarrow" | "",
@@ -33,7 +41,8 @@
     let deskminwidth = AppConfig.desktopminwidth;
     let vfwidth: number = $derived(innerWidth.current ? innerWidth.current : deskminwidth);
     let mobileUIshown: boolean = $derived(vfwidth < deskminwidth);
-    let hicon: AppIconTemp = $derived(iconkey ? findicon(iconkey) : DEFAULT_ICON);
+    // let hicon: AppIconTemp = $derived(iconkey ? findicon(iconkey) : DEFAULT_ICON);
+    let hicon: AppIconTemp = $derived(icon ?? DEFAULT_ICON);
 
     let hblockstyle = $derived.by(() => {
         let top = 0;
@@ -42,7 +51,7 @@
         let r = 0;
 
         switch (hlvl) {
-            case "h1": { top = 30; bot = 2; l = 3; r = 0; break; }
+            case "h1": { top = 25; bot = 2; l = 3; r = 0; break; }
             case "h2": { top = 3;  bot = 3; l = 0; r = 0; break; }
             case "h3": { top = 3;  bot = 3; l = 0; r = 0; break; }
             case "h4": { top = 4;  bot = 4; l = 4; r = 4; break; }
@@ -55,19 +64,22 @@
         `
     });
 
+    let theme = $derived(AppState.theme);
+
     let htxtcfg: TextBlockCfgTemp = $derived.by(() => {
-        let color: string = accentcolor;
+        let color: string = themetxt(theme);
         let shd: string = "none";
         let ff: FontFamilyOpt = font;
 
         switch (hlvl) {
             case "h1": {
-                shd = "2.5px 2.8px 5px rgba(48, 48, 48, 0.20)";
+                // pure black on light, soft drop shadow
+                shd = "2px 2px 2.5px rgba(51, 51, 51, 0.20)";
                 break;
             }
             case "h2": {
-                color = "#707070";
-                shd = "2.5px 2.5px 5px rgba(48, 48, 48, 0.20)";
+                color = themebodytxt(theme);
+                shd = theme === "dark" ? "2px 1.5px 2px rgba(51, 51, 51, 0.20)" : "2px 1.5px 2px rgba(77, 77, 77, 0.20)";
                 break;
             }
             case "h3": {
@@ -82,7 +94,6 @@
                 break;
             }
             case "alt_h1": {
-                shd = "2.5px 2.8px 5px rgba(48, 48, 48, 0.20)";
                 break;
             }
         }
@@ -97,8 +108,6 @@
             fxstyle: "font-feature-settings: 'case' on, 'liga' off;"
         };
 
-        console.log("[Heading]: 'htxtcfg' = ", s);
-
         return s
     });
 
@@ -106,42 +115,45 @@
         let pad: number = 0;
 
         switch (hlvl) {
-            case "h1": { pad = 20; break; }
+            case "h1": { pad = 22; break; }
             case "h2": { pad = 18; break; }
             case "h3": { pad = 12; break; }
             case "h4": { pad = 8;  break; }
-            case "alt_h1": { pad = 0;  break; }
+            default: { pad = 0; break; }
+            //case "alt_h1": { pad = 0;  break; }
         }
 
         return `padding-right: ${pad}px;`
     });
 
-    let [charstyle, charsize, charcolor] = $derived.by(() => {
+    let [charstyle, charsize, charcolor, iconstyle] = $derived.by(() => {
         let sz = 0;
         let c = "#000000";
+        let i: AppIconStyleOpt = "h1";
 
         switch (hlvl) {
-            case "h1": { sz = 40; c = `${accentcolor}`; break; }
-            case "h2": { sz = 32; c = `${accentcolor}`; break; }
-            case "h3": { sz = 28; c = `${accentcolor}`; break; }
-            case "h4": { sz = 26; c = `hsl(from ${accentcolor} h calc(s - 20) calc(l - 15))`; break; }
+            case "h1": { sz = 40; c = `${accentcolor}`; i = "h1"; break; }
+            case "h2": { sz = 32; c = `${accentcolor}`; i = "h2"; break; }
+            case "h3": { sz = 28; c = `${accentcolor}`; i = "h3"; break; }
+            case "h4": { sz = 26; c = `hsl(from ${accentcolor} h calc(s - 20) calc(l - 15))`; i = "h4"; break; }
+            default: { sz = 24; c = `${accentcolor}`; i = "link"; break; }
         }
 
         let s = `width: ${sz}px; height: ${sz}px;`;
 
-        return [s, sz, c];
+        return [s, sz, c, i];
     });
 </script>
 
 
 <div class="headingblock" style={hblockstyle}>
-  {#if iconkey}
+  {#if icon}
     <div class="iconbox" style={iconboxpad}>
       {#if hlvl !== "h4"}
       <!-- {#if lvl === "h4"}
         <InfoIcon accentcolor={accentcolor} sizeXY={charsize} />
       {:else} -->
-        <Iconblock icon={hicon} style={hlvl} showpane={showiconpane} panecolor={accentcolor} />
+        <Iconblock icon={hicon} style={iconstyle} />
       {/if}
     </div>
   {/if}
@@ -159,7 +171,7 @@
       {#if hlvl === "h4"}
         <ArrowThin accentcolor={charcolor} size={charsize} />
       {:else}
-        <ArrowVec kind="full" points="right" showFx={true} color={accentcolor} size={charsize} />
+        <ArrowVec kind="full" points="right" showFx={true} color={charcolor} size={charsize} />
       {/if}
     </div>
   {/if}

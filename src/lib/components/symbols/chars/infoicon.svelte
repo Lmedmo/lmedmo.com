@@ -1,5 +1,16 @@
 <script lang="ts">
+    import {
+        TASKS_ICON,
+        TASK_R_ICON,
+        TASK_O_ICON,
+        TASK_Y_ICON,
+        TASK_G_ICON,
+        TASK_B_ICON,
+        TASK_P_ICON,
+    } from "#lib/config";
     import { asset } from "$app/paths";
+    import type { AssetPath } from "$app/types";
+
 
     let {
         accentcolor,
@@ -12,7 +23,7 @@
     let color = $derived(accentcolor ?? '#E0E0E0');
 
     let [ symbolsrc, symbolalt, iconstyle ] = $derived.by(() => {
-        let src = asset(`/icons/_a/symbols/v3.5.2-info--fx-alt_grey-x1-298br-80cs-1024p.png`);
+        let src = asset(`icons/custom/${TASKS_ICON.key}.svg` as AssetPath);
         let alt = "info_symbol";
         let s = `
             width: ${sizeXY}px;
@@ -23,22 +34,22 @@
 
         switch (color) {
             case "#FF4422": { 
-                src = asset(`/icons/_a/symbols/v3.5.2-info--fx-alt_red-x1-298br-80cs-64p.png`); break; 
+                src = asset(`icons/custom/${TASK_R_ICON.key}.svg` as AssetPath); break; 
             }
             case "#FF7300": { 
-                src = asset(`/icons/_a/symbols/v3.5.2-info--fx-alt_orange-x1-298br-80cs-64p.png`); break; 
+                src = asset(`icons/custom/${TASK_O_ICON.key}.svg` as AssetPath); break; 
             }
             case "#FFE733": { 
-                src = asset(`/icons/_a/symbols/v3.5.2-info--fx-alt_yellow-x1-298br-80cs-64p.png`); break; 
+                src = asset(`icons/custom/${TASK_Y_ICON.key}.svg` as AssetPath); break; 
             }
             case "#77DD00": { 
-                src = asset(`/icons/_a/symbols/v3.5.2-info--fx-alt_green-x1-298br-80cs-64p.png`); break; 
+                src = asset(`icons/custom/${TASK_G_ICON.key}.svg` as AssetPath); break; 
             }
             case "#0080FF": { 
-                src = asset(`/icons/_a/symbols/v3.5.2-info--fx-alt_blue-x1-298br-80cs-64p.png`); break; 
+                src = asset(`icons/custom/${TASK_B_ICON.key}.svg` as AssetPath); break; 
             }
             case "#A022FF": { 
-                src = asset(`/icons/_a/symbols/v3.5.2-info--fx-alt_purple-x1-298br-80cs-64p.png`); break; 
+                src = asset(`icons/custom/${TASK_P_ICON.key}.svg` as AssetPath); break;
             }
         }
         return [src, alt, s ];

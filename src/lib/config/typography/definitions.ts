@@ -82,16 +82,16 @@ export const FONTCFG_MULISH: AppFontDefinitionTemp = {
     fontfamily: "Mulish",
     varfont: true,
     italicfont: true,
-    hdr:  {  style: "normal", sz: HDR_SZ,   wght: 930, letspace: 0 },
-    hi:   {  style: "normal", sz: H_I_SZ,   wght: 900, letspace: -0.38 },
-    mi:   {  style: "normal", sz: M_I_SZ,   wght: 830, letspace: 0 },
-    hii:  {  style: "normal", sz: H_II_SZ,  wght: 690, letspace: -0.96 },
+    hdr:  {  style: "normal", sz: HDR_SZ,   wght: 930, letspace: -0.58 },
+    hi:   {  style: "normal", sz: H_I_SZ,   wght: 825, letspace: -0.48 },
+    mi:   {  style: "normal", sz: M_I_SZ,   wght: 765, letspace: -1.14 },
+    hii:  {  style: "normal", sz: H_II_SZ,  wght: 690, letspace: -1.14 },
     hiii: {  style: "normal", sz: H_III_SZ, wght: 670, letspace: -0.56 },
     miii: {  style: "normal", sz: M_III_SZ, wght: 670, letspace: 0 },
     hiv:  {  style: "normal", sz: H_IV_SZ,  wght: 430, letspace: 0 },
-    tab:  {  style: "normal", sz: TAB_SZ,   wght: 320, letspace: 0.18 },
-    tbar: {  style: "normal", sz: TBAR_SZ,  wght: 490, letspace: 0.18 },
-    bold: {  style: "normal", sz: BOLD_SZ,  wght: 800, letspace: 0.18 },
+    tab:  {  style: "normal", sz: TAB_SZ,   wght: 260, letspace: 0.18 },
+    tbar: {  style: "normal", sz: TBAR_SZ,  wght: 400, letspace: 0.18 },
+    bold: {  style: "normal", sz: BOLD_SZ,  wght: 800, letspace: 0 },
     reg:  {  style: "normal", sz: REG_SZ,   wght: 360, letspace: 0.18 }
 }
 

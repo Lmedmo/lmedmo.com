@@ -1,4 +1,4 @@
-import type { LocationInfo } from "$lib/data";
+import type { LocationInfo } from "#lib/data";
 
 
 export type EmployerIndustry = "IT Consulting" | "Contractor" | "Horse Racing" | "Casino/Gaming" | "Optical (Manufacturing)";

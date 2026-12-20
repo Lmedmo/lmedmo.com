@@ -1,3 +1,4 @@
 export { default as Titlebar } from './titlebar.svelte';
-export { default as TbTab } from './tab.svelte';
-export { default as Qlink } from './quick-link.svelte';
+export { default as TbarNavBtn } from './tbarnavbtn.svelte';
+export { default as TbarLinkBtn } from './tbarlinkbtn.svelte';
+export { default as TbarBtnDrawer } from './tbarbtndrawer.svelte';

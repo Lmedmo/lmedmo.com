@@ -1,7 +1,7 @@
 <script lang="ts">
-    import type { ButtonCfgTemp, TextBlockCfgTemp } from '$lib/config';
-    import { Txt } from '$lib/components';
-    import { FONTCFG_SONO, toBtnStyle } from '$lib/config';
+    import type { ButtonCfgTemp, TextBlockCfgTemp } from '#lib/config';
+    import { Txt } from '#lib/components';
+    import { FONTCFG_SONO, toBtnStyle } from '#lib/config';
 
     let { 
         action,

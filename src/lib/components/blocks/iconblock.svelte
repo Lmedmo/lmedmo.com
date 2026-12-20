@@ -1,36 +1,21 @@
 <script lang="ts">
-    import type { AppIconTemp, AppIconStyleOpt, AppIconStyleTemp } from "$lib/config";
-    import { geticonstyle, getpanestyle } from "$lib/config";
+    import { asset } from '$app/paths';
+    import type { AssetPath } from '$app/types';
+    import type { AppIconTemp, AppIconStyleOpt, AppIconStyleTemp } from "#lib/config";
+    import { geticonstyle } from "#lib/config";
 
-    let { 
+    let {
         icon,
         style,
-        showpane = false,
-        panecolor
     }: {
         icon: AppIconTemp,
         style: AppIconStyleOpt,
-        showpane?: boolean,
-        panecolor?: string
     } = $props();
 
-
-    let panestyle = $derived.by(() => {
-        let s: AppIconStyleTemp = getpanestyle(style);
-
-        let stylestr = `
-            border: 2px solid ${panecolor}40;
-            border-radius: ${s.br}px;
-            padding: ${s.pad}px;
-            box-shadow: ${s.shd};
-            background: linear-gradient(0deg, rgba(0, 0, 0, 0.20) 0%, rgba(0, 0, 0, 0.20) 100%), rgba(255, 255, 255, 0.95);
-        `;
-        
-        return stylestr
-    });
-
+    // icons/custom
+    let iconsrc = $derived(asset(`${icon.pack}/${icon.key}.svg` as AssetPath));
     let iconstyle = $derived.by(() => {
-        let s: AppIconStyleTemp = geticonstyle(style, showpane);
+        let s: AppIconStyleTemp = geticonstyle(style);
 
         let stylestr  = `
             width: ${s.xy}px;
@@ -45,13 +30,7 @@
 
 
 <div class="iconbox">
-  {#if showpane}
-    <div class="iconpane" style={panestyle}>
-        <img class="icon" src={icon.src} alt={icon.alt} style={iconstyle} />
-    </div>
-  {:else}
-    <img class="icon" src={icon.src} alt={icon.alt} style={iconstyle} />
-  {/if}
+    <img class="icon" src={iconsrc} alt={icon.alt} style={iconstyle} />
 </div>
 
 
@@ -60,16 +39,9 @@
         display: inline-flex;
         align-items: center;
     }
-    .iconpane {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        corner-shape: squircle;
-        background-blend-mode: difference, color-burn;
-        backdrop-filter: blur(15px);
-    }
     .icon {
+    	display: block;
         aspect-ratio: 1/1;
-        corner-shape: squircle;
+        /* corner-shape: squircle; */
     }
 </style>

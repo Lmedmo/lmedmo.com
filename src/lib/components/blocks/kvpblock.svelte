@@ -1,8 +1,8 @@
 <script lang="ts">
-    import type { TextBlockCfgTemp } from '$lib/config';
-    import type { CharSymbolOpt } from '$lib/components';
-    import { ArrowLong } from '$lib/components';
-    import { to_txtstyle, FONTCFG_MULISH } from "$lib/config";
+    import type { TextBlockCfgTemp } from '#lib/config';
+    import type { CharSymbolOpt } from '#lib/components';
+    import { ArrowLong } from '#lib/components';
+    import { to_txtstyle, FONTCFG_MULISH, AppState, themebodytxt } from "#lib/config";
 
     let { 
         keytxt = "",
@@ -18,27 +18,29 @@
         sepcharcolor?: string;
     } = $props();
 
+    let txtcolor = $derived(themebodytxt(AppState.theme));
+
     let k: TextBlockCfgTemp = $derived({
         fontlvloptvals: FONTCFG_MULISH.bold,
         fontfam: FONTCFG_MULISH.fontfamily,
         polychromatic: false,
-        color: accentcolor,
+        color: txtcolor,
         fontstyle: "normal",
         txtalign: "left",
-        shdwstyle: "1px 1px 2px 0 rgba(32, 32, 32, 0.20)",
+        shdwstyle: "none",
         fxstyle: "font-feature-settings: 'case' on, 'liga' off;"
     });
 
-    let v: TextBlockCfgTemp = {
+    let v: TextBlockCfgTemp = $derived({
         fontlvloptvals: FONTCFG_MULISH.reg,
         fontfam: FONTCFG_MULISH.fontfamily,
         polychromatic: false,
-        color: "#282828",
+        color: txtcolor,
         fontstyle: "normal",
         txtalign: "left",
-        shdwstyle: "1px 1px 2px rgba(16, 16, 16, 0.20)",
+        shdwstyle: "none",
         fxstyle: "font-feature-settings: 'case' on, 'liga' off;"
-    };
+    });
 
     let sepcolor = $derived(sepcharcolor ? sepcharcolor : accentcolor);
 
@@ -76,7 +78,7 @@
     .key {
         display: inline-flex;
         box-sizing: border-box;
-        padding: 5px 3px 0 0;
+        padding: 5px 2px 0 0;
         align-items: flex-start;
         word-spacing: normal;
         white-space: normal;
@@ -94,7 +96,7 @@
         box-sizing: border-box;
         /* align-items: flex-start; ~ DISABLED not flex*/ 
         /* flex: 1 0 0;  ~ DISABLED not flex*/
-        padding: 5px 0 0 3px;
+        padding: 5px 0 0 2px;
         word-spacing: normal;
         white-space: normal;
         line-height: normal;

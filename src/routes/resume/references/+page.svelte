@@ -1,10 +1,12 @@
 <script lang="ts">
-    import type { ReferenceInfoTemp } from '$lib/data';
-    import type { AppPageCfgTemp, AppPageSidebarCfgTemp, TxtStyleDefTemp } from '$lib/config';
-    import { REFS_INFO } from '$lib/data';
-    import { PageViewframe } from '$lib/ui';
-    import { Section, PageHeader, Heading, InfoBlock, KVP, Quote, EmailBtn } from '$lib/components';
-    import { FONTCFG_MULISH, REFS_PAGECFG, REFS_TILE, setPage, ABOUT_PAGECFGS } from '$lib/config';
+    import { asset } from '$app/paths';
+    import type { ReferenceInfoTemp } from '#lib/data';
+    import type { AppPageCfgTemp, AppPageSidebarCfgTemp, TxtStyleDefTemp } from '#lib/config';
+    import { REFS_INFO } from '#lib/data';
+    import { Viewpane } from '#lib/ui';
+    import { Section, PageHeader, Heading, InfoBlock, KVP, Quote, EmailBtn } from '#lib/components';
+    import { FONTCFG_MULISH, REFS_PAGECFG, REFS_TILE, setPage, ABOUT_PAGECFGS, findicon } from '#lib/config';
+    import type { AssetPath } from '$app/types';
 
     let pagecfg: AppPageCfgTemp = REFS_PAGECFG;
 
@@ -15,6 +17,7 @@
     let textcolor = pagecfg.colors.txtcolor;
     let headericon = pagecfg.iconset.std;
     let headingicon = pagecfg.iconset.alt;
+    let headericonsrc = $derived(asset(`${headericon.pack}/${headericon.key}.svg` as AssetPath));
 
     let resumepgs = ABOUT_PAGECFGS;
     let sidebarcfg: AppPageSidebarCfgTemp = {
@@ -59,7 +62,7 @@
 
 
 <!--$ Page Formatter -->
-<PageViewframe {contents} {pagecfg} {tileimgpath} {sidebarcfg} />
+<Viewpane {contents} {pagecfg} {tileimgpath} {sidebarcfg} />
 
 
 <!--& Canvas Contents -->
@@ -68,7 +71,7 @@
         pos={"left"}
         ord={"*:txt"}
         hasImg={true}
-        imgpath={headericon.src}
+        imgpath={headericonsrc}
         imgtype={"icon"}
     />
 
@@ -89,7 +92,7 @@
 <!--) Section A ------------------------------------------------------------------>
 {#snippet sec_head_a()}
     <Heading htxt={aname} hlvl={"alt_h1"} {font} {flovs} {accentcolor}
-        iconkey={headingicon.key}
+        icon={findicon(headingicon.key)}
         showiconpane={false}
         sepchar={"arrowcap"}
         buttons={hbtns}
@@ -114,7 +117,7 @@
 <!--) Section B ------------------------------------------------------------------>
 {#snippet sec_head_b()}
     <Heading htxt={bname} hlvl={"alt_h1"} {font} {flovs} {accentcolor}
-        iconkey={headingicon.key}
+        icon={findicon(headingicon.key)}
         showiconpane={false}
         sepchar={"arrowcap"}
         buttons={hbtns}
@@ -139,7 +142,7 @@
 <!--) Section C ------------------------------------------------------------------>
 {#snippet sec_head_c()}
     <Heading htxt={cname} hlvl={"alt_h1"} {font} {flovs} {accentcolor}
-        iconkey={headingicon.key}
+        icon={findicon(headingicon.key)}
         showiconpane={false}
         sepchar={"arrowcap"}
         buttons={hbtns}

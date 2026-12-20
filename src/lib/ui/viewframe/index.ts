@@ -1,1 +1,1 @@
-export { default as PageViewframe } from './page-viewframe.svelte';
+export { default as Viewpane } from './viewpane.svelte';

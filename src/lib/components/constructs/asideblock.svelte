@@ -1,7 +1,7 @@
 <script lang="ts">
     import type { Snippet } from "svelte";
-    import { Heading } from "$lib/components";
-    import { FONTCFG_GEIST_PX_SQR } from "$lib/config";
+    import { Heading } from "#lib/components";
+    import { findicon, FONTCFG_GEIST_PX_SQR, INFO_ICON } from "#lib/config";
 
     let { 
         blocks,
@@ -16,7 +16,7 @@
     } = $props();
 
     let color = $derived(accentcolor);
-    let iconkey = $derived(labeliconkey ? labeliconkey : "info");
+    let icon = $derived(labeliconkey ? findicon(labeliconkey) : INFO_ICON);
     let font = FONTCFG_GEIST_PX_SQR.fontfamily;
     let flovs = FONTCFG_GEIST_PX_SQR.hiv;
 
@@ -48,7 +48,7 @@
     <div class="asidepane" style={panefill}>
         <div class="dashoutlinebox" style={dashborder}>
             <div class="labeltxtbox" style={labelbg}>
-                <Heading htxt={labeltxt} hlvl={"h4"} accentcolor={color} {font} {flovs} {iconkey}
+                <Heading htxt={labeltxt} hlvl={"h4"} accentcolor={color} {font} {flovs} icon={icon}
                     showiconpane={false} 
                     eolchar={"arrow"}
                 />

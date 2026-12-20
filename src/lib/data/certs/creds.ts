@@ -1,4 +1,4 @@
-import type { InfoMetadataTemp } from "$lib/data";
+import type { InfoMetadataTemp } from "#lib/data";
 
 //$ MODELS ------------------------------------------------------------------------------------- //
 export type CredentialTypeOpt = "Industry Certificate" | "Educational Certificate" | "Government Credential" | string;
@@ -28,7 +28,7 @@ export const CRED_NOCTI: CertificateInfoTemp = {
     type: "Industry Certificate",
     description: "Demonstrates competency in Professional Standards, Ethics, and Business Practices; General Computer Knowledge and Concepts; Hardware and Software Knowledge; Networking and Data Communications; and Security.",
     meta: {
-        iconkey: "nocti",
+        iconkey: "nocticert",
         last_updated: "",
         hide: false,
         topickeys: [],
@@ -52,7 +52,7 @@ export const CRED_KCTCS: CertificateInfoTemp = {
     type: "Educational Certificate",
     description: "Demonstrates possession of the knowledge and skillset needed to earn a CompTIA certification through the completion of coursework designed to prepare for a specific exam / exam-set. The following CompTIA certification preparatory credentials have been earned: \n - A+ Prep Certification \n - Network+ Prep Certification \n - Security+ Prep Certification \n - Linux+ Prep Certification",
     meta: {
-        iconkey: "kctcscert",
+        iconkey: "kctcs",
         last_updated: "",
         hide: false,
         topickeys: [],

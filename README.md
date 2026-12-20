@@ -1,7 +1,56 @@
-hmm... how should i put together a readme for this site?
+# sv
 
-perhaps maybe i could...
+Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
 
-Oh! hey there; well isnt this embarrassing... you'll have to forgive me for not having something interesting here yet, but apparently i must still be working on that bit... please check back at a later date to learn more about this project
+## Creating a project
 
-... who knows? you might just get lucky and get to read a whole page of project documentation and 'guide'-type stuff
+If you're seeing this, you've probably already done this step. Congrats!
+
+```sh
+# create a new project
+npx sv create my-app
+```
+
+To recreate this project with the same configuration:
+
+```sh
+# recreate this project
+bun x sv@1.7.1 create --template minimal --types ts --install bun .
+```
+
+## Adding features
+
+Add features to your project with `sv add`:
+
+```sh
+npx sv add
+```
+
+For example, to add Tailwind CSS:
+
+```sh
+npx sv add tailwindcss
+```
+
+## Developing
+
+Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+
+```sh
+npm run dev
+
+# or start the server and open the app in a new browser tab
+npm run dev -- --open
+```
+
+## Building
+
+To create a production version of your app:
+
+```sh
+npm run build
+```
+
+You can preview the production build with `npm run preview`.
+
+> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.

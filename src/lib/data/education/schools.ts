@@ -1,4 +1,4 @@
-import type { InfoMetadataTemp, LocationInfo } from "$lib/data";
+import type { InfoMetadataTemp, LocationInfo } from "#lib/data";
 
 
 export type EducationLevel = "High School" | "Post-Secondary" | string;

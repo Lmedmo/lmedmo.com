@@ -1,6 +1,7 @@
 <script lang="ts">
     import { blur, fly } from "svelte/transition";
-    import type { AppPageCfgTemp } from "$lib/config";
+    import type { AppPageCfgTemp } from "#lib/config";
+    import { AppState } from "#lib/config";
     import MenuButton from "./sidebar-button.svelte";
 
     let {
@@ -15,20 +16,19 @@
 
     let activepagecfg: AppPageCfgTemp = $derived(currentpage);
 
+    let darkmode = $derived(AppState.theme === "dark");
+
     let style: string = $derived.by(() => {
         let s = "";
         if (normalposition) {
             s = `
                 position: relative;
-                left: 0px;
-                top: 50%;
-                transform: translateY(-50%);
-                padding-left: 8px;
-                padding-right: 10px;
+                padding-left: 15px;
+                padding-bottom: 15px;
             `;
         } else {
             s = `
-                position: absolute;
+                position: fixed;
                 left: 0px;
                 top: 50%;
                 transform: translateY(-50%);
@@ -42,7 +42,7 @@
 
 
 <div class="sidebarnav" {style} transition:fly={{ x: -100, duration: 100 }} >
-    <div class="buttonbar" transition:blur={{ duration: 50 }}>
+    <div class="buttonbar" class:dark={darkmode} transition:blur={{ duration: 50 }}>
       {#each pages as pg}
         <MenuButton linkpagecfg={pg} {activepagecfg} />
       {/each}
@@ -64,15 +64,22 @@
         box-sizing: border-box;
         flex-direction: column;
         justify-content: center;
-        padding: 10px 5px;
+        padding: 18px 5px;
         align-items: flex-start;
-        gap: 25px;
-        border-radius: 18px;
-        background: rgba(208, 208, 208, 0.60);
+        gap: 20px;
+        border-radius: 28px;
+        background: rgba(224, 224, 224, 0.45);
         box-shadow:
-            -3px -3px 4px 0 rgba(255, 255, 255, 0.40) inset,
-            3px 2px 4px 0 rgba(255, 255, 255, 0.55) inset,
-            5px 6px 15px 0 rgba(0, 0, 0, 0.25);
-        backdrop-filter: blur(10px);
+            10px 6px 35px 0 rgba(85, 85, 85, 0.20),
+            2px 2px 5px 0 rgba(255, 255, 255, 0.60) inset,
+            -2px -2px 5px 0 rgba(255, 255, 255, 0.60) inset;
+        backdrop-filter: blur(11px);
+    }
+    .buttonbar.dark {
+        background: rgba(85, 85, 85, 0.50);
+        box-shadow:
+            10px 6px 35px 0 rgba(85, 85, 85, 0.20),
+            3px 2px 4px 0 rgba(255, 255, 255, 0.20) inset,
+            -3px -2px 3px 0 rgba(255, 255, 255, 0.16) inset;
     }
 </style>

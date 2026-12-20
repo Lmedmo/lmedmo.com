@@ -1,6 +1,6 @@
 <script lang="ts">
-    import type { TextBlockCfgTemp } from "$lib/config";
-    import { FONTCFG_RED_HAT_MONO, to_txtstyle } from "$lib/config";
+    import type { TextBlockCfgTemp } from "#lib/config";
+    import { FONTCFG_RED_HAT_MONO, to_txtstyle } from "#lib/config";
 
     let { txt, indentLvl }: { txt: string, indentLvl: number } = $props();
 

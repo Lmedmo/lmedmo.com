@@ -1,7 +1,7 @@
 <script lang="ts">
-    import type { TextBlockCfgTemp } from '$lib/config';
-    import { FONTCFG_MULISH, FONTCFG_SONO, FONTCFG_ALEO } from "$lib/config";
-    import { ArrowLong, Txt } from '$lib/components';
+    import type { TextBlockCfgTemp } from '#lib/config';
+    import { FONTCFG_MULISH, FONTCFG_SONO, FONTCFG_ALEO, AppState } from "#lib/config";
+    import { ArrowLong, Txt } from '#lib/components';
 
     let { 
         labeltxt = "",
@@ -16,6 +16,7 @@
     } = $props();
 
     let color = $derived(accentcolor);
+    let dark = $derived(AppState.theme === "dark");
 
     let l: TextBlockCfgTemp = $derived.by(() => {
         let cfg: TextBlockCfgTemp = {
@@ -23,7 +24,7 @@
             fontfam: FONTCFG_SONO.fontfamily,
             // fontfam: "Sono",
             lvl: "h4",
-            color: "#505050",
+            color: dark ? "#E0E0E0" : "#505050",
             fontstyle: "normal",
             // letspace: -0.4,
             txtalign: "left",
@@ -39,7 +40,7 @@
             fontlvloptvals: FONTCFG_ALEO.reg,
             fontfam: FONTCFG_ALEO.fontfamily,
             // lvl: "reg",
-            color: "#7F7F7F",
+            color: dark ? "#BFBFBF" : "#7F7F7F",
             fontstyle: "normal",
             // letspace: 0.72,
             txtalign: "left",

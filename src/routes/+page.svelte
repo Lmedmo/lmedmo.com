@@ -1,10 +1,10 @@
 <script lang="ts">
-    import type { AppPageCfgTemp, AppPageSidebarCfgTemp, TextBlockCfgTemp } from '$lib/config';
-    import type { BasicInfoTemp, CVDefTemp } from "$lib/data";
-    import { BASIC_INFO, CV_DEF } from '$lib/data';
-    import { PageViewframe, CanvasNav, IconLinkButton } from '$lib/ui';
-    import { setPage, AppConfig, HOME_PAGECFG, DUOLEAF_TILEPATH, LMEDMO_HDR_PIXELTXT, DOC_CV, FONTCFG_MULISH } from '$lib/config';
-    import { Section, CodeEditor, DashLnBxInfoBlock, PageHeader, DashLineBoxHeading, DetailBlock, Txt, IconTxtButton } from '$lib/components';
+    import type { AppPageCfgTemp, AppPageSidebarCfgTemp, TextBlockCfgTemp } from '#lib/config';
+    import type { BasicInfoTemp, CVDefTemp } from "#lib/data";
+    import { BASIC_INFO, CV_DEF } from '#lib/data';
+    import { Viewpane as Viewpane, CanvasNav, IconLinkButton } from '#lib/ui';
+    import { setPage, AppConfig, HOME_PAGECFG, DUOLEAF_TILEPATH, LMEDMO_HDR_PIXELTXT, DOC_CV_EXT, FONTCFG_MULISH } from '#lib/config';
+    import { Section, CodeEditor, DashLnBxInfoBlock, PageHeader, DashLineBoxHeading, DetailBlock, Txt, IconTxtButton } from '#lib/components';
 
     let pagecfg: AppPageCfgTemp = HOME_PAGECFG;
 
@@ -34,7 +34,7 @@
 </script>
 
 
-<PageViewframe {contents} {pagecfg} {tileimgpath} {sidebarcfg} />
+<Viewpane {contents} {pagecfg} {tileimgpath} {sidebarcfg} />
 
 {#snippet contents()}
     <PageHeader
@@ -76,8 +76,8 @@
         <IconTxtButton
             action={"download"}
             btnstyle={"normal"}
-            href={DOC_CV.filepath}
-            assetname={DOC_CV.filename}
+            href={DOC_CV_EXT.filepath}
+            assetname={DOC_CV_EXT.filename}
             maintxt={"Download CV"}
             subtxt={"(.pdf)"}
         />
@@ -124,4 +124,5 @@
         gap: 20px;
         align-self: stretch;
     }
+
 </style>

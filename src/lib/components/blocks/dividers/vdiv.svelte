@@ -1,4 +1,6 @@
 <script lang="ts">
+    import { AppState } from "#lib/config";
+
     let {
         color,
         width = 2,
@@ -21,43 +23,31 @@
 
     let boxstyle = $derived(`padding: ${toppad}px ${rightpad}px ${botpad}px ${leftpad}px;`);
 
-    let accentfill = $derived(`
-        background: 
-            linear-gradient(0deg, #ffffff26 0%, #ffffff26 100%), 
-            ${color}40;
-        background-blend-mode: multiply, multiply;
-    `);
-
-    let translucentfill = "background: #404040A6; background-blend-mode: color-burn;";
-
-    let divfx = `
-        box-shadow: 
-            0.5px 0.2px 1.2px 0 rgba(255, 255, 255, 0.50) inset,
-            -0.6px -0.5px 1.25px 0 rgba(48, 48, 48, 0.20) inset,
-            1.5px 1.5px 5px 0 rgba(48, 48, 48, 0.15);
-        backdrop-filter: blur(75px);
-    `;
-
-    let divstyle = $derived.by(() => {
-        let s = `width: ${width}px; border-radius: 2px;`;
-
+    // Light: accent tint + faint white, multiplied into the pane. Dark: white + accent tint, both overlay-blended.
+    let fillstyle = $derived.by(() => {
         if (translucent) {
-            s += translucentfill;
-        } else {
-            s += accentfill;
+            return "background: #404040A6; background-blend-mode: color-burn;";
         }
-
-        if (showfx) {
-            s += divfx;
+        if (AppState.theme === "dark") {
+            return `background: linear-gradient(${color}40, ${color}40), #FFFFFF; mix-blend-mode: overlay;`;
         }
-
-        return s
+        return `background: linear-gradient(0deg, #ffffff26 0%, #ffffff26 100%), ${color}40; background-blend-mode: multiply, multiply; mix-blend-mode: multiply; backdrop-filter: blur(75px);`;
     });
+
+    let divfx = $derived(
+        AppState.theme === "dark"
+            ? "box-shadow: 2px 1px 5px 0 rgba(85, 85, 85, 0.15), 0.5px 0.2px 1.2px 0 rgba(255, 255, 255, 0.50) inset, -0.6px -0.5px 1.25px 0 rgba(48, 48, 48, 0.20) inset;"
+            : "box-shadow: 2px 1px 5px 0 rgba(37, 37, 37, 0.15), 0.5px 0.2px 1.2px 0 rgba(255, 255, 255, 0.50) inset, -0.6px -0.5px 1.25px 0 rgba(48, 48, 48, 0.20) inset;"
+    );
+
+    let divstyle = $derived(`width: ${width}px; border-radius: 2px;` + (showfx ? divfx : ""));
 </script>
 
 
 <div class="vertical-divider" style={boxstyle}>
-    <div class="divider" style={divstyle}></div>
+    <div class="divider" style={divstyle}>
+        <div class="fill" style={fillstyle}></div>
+    </div>
 </div>
 
 
@@ -71,9 +61,13 @@
         align-self: stretch;
     }
     .divider {
-        display: flex;
-        justify-content: center;
-        align-items: center;
+        position: relative;
         flex: 1 0 0;
+    }
+    /* Blend modes live on the inner fill so the line's shadow and rim are not blended too */
+    .fill {
+        position: absolute;
+        inset: 0;
+        border-radius: 2px;
     }
 </style>

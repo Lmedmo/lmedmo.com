@@ -1,6 +1,7 @@
 <script lang="ts">
-    import type { AppIconTemp, AppPageCfgTemp } from "$lib/config";
-    import { Iconblock } from "$lib/components";
+    import type { AppIconTemp, AppPageCfgTemp } from "#lib/config";
+    import { AppState } from "#lib/config";
+    import { Iconblock } from "#lib/components";
 
     let { 
         linkpagecfg,
@@ -15,6 +16,8 @@
     let icon: AppIconTemp = $derived(linkpagecfg.iconset.std);
     let color = $derived(linkpagecfg.colors.main);
 
+    let darkmode = $derived(AppState.theme === "dark");
+
     let isActive = $derived(linkpagecfg.id === activepagecfg.id);
     let indicatorcolor = $derived(isActive ? `background: ${color}` : "background: transparent");
 
@@ -28,9 +31,9 @@
 
 
 {#if isActive}
-    <a class="menubutton" href={link}>
+    <a class="menubutton" class:dark={darkmode} href={link}>
         <div class="iconbox">
-            <Iconblock icon={icon} style={"side"} showpane={false} />
+            <Iconblock icon={icon} style={"side"} />
         </div>
 
         <div class="indicatorbox">
@@ -38,9 +41,9 @@
         </div>
     </a>
 {:else}
-    <a class="menubutton" href={link} >
+    <a class="menubutton" class:dark={darkmode} href={link}>
         <div class="iconbox" id="normal">
-            <Iconblock icon={icon} style={"side"} showpane={false} />
+            <Iconblock icon={icon} style={"side"} />
         </div>
     </a>
 {/if}
@@ -50,16 +53,19 @@
     .menubutton {
         display: flex;
         box-sizing: border-box;
-        padding: 5px 0 5px 5px;
+        padding: 4px;
         align-items: center;
-        gap: 3px;
+        gap: 2px;
         align-self: stretch;
-        border-radius: 13px;
+        border-radius: 11px;
     }
+    /* Hover pill: frosted light grey on light, smoked grey on dark (slightly rounder than resting state) */
+    /* Active button: no right padding, the indicator sits flush on the pane edge */
+    .menubutton:has(.indicatorbox) { padding-right: 0; }
     .menubutton:hover {
-        border: 1px solid #FFF;
-        background: rgba(255, 255, 255, 0.20);
-        box-shadow: 2px 2px 6px 0 rgba(37, 37, 37, 0.25);
+        border-radius: 14px;
+        background: rgba(250, 250, 250, 0.50);
+        box-shadow: 3px 1.5px 5px 0 rgba(77, 77, 77, 0.11);
     }
     .iconbox {
         display: flex;
@@ -70,7 +76,7 @@
     .indicatorbox {
         display: flex;
         width: 2px;
-        padding: 6px 0;
+        padding: 8px 0;
         align-items: center;
         align-self: stretch;
     }
@@ -82,8 +88,12 @@
         align-items: center;
         flex-shrink: 0;
         align-self: stretch;
-        border-radius: 1.5px;
+        border-radius: 1px;
         background: #0080FF;
+        box-shadow:
+            0 0 5px 1px rgba(48, 48, 48, 0.35),
+            0.5px 0.5px 2px 0 rgba(240, 240, 240, 0.35) inset,
+            -0.5px -0.5px 2px 0 rgba(17, 17, 17, 0.35) inset;
         /* box-shadow: 
             0.5px 0.5px 2px 0 rgba(240, 240, 240, 0.35) inset,
             -0.5px -0.5px 2px 0 rgba(17, 17, 17, 0.35) inset,

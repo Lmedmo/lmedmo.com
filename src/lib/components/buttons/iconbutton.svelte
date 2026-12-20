@@ -1,7 +1,7 @@
 <script lang="ts">
-    import type { ButtonCfgTemp } from '$lib/config';
-    import { toBtnStyle, DEFAULT_ICON } from '$lib/config';
-    import { Iconblock } from '$lib/components';
+    import type { ButtonCfgTemp } from '#lib/config';
+    import { toBtnStyle, DEFAULT_ICON } from '#lib/config';
+    import { Iconblock } from '#lib/components';
 
     let { 
         action,

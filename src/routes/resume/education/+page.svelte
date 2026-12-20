@@ -1,10 +1,13 @@
 <script lang="ts">
-    import type { AppPageCfgTemp, AppPageSidebarCfgTemp } from '$lib/config';
-    import type { EducationInfoTemp } from '$lib/data';
-    import { PageViewframe } from '$lib/ui';
-    import { setPage, ABOUT_PAGECFGS, EDU_PAGECFG, EDUCATION_TILE, FONTCFG_MULISH } from '$lib/config';
-    import { Section, PageHeader, Heading, InfoBlock, KVP, NestedKVP } from '$lib/components';
-    import { EDU_INFO } from '$lib/data';
+    import type { AppPageCfgTemp, AppPageSidebarCfgTemp } from '#lib/config';
+    import type { EducationInfoTemp } from '#lib/data';
+    import { Viewpane } from '#lib/ui';
+    import { setPage, ABOUT_PAGECFGS, EDU_PAGECFG, EDUCATION_TILE, FONTCFG_MULISH } from '#lib/config';
+    import { Section, PageHeader, Heading, InfoBlock, KVP, NestedKVP } from '#lib/components';
+    import { findicon } from '#lib/config';
+    import { EDU_INFO } from '#lib/data';
+    import { asset } from '$app/paths';
+    import type { AssetPath } from '$app/types';
 
     let pagecfg: AppPageCfgTemp = EDU_PAGECFG;
 
@@ -14,6 +17,7 @@
     let accentcolor = pagecfg.colors.main;
     let textcolor = pagecfg.colors.txtcolor;
     let headericon = pagecfg.iconset.std;
+    let headericonsrc = $derived(asset(`${headericon.pack}/${headericon.key}.svg` as AssetPath));
 
     let font = "Mulish";
     let fc = FONTCFG_MULISH;
@@ -56,7 +60,7 @@
 
 
 <!--$ Page Formatter -->
-<PageViewframe {contents} {pagecfg} {tileimgpath} {sidebarcfg} />
+<Viewpane {contents} {pagecfg} {tileimgpath} {sidebarcfg} />
 
 
 <!--& Canvas Contents -->
@@ -65,7 +69,7 @@
         pos={"left"}
         ord={"*:txt"}
         hasImg={true}
-        imgpath={headericon.src}
+        imgpath={headericonsrc}
         imgtype={"icon"}
     />
 
@@ -91,7 +95,7 @@
 
     {#snippet htxtbox_hs()}
         <Heading htxt={hs.school.name} hlvl={"h2"} {accentcolor} {font} flovs={fc.hii ? fc.hii : fc.reg}
-            iconkey={hs.school.meta.iconkey}
+            icon={findicon(hs.school.meta.iconkey)}
             showiconpane={true}
         />
     {/snippet}
@@ -117,7 +121,7 @@
 
     {#snippet htxtbox_ps()}
         <Heading htxt={ps.school.name} hlvl={"h2"} {accentcolor} {font} flovs={fc.hii ? fc.hii : fc.reg}
-            iconkey={ps.school.meta.iconkey}
+            icon={findicon(ps.school.meta.iconkey)}
             showiconpane={true}
         />
     {/snippet}

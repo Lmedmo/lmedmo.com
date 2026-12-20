@@ -1,10 +1,12 @@
 <script lang="ts">
-    import type { ProjectInfoTemp } from '$lib/data';
-    import type { AppPageCfgTemp, AppPageSidebarCfgTemp } from '$lib/config';
-    import { PageViewframe } from '$lib/ui';
-    import { PageHeader, Section, Heading, InfoBlock, KVP, AsideBlock, TopicTag } from '$lib/components';
-    import { PROJ_PAGECFG, PROJX_TILE, setPage, ABOUT_PAGECFGS, FONTCFG_MULISH } from '$lib/config';
-    import { PROJECTS_INFO } from '$lib/data';
+    import type { ProjectInfoTemp } from '#lib/data';
+    import type { AppPageCfgTemp, AppPageSidebarCfgTemp } from '#lib/config';
+    import { Viewpane } from '#lib/ui';
+    import { PageHeader, Section, Heading, InfoBlock, KVP, AsideBlock, TopicTag } from '#lib/components';
+    import { PROJ_PAGECFG, PROJX_TILE, setPage, ABOUT_PAGECFGS, FONTCFG_MULISH, findicon } from '#lib/config';
+    import { PROJECTS_INFO } from '#lib/data';
+    import type { AssetPath } from '$app/types';
+    import { asset } from '$app/paths';
 
     let pagecfg: AppPageCfgTemp = PROJ_PAGECFG;
 
@@ -14,6 +16,7 @@
     let accentcolor = pagecfg.colors.main;
     let textcolor = pagecfg.colors.txtcolor;
     let headericon = pagecfg.iconset.std;
+    let headericonsrc = $derived(asset(`${headericon.pack}/${headericon.key}.svg` as AssetPath));
 
     let font = "Mulish";
     let fc = FONTCFG_MULISH;
@@ -53,7 +56,7 @@
 
 
 <!--$ Page Formatter -->
-<PageViewframe {contents} {pagecfg} {tileimgpath} {sidebarcfg} />
+<Viewpane {contents} {pagecfg} {tileimgpath} {sidebarcfg} />
 
 
 <!--& Canvas Contents -->
@@ -62,7 +65,7 @@
         pos={"left"}
         ord={"*:txt"}
         hasImg={true}
-        imgpath={headericon.src}
+        imgpath={headericonsrc}
         imgtype={"icon"}
     />
 
@@ -88,7 +91,7 @@
 
     {#snippet htxtbox()}
         <Heading htxt={codeprj.name} hlvl={"h2"} {accentcolor} {font} flovs={fc.hii ? fc.hii : fc.reg}
-            iconkey={codeprj.meta.iconkey}
+            icon={findicon(codeprj.meta.iconkey)}
             showiconpane={true}
         />
     {/snippet}
@@ -122,7 +125,7 @@
 
     {#snippet htxtbox()}
         <Heading htxt={sysprj.name} hlvl={"h2"} {accentcolor} {font} flovs={fc.hii ? fc.hii : fc.reg}
-            iconkey={sysprj.meta.iconkey}
+            icon={findicon(sysprj.meta.iconkey)}
             showiconpane={true}
         />
     {/snippet}

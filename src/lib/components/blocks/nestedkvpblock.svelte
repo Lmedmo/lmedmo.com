@@ -1,7 +1,7 @@
 <script lang="ts">
-    import type { TextBlockCfgTemp } from '$lib/config';
-    import { to_txtstyle, FONTCFG_MULISH } from "$lib/config";
-    import { ArrowTurn } from '$lib/components';
+    import type { TextBlockCfgTemp, TxtStyleDefTemp } from '#lib/config';
+    import { to_txtstyle, FONTCFG_MULISH, AppState, themebodytxt } from "#lib/config";
+    import { ArrowTurn, ArrowVec } from '#lib/components';
 
     let { 
         sublvl = 0,
@@ -16,15 +16,16 @@
     } = $props();
 
     let color = $derived(accentcolor);
+    let txtcolor = $derived(themebodytxt(AppState.theme));
 
     let k: TextBlockCfgTemp = $derived.by(() => {
         let cfg: TextBlockCfgTemp = {
-            fontlvloptvals: FONTCFG_MULISH.bold,
+            fontlvloptvals: { ...FONTCFG_MULISH.bold, wght: 730 } as TxtStyleDefTemp,
             fontfam: FONTCFG_MULISH.fontfamily,
-            color: `hsl(from ${color} h calc(s - 15) calc(l + 22))`,
+            color: txtcolor,
             fontstyle: "italic",
             txtalign: "left",
-            shdwstyle: "text-shadow: 1px 0.75px 2px rgba(32, 32, 32, 0.20);",
+            shdwstyle: "none",
             fxstyle: "font-feature-settings: 'case' on, 'liga' off;"
         };
         
@@ -33,12 +34,12 @@
 
     let v: TextBlockCfgTemp = $derived.by(() => {
         let cfg: TextBlockCfgTemp = {
-            fontlvloptvals: FONTCFG_MULISH.reg,
+            fontlvloptvals: { ...FONTCFG_MULISH.reg, letspace: 0.36 } as TxtStyleDefTemp,
             fontfam: FONTCFG_MULISH.fontfamily,
-            color: "#707070",
+            color: txtcolor,
             fontstyle: "italic",
             txtalign: "left",
-            shdwstyle: "text-shadow: 1px 1px 2px rgba(16, 16, 16, 0.20);",
+            shdwstyle: "none",
             fxstyle: "font-feature-settings: 'case' on, 'liga' off;"
         };
         
@@ -72,7 +73,10 @@
       {#if keytxt !== ""}
         <div class="keybox">
             <div class="subkeytxt" style={keytxtstyle}>
-                {keytxt}:
+                {keytxt}
+            </div>
+            <div class="subcharbox">
+                <ArrowVec kind="full" points="right" showFx={false} color={color} size={22} />
             </div>
         </div>
       {/if}
@@ -111,10 +115,15 @@
         white-space: normal;
         line-height: normal;
     }
+    .subcharbox {
+        display: inline-flex;
+        padding-top: 2px;
+        justify-content: center;
+        align-items: flex-start;
+    }
     .subarrowcharbox {
         display: inline-flex;
         padding-bottom: 2px;
-        padding-left: 2px;
         justify-content: center;
         align-items: flex-start;
     }

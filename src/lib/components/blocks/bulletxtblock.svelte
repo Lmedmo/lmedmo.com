@@ -1,8 +1,8 @@
 <script lang="ts">
-    import type { TextBlockCfgTemp } from "$lib/config";
-    import { Txt } from "$lib/components";
-    import { FONTCFG_MULISH } from "$lib/config";
-    import { DeltaArrow, Doughnut } from "$lib/components/symbols/bullets";
+    import type { TextBlockCfgTemp } from "#lib/config";
+    import { Txt } from "#lib/components";
+    import { FONTCFG_MULISH, AppState, themetxt } from "#lib/config";
+    import { DeltaArrow, Doughnut } from "#lib/components/symbols/bullets/index.js";
 
     let { 
         txt,
@@ -22,11 +22,11 @@
             fontfam: FONTCFG_MULISH.fontfamily,
             // fontfam: "Mulish",
             // lvl: "reg",
-            color: "#282828",
+            color: themetxt(AppState.theme),
             fontstyle: "normal",
             // letspace: 0.18,
             txtalign: "left",
-            shdwstyle: "1px 1px 2px rgba(16, 16, 16, 0.20)",
+            shdwstyle: "none",
             fxstyle: "font-feature-settings: 'case' on, 'liga' off;",
         };
         return cfg

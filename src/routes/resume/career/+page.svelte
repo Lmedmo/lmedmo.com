@@ -1,10 +1,12 @@
 <script lang="ts">
-    import type { JobTemp } from '$lib/data';
-    import type { AppPageCfgTemp, AppPageSidebarCfgTemp } from '$lib/config';
-    import { CAREER_INFO } from '$lib/data';
-    import { PageViewframe } from '$lib/ui';
-    import { Section, PageHeader, DualTierHeading, InfoBlock, KVP, NestedKVP } from '$lib/components';
-    import { CAREER_PAGECFG, CAREER_TILE, setPage, ABOUT_PAGECFGS } from '$lib/config';
+    import { asset } from '$app/paths';
+    import type { JobTemp } from '#lib/data';
+    import type { AppPageCfgTemp, AppPageSidebarCfgTemp } from '#lib/config';
+    import { CAREER_INFO } from '#lib/data';
+    import { Viewpane } from '#lib/ui';
+    import { Section, PageHeader, DualTierHeading, InfoBlock, KVP, NestedKVP } from '#lib/components';
+    import { CAREER_PAGECFG, CAREER_TILE, setPage, ABOUT_PAGECFGS } from '#lib/config';
+    import type { AssetPath } from '$app/types';
 
     let pagecfg: AppPageCfgTemp = CAREER_PAGECFG;
 
@@ -14,6 +16,7 @@
     let accentcolor = pagecfg.colors.main;
     let textcolor = pagecfg.colors.txtcolor;
     let headericon = pagecfg.iconset.std;
+    let headericonsrc = $derived(asset(`${headericon.pack}/${headericon.key}.svg` as AssetPath));
 
     // let textcolor = `hsl(from ${accentcolor} h calc(s - 25) calc(l - 12))`;
 
@@ -36,7 +39,7 @@
 
 
 <!--$ Page Formatter -->
-<PageViewframe {contents} {pagecfg} {tileimgpath} {sidebarcfg} />
+<Viewpane {contents} {pagecfg} {tileimgpath} {sidebarcfg} />
 
 
 <!--& Canvas Contents -->
@@ -45,7 +48,7 @@
         pos={"left"}
         ord={"*:txt"}
         hasImg={true}
-        imgpath={headericon.src}
+        imgpath={headericonsrc}
         imgtype={"icon"}
     />
 

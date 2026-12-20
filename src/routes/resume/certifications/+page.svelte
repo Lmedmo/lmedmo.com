@@ -1,10 +1,12 @@
 <script lang="ts">
-    import type { CertificateInfoTemp } from '$lib/data';
-    import type { AppPageCfgTemp, AppPageSidebarCfgTemp } from '$lib/config';
-    import { CERTS_INFO } from '$lib/data';
-    import { PageViewframe } from '$lib/ui';
-    import { CERTS_PAGECFG, CERT_TILE, setPage, ABOUT_PAGECFGS, FONTCFG_MULISH } from '$lib/config';
-    import { Section, PageHeader, Heading, InfoBlock, KVP } from '$lib/components';
+    import { asset } from '$app/paths';
+    import type { CertificateInfoTemp } from '#lib/data';
+    import type { AppPageCfgTemp, AppPageSidebarCfgTemp } from '#lib/config';
+    import { CERTS_INFO } from '#lib/data';
+    import { Viewpane } from '#lib/ui';
+    import { CERTS_PAGECFG, CERT_TILE, setPage, ABOUT_PAGECFGS, FONTCFG_MULISH, findicon } from '#lib/config';
+    import { Section, PageHeader, Heading, InfoBlock, KVP } from '#lib/components';
+    import type { AssetPath } from '$app/types';
 
     let pagecfg: AppPageCfgTemp = CERTS_PAGECFG;
 
@@ -14,6 +16,7 @@
     let accentcolor = pagecfg.colors.main;
     let textcolor = pagecfg.colors.txtcolor;
     let headericon = pagecfg.iconset.std;
+    let headericonsrc = $derived(asset(`${headericon.pack}/${headericon.key}.svg` as AssetPath));
 
     let font = "Mulish";
     let fc = FONTCFG_MULISH;
@@ -55,7 +58,7 @@
 
 
 <!--$ Page Formatter -->
-<PageViewframe {contents} {pagecfg} {tileimgpath} {sidebarcfg} />
+<Viewpane {contents} {pagecfg} {tileimgpath} {sidebarcfg} />
 
 
 <!--& Canvas Contents -->
@@ -64,7 +67,7 @@
         pos={"left"}
         ord={"*:txt"}
         hasImg={true}
-        imgpath={headericon.src}
+        imgpath={headericonsrc}
         imgtype={"icon"}
     />
 
@@ -93,7 +96,7 @@
 
     {#snippet htxtbox_a()}
         <Heading htxt={crd_a.name} hlvl={"h2"} {accentcolor} {font} flovs={fc.hii ? fc.hii : fc.reg}
-            iconkey={crd_a.meta.iconkey}
+            icon={findicon(crd_a.meta.iconkey)}
             showiconpane={true}
         />
     {/snippet}
@@ -104,7 +107,7 @@
 
     {#snippet htxtbox_b()}
         <Heading htxt={crd_b.name} hlvl={"h2"} {accentcolor} {font} flovs={fc.hii ? fc.hii : fc.reg}
-            iconkey={crd_b.meta.iconkey}
+            icon={findicon(crd_b.meta.iconkey)}
             showiconpane={true}
         />
     {/snippet}
@@ -125,7 +128,7 @@
 
     {#snippet htxtbox()}
         <Heading htxt={crd_d.name} hlvl={"h2"} {accentcolor} {font} flovs={fc.hii ? fc.hii : fc.reg}
-            iconkey={crd_d.meta.iconkey}
+            icon={findicon(crd_d.meta.iconkey)}
             showiconpane={true}
         />
     {/snippet}
@@ -147,7 +150,7 @@
 
     {#snippet htxtbox()}
         <Heading htxt={crd_c.name} hlvl={"h2"} {accentcolor} {font} flovs={fc.hii ? fc.hii : fc.reg}
-            iconkey={crd_c.meta.iconkey}
+            icon={findicon(crd_c.meta.iconkey)}
             showiconpane={true}
         />
     {/snippet}
