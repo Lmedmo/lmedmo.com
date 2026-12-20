@@ -1,4 +1,4 @@
-import type { MainSkillsetTemp, SkillTemp, SubSkillsetTemp } from "./sets";
+import type { SkillTemp } from '#lib/data';
 
 
 //) SKILL DEFINITIONS ---------------------------------------------------------------------- //
