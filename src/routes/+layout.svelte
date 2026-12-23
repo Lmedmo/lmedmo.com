@@ -59,10 +59,8 @@
     <Titlebar title={`${info.first_name} ${info.last_name}`} {pages} {links} />
     <div class="pagecontentbox">
         {#if sidebarcfg.display !== "none" && sidebarShown}
-            <div class="sidebarlayer" class:right={sidebarcfg.display === "right"}>
-                <div class="sidebarBox">
-                    <SidebarMenu pages={sbpages} currentpage={currentPage} normalposition={desktopUIshown}/>
-                </div>
+            <div class="sidebarBox">
+                <SidebarMenu pages={sbpages} currentpage={currentPage} normalposition={desktopUIshown}/>
             </div>
         {/if}
 
@@ -102,12 +100,13 @@
         flex: 1 0 0;
         align-self: stretch;
         box-sizing: border-box;
+        z-index: 1;
     }
     /* Sticks to the bottom of the window over the pane; at the end of the page it rests below it.
        The -5px margins cancel .pagecontentbox's side padding so the bar spans the full width, as in the design. */
     .actionbarbox {
         position: sticky;
-        z-index: 3;
+        z-index: 2;
         bottom: 0;
         left: 0px;
         right: 0px;
@@ -118,26 +117,16 @@
     .actionbarbox > :global(*) {
         flex: 1 0 0;
     }
-    /* Full-height layer over the pane's edge. -5px cancels .pagecontentbox's side padding so the
-       sidebar lines up with the window edge, as in the design. Clicks pass through to the pane. */
-    .sidebarlayer {
-        position: absolute;
-        z-index: 2;
-        top: 0;
-        bottom: 0;
-        left: -5px;
-        pointer-events: none;
-    }
-    .sidebarlayer.right {
-        left: auto;
-        right: -5px;
-    }
+    /* Floats over the left edge of the page content, below the titlebar (66px), and stays
+       vertically centered while the page scrolls. It takes no space in .pagecontentbox, so
+       the page content keeps the full width. Clicks pass through to the content beneath. */
     .sidebarBox {
-    /* Stick below the titlebar so the menu stays centered while the page scrolls.
-       66px is the titlebar height. */
-        position: sticky;
+        position: fixed;
+        z-index: 3;
         top: 66px;
+        left: 0px;
         height: calc(100dvh - 66px);
+        pointer-events: none;
         display: flex;
         box-sizing: border-box;
         flex-direction: column;
@@ -148,7 +137,5 @@
     .sidebarBox :global(.buttonbar) {
         pointer-events: auto;
     }
-    .sidebarlayer.right .sidebarBox {
-        align-items: flex-end;
-    }
+
 </style>

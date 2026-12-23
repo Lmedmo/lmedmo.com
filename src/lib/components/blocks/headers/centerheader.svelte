@@ -11,17 +11,20 @@
         mobile?: boolean
     } = $props();
 
+    let maxW: number = AppConfig.contentmaxwidth;
     let color: string = $derived(themebodytxt(AppState.theme));
     let imgsrc: string = $derived(mobile ? LMEDMO_PIXELTXT_M_SVG : LMEDMO_PIXELTXT_SVG);
 </script>
 
 
-<div class="centerheader" class:mobile style:max-width="{AppConfig.contentmaxwidth}px">
-    <h1 class="title" style:color>{hdrtxt}</h1>
-    <div class="imgtxtblock">
-        <div class="pixeltxt">
-            <!-- The SVG includes its glow, so it extends past the text box on every side -->
-            <img src={imgsrc} alt="lmedmo" />
+<div class="centerheader" class:mobile>
+    <div class="content" style={`max-width: ${maxW}px`}>
+        <h1 class="title" style:color>{hdrtxt}</h1>
+        <div class="imgtxtblock">
+            <div class="pixeltxt">
+                <!-- The SVG includes its glow, so it extends past the text box on every side -->
+                <img src={imgsrc} alt="lmedmo" />
+            </div>
         </div>
     </div>
 </div>
@@ -31,12 +34,22 @@
     .centerheader {
         display: flex;
         box-sizing: border-box;
-        flex-wrap: wrap;
         justify-content: center;
         align-items: center;
-        align-content: center;
         align-self: stretch;
-        padding: 80px 10px 20px 10px;
+        padding: 80px 0px 20px 0px;
+        /* background: red; */
+    }
+    .content {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        align-content: center;
+        justify-content: center;
+        flex: 1 0 0;
+        gap: 15px 25px;
+        /* background: green; */
     }
     .centerheader.mobile { padding-top: 55px; }
 

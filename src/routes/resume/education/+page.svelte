@@ -3,7 +3,7 @@
     import type { EducationInfoTemp } from '#lib/data';
     import { Viewpane } from '#lib/ui';
     import { setPage, ABOUT_PAGECFGS, EDU_PAGECFG, EDUCATION_TILE, FONTCFG_MULISH, AppConfig } from '#lib/config';
-    import { Section, InfoBlock, KVP, NestedKVP, MobileHeader, DesktopHeader, H1, H2, MH1, MH2 } from '#lib/components';
+    import { Section, InfoCard, KVP, NestedKVP, MobileHeader, DesktopHeader, H1, H2, MH1, MH2 } from '#lib/components';
     import { findicon } from '#lib/config';
     import { EDU_INFO } from '#lib/data';
     import { asset } from '$app/paths';
@@ -67,7 +67,7 @@
 
 
 <!--$ Page Formatter -->
-<Viewpane {header} {bodycontent} {pagecfg} {tileimgpath} {sidebarcfg} />
+<Viewpane {header} {bodycontent} {pagecfg} {tileimgpath} />
 
 
 <!--& Canvas Contents -->
@@ -101,7 +101,7 @@
 {/snippet}
 
 {#snippet sec_content_a()}
-    <InfoBlock blocks={hsblocks} {accentcolor} htxtbox={htxtbox_hs} />
+    <InfoCard blocks={hsblocks} {accentcolor} htxtbox={htxtbox_hs} />
 
     {#snippet htxtbox_hs()}
         {#if mobileUIshown}
@@ -133,7 +133,7 @@
 {/snippet}
 
 {#snippet sec_content_b()}
-    <InfoBlock blocks={psblocks} {accentcolor} htxtbox={htxtbox_ps} />
+    <InfoCard blocks={psblocks} {accentcolor} htxtbox={htxtbox_ps} />
 
     {#snippet htxtbox_ps()}
         {#if mobileUIshown}

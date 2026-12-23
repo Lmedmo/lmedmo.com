@@ -7,7 +7,7 @@
     import type { PageTabTemp } from '#lib/ui';
     import { SKILLS_INFO } from '#lib/data';
     import { Viewpane, SectionTabs } from '#lib/ui';
-    import { Section, InfoBlock, AsideBlock, TopicTag, BulletTxt, MobileHeader, DesktopHeader, H1, H3, MH1, MH3 } from '#lib/components';
+    import { Section, InfoCard, AsideBlock, TopicTag, BulletTxt, MobileHeader, DesktopHeader, H1, H3, MH1, MH3 } from '#lib/components';
     import { 
         SKILLS_PAGECFG, 
         SKILLS_TILE, 
@@ -68,7 +68,7 @@
 
 
 <!--$ Page Formatter -->
-<Viewpane {header} {bodycontent} {pagecfg} {tileimgpath} {sidebarcfg} />
+<Viewpane {header} {bodycontent} {pagecfg} {tileimgpath} />
 
 {#snippet header()}
   {#if mobileUIshown}
@@ -138,7 +138,7 @@
 
 {#snippet sec_content_a()}
     {#each sklset_a.skills as s}
-        <InfoBlock {blocks} {accentcolor} {htxtbox} />
+        <InfoCard {blocks} {accentcolor} {htxtbox} />
 
         {#snippet htxtbox()}
             <H3 htxt={s.name} icon={findicon(s.meta.iconkey)} eol={false} />
@@ -173,7 +173,7 @@
 
 {#snippet sec_content_b()}
     {#each sklset_b.skills as s}
-        <InfoBlock {blocks} {accentcolor} {htxtbox} />
+        <InfoCard {blocks} {accentcolor} {htxtbox} />
 
         {#snippet htxtbox()}
           {#if mobileUIshown}
@@ -211,7 +211,7 @@
 
 {#snippet sec_content_c()}
     {#each sklset_c.skills as s}
-        <InfoBlock {blocks} {accentcolor} {htxtbox} />
+        <InfoCard {blocks} {accentcolor} {htxtbox} />
 
         {#snippet htxtbox()}
           {#if mobileUIshown}
@@ -249,7 +249,7 @@
 
 {#snippet sec_content_d()}
     {#each sklset_d.skills as s}
-        <InfoBlock {blocks} {accentcolor} {htxtbox} />
+        <InfoCard {blocks} {accentcolor} {htxtbox} />
 
         {#snippet htxtbox()}
           {#if mobileUIshown}
@@ -287,7 +287,7 @@
 
 {#snippet sec_content_e()}
     {#each sklset_e.skills as s}
-        <InfoBlock {blocks} {accentcolor} {htxtbox} />
+        <InfoCard {blocks} {accentcolor} {htxtbox} />
 
         {#snippet htxtbox()}
           {#if mobileUIshown}
@@ -325,7 +325,7 @@
 
 {#snippet sec_content_f()}
     {#each sklset_f.skills as s}
-        <InfoBlock {blocks} {accentcolor} {htxtbox} />
+        <InfoCard {blocks} {accentcolor} {htxtbox} />
 
         {#snippet htxtbox()}
           {#if mobileUIshown}
@@ -363,7 +363,7 @@
 
 {#snippet sec_content_g()}
     {#each sklset_g.skills as s}
-        <InfoBlock {blocks} {accentcolor} {htxtbox} />
+        <InfoCard {blocks} {accentcolor} {htxtbox} />
 
         {#snippet htxtbox()}
           {#if mobileUIshown}
@@ -401,7 +401,7 @@
 
 {#snippet sec_content_h()}
     {#each sklset_h.skills as s}
-        <InfoBlock {blocks} {accentcolor} {htxtbox} />
+        <InfoCard {blocks} {accentcolor} {htxtbox} />
 
         {#snippet htxtbox()}
           {#if mobileUIshown}

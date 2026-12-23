@@ -2,7 +2,7 @@
     import type { ProjectInfoTemp } from '#lib/data';
     import type { AppPageCfgTemp, AppPageSidebarCfgTemp } from '#lib/config';
     import { Viewpane } from '#lib/ui';
-    import { Section, InfoBlock, KVP, AsideBlock, TopicTag, MobileHeader, DesktopHeader, H1, MH1, H2, MH2 } from '#lib/components';
+    import { Section, InfoCard, KVP, AsideBlock, TopicTag, MobileHeader, DesktopHeader, H1, MH1, H2, MH2 } from '#lib/components';
     import { PROJ_PAGECFG, PROJX_TILE, setPage, ABOUT_PAGECFGS, FONTCFG_MULISH, findicon, AppConfig } from '#lib/config';
     import { PROJECTS_INFO } from '#lib/data';
     import type { AssetPath } from '$app/types';
@@ -59,7 +59,7 @@
 
 
 <!--$ Page Formatter -->
-<Viewpane {header} {bodycontent} {pagecfg} {tileimgpath} {sidebarcfg} />
+<Viewpane {header} {bodycontent} {pagecfg} {tileimgpath} />
 
 
 <!--& Canvas Contents -->
@@ -93,7 +93,7 @@
 
 {#snippet sec_content_a()}
   {#each codeprjx as codeprj}
-    <InfoBlock blocks={blocks} {accentcolor} htxtbox={htxtbox} />
+    <InfoCard blocks={blocks} {accentcolor} htxtbox={htxtbox} />
 
     {#snippet htxtbox()}
       {#if mobileUIshown}
@@ -133,7 +133,7 @@
 
 {#snippet sec_content_b()}
   {#each sysprjx as sysprj}
-    <InfoBlock blocks={blocks} {accentcolor} htxtbox={htxtbox} />
+    <InfoCard blocks={blocks} {accentcolor} htxtbox={htxtbox} />
 
     {#snippet htxtbox()}
       {#if mobileUIshown}

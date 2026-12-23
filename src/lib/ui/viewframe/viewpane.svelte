@@ -1,6 +1,6 @@
 <script lang="ts">
     import type { Snippet } from "svelte";
-    import type { AppPageSidebarCfgTemp, AppPageCfgTemp } from "#lib/config";
+    import type { AppPageCfgTemp } from "#lib/config";
     import { innerWidth } from 'svelte/reactivity/window';
     import { AppConfig, AppState } from "#lib/config";
 
@@ -9,17 +9,13 @@
         bodycontent,
         pagecfg,
         tileimgpath,
-        sidebarcfg,
     }: {
         header: Snippet,
         bodycontent: Snippet,
         pagecfg: AppPageCfgTemp,
         tileimgpath?: string,
-        sidebarcfg: AppPageSidebarCfgTemp
     } = $props();
 
-
-    let pgcfg: AppPageCfgTemp = $derived(pagecfg);
     let theme = $derived(AppState.theme);
 
     // v4 viewpane layers, bottom to top:
@@ -28,27 +24,16 @@
     //   .headerbox      -> top of the theme overlay gradient
     //   .bodybox        -> rest of the theme overlay gradient (seamless with the header's bottom stop)
     // Theme-specific overlay colors live in the CSS (.viewpane.dark).
-    let panestyle = $derived(`--vp-grad: ${pgcfg.colors.vpaneGrad}; --vp-tile: url(${tileimgpath});`);
+    // The sidebar and mobile action bar float over the pane from +layout.svelte.
+    let panestyle = $derived(`--vp-grad: ${pagecfg.colors.vpaneGrad}; --vp-tile: url(${tileimgpath});`);
 
     let deskminwidth = AppConfig.desktopminwidth;
     let vfwidth: number = $derived(innerWidth.current ? innerWidth.current : deskminwidth);
     let mobileUIshown: boolean = $derived(vfwidth < deskminwidth);
-
-    // let sbtoggle: boolean = $state(false);
-    // let sbpages: AppPageCfgTemp[] = $derived(sidebarcfg.options);
-
-    let desktopUIshown: boolean = $derived(!mobileUIshown);
-    // let sidebarShown: boolean = $derived(sbtoggle || desktopUIshown);
 </script>
 
 
-<!-- The sidebar sits outside the viewpane and floats over its edge (v4-layout design) -->
-<div class="viewlayout">
-
-
-  <div class="viewpane" class:dark={theme === "dark"} class:mobile={mobileUIshown} style={panestyle}
-       class:inset-l={desktopUIshown && sidebarcfg.display === "left"}
-       class:inset-r={desktopUIshown && sidebarcfg.display === "right"}>
+<div class="viewpane" class:dark={theme === "dark"} class:mobile={mobileUIshown} style={panestyle}>
     <div class="contentcanvas">
         <div class="headerbox">
             {@render header()}
@@ -57,10 +42,6 @@
             {@render bodycontent()}
         </div>
     </div>
-  </div>
-
-  <!-- Like the sidebar, the action bar sits outside the viewpane (v4-layout design) -->
-  
 </div>
 
 
@@ -83,14 +64,15 @@
         --vp-rim: inset 1px -1px 2px 0 rgba(255, 255, 255, 0.50), inset -2px 2px 3px 0 rgba(255, 255, 255, 0.45);
     }
 
-    /* Layer 1: page gradient */
+    /* Layer 1: page gradient. Fills the width of .pagecontentbox. */
     .viewpane {
-        position: relative;
-        isolation: isolate;
+        position: relative; /* anchors the rim below */
         display: flex;
         box-sizing: border-box;
         align-items: flex-start;
         flex: 1 0 0;
+        min-width: 0;
+        align-self: stretch;
         border-radius: 28px;
         overflow: clip;
         background: var(--vp-grad);
@@ -149,77 +131,4 @@
         background: var(--vp-body);
         backdrop-filter: blur(2.5px);
     }
-    /*
-    	box-shadow: 1px -1px 2px 0 rgba(255, 255, 255, 0.50) inset, -2px 2px 3px 0 rgba(255, 255, 255, 0.45) inset;
-     	backdrop-filter: blur(2.5px);
-        border-radius: 20px;
-        overflow-x: clip;
-        overflow-y: scroll;
-        scrollbar-width: none;
-        scrollbar-gutter: stable;
-        scrollbar-color: rgba(0, 0, 0, 0.05) transparent;
-    */
-    /* On desktop the sidebar overlaps the pane by 68px (15px gap + 58px bar - 5px page padding);
-       inset the content by that much so nothing sits under it, while the overlay backgrounds stay full width */
-    .viewpane.inset-l :is(.headerbox, .bodybox) { padding-left: 68px; }
-    .viewpane.inset-r :is(.headerbox, .bodybox) { padding-right: 68px; }
-
-    /* Wraps the pane and the floating sidebar; takes the pane's old place in .pagecontentbox */
-    .viewlayout {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        flex: 1 0 0;
-        align-self: stretch;
-        /* Don't let wide content (e.g. the section tabs on narrow phones) widen the layout past the screen */
-        min-width: 0;
-    }
-    .viewlayout > .viewpane {
-        align-self: stretch;
-        flex: 1 0 auto;
-    }
-
-
-    /* .page-viewframe {
-        display: flex;
-        box-sizing: border-box;
-        flex-direction: column;
-        align-items: center;
-        flex: 1 0 0;
-        align-self: stretch;
-        border-radius: 20px;
-        overflow: hidden;
-    } */
-    /* .content-canvas {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        flex: 1 0 0;
-        align-self: stretch;
-        backdrop-filter: blur(32.5px);
-        overflow: auto;
-        scrollbar-width: none;
-        scrollbar-gutter: stable;
-        scrollbar-color: rgba(0, 0, 0, 0.05) transparent;
-    } */
-
-
-    /* Experimenting (webkit-scrollbars) */
-    /*
-        .content-canvas::-webkit-scrollbar {
-            width: 10px;  ~ sets thickness of the whole vertical scrollbar
-            background-color: rgba(0, 0, 0, 0.0);  ~ sets background of the whole scrollbar area
-        }
-        .content-canvas::-webkit-scrollbar-track {
-            background-color: rgba(0, 0, 0, 0.0);  ~ color of the track
-            border-radius: 5px;
-        }
-        .content-canvas::-webkit-scrollbar-thumb {
-            background-color: rgba(0, 0, 0, 0.05);  ~ color of the draggable handle
-            border-radius: 5px;  ~ rounds the corners of the handle
-        }
-        .content-canvas::-webkit-scrollbar-thumb:hover {
-            background-color: rgba(0, 0, 0, 0.1);
-        }
-    */
 </style>

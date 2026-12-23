@@ -5,7 +5,7 @@
     import type { AppPageCfgTemp, AppPageSidebarCfgTemp } from '#lib/config';
     import { CAREER_INFO } from '#lib/data';
     import { Viewpane } from '#lib/ui';
-    import { Section, DualTierHeading, InfoBlock, KVP, NestedKVP, MobileHeader, DesktopHeader } from '#lib/components';
+    import { Section, DualTierHeading, InfoCard, KVP, NestedKVP, MobileHeader, DesktopHeader } from '#lib/components';
     import { CAREER_PAGECFG, CAREER_TILE, setPage, ABOUT_PAGECFGS, AppConfig } from '#lib/config';
     import type { AssetPath } from '$app/types';
 
@@ -46,7 +46,7 @@
 
 
 <!--$ Page Formatter -->
-<Viewpane {header} {bodycontent} {pagecfg} {tileimgpath} {sidebarcfg} />
+<Viewpane {header} {bodycontent} {pagecfg} {tileimgpath} />
 
 
 <!--& Canvas Contents -->
@@ -78,7 +78,7 @@
 {/snippet}
 
 {#snippet sec_content_a()}
-    <InfoBlock blocks={blocks} {accentcolor} />
+    <InfoCard blocks={blocks} {accentcolor} />
 
     {#snippet blocks()}
         <KVP {accentcolor} keytxt={"Tenure:"} valuetxt={`
@@ -99,7 +99,7 @@
 {/snippet}
 
 {#snippet sec_content_b()}
-    <InfoBlock blocks={blocks} {accentcolor} />
+    <InfoCard blocks={blocks} {accentcolor} />
 
     {#snippet blocks()}
         <KVP {accentcolor} keytxt={"Tenure:"} valuetxt={`
@@ -120,7 +120,7 @@
 {/snippet}
 
 {#snippet sec_content_c()}
-    <InfoBlock blocks={blocks} {accentcolor} />
+    <InfoCard blocks={blocks} {accentcolor} />
 
     {#snippet blocks()}
         <KVP {accentcolor} keytxt={"Tenure:"} valuetxt={`

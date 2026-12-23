@@ -38,13 +38,13 @@
         align-self: stretch;
         padding-top: 80px;
         padding-bottom: 20px;
+        padding-left: 85px;
         filter: drop-shadow(5px 5px 10px rgba(0, 0, 0, 0.15));
     }
     .content {
         display: flex;
         flex-direction: row;
         flex-wrap: wrap;
-        flex-direction: row;
         align-items: center;
         align-content: center;
         flex: 1 0 0;

@@ -6,7 +6,7 @@
     import { CERTS_INFO } from '#lib/data';
     import { Viewpane } from '#lib/ui';
     import { CERTS_PAGECFG, CERT_TILE, setPage, ABOUT_PAGECFGS, FONTCFG_MULISH, findicon, AppConfig } from '#lib/config';
-    import { Section, InfoBlock, KVP, MobileHeader, DesktopHeader, H1, H2, MH1, MH2 } from '#lib/components';
+    import { Section, InfoCard, KVP, MobileHeader, DesktopHeader, H1, H2, MH1, MH2 } from '#lib/components';
     import type { AssetPath } from '$app/types';
 
     let pagecfg: AppPageCfgTemp = CERTS_PAGECFG;
@@ -62,7 +62,7 @@
 
 
 <!--$ Page Formatter -->
-<Viewpane {header} {bodycontent} {pagecfg} {tileimgpath} {sidebarcfg} />
+<Viewpane {header} {bodycontent} {pagecfg} {tileimgpath} />
 
 
 <!--& Canvas Contents -->
@@ -99,8 +99,8 @@
 {/snippet}
 
 {#snippet sec_content_a()}
-    <InfoBlock blocks={blocks_a} {accentcolor} htxtbox={htxtbox_a} />
-    <InfoBlock blocks={blocks_b} {accentcolor} htxtbox={htxtbox_b} />
+    <InfoCard blocks={blocks_a} {accentcolor} htxtbox={htxtbox_a} />
+    <InfoCard blocks={blocks_b} {accentcolor} htxtbox={htxtbox_b} />
 
     {#snippet htxtbox_a()}
         {#if mobileUIshown}
@@ -139,7 +139,7 @@
 {/snippet}
 
 {#snippet sec_content_b()}
-    <InfoBlock blocks={blocks} {accentcolor} htxtbox={htxtbox} />
+    <InfoCard blocks={blocks} {accentcolor} htxtbox={htxtbox} />
 
     {#snippet htxtbox()}
         {#if mobileUIshown}
@@ -167,7 +167,7 @@
 {/snippet}
 
 {#snippet sec_content_c()}
-    <InfoBlock blocks={blocks} {accentcolor} htxtbox={htxtbox} />
+    <InfoCard blocks={blocks} {accentcolor} htxtbox={htxtbox} />
 
     {#snippet htxtbox()}
         {#if mobileUIshown}

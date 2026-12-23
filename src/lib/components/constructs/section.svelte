@@ -1,5 +1,6 @@
 <script lang="ts">
     import type { Snippet } from "svelte";
+    import { innerWidth } from 'svelte/reactivity/window';
     import { AppConfig } from "#lib/config";
     import { Vdiv } from "#lib/components";
 
@@ -8,23 +9,32 @@
         content,
         showblockspan,
         accentcolor = "#000000",
+        centered = false,
     }: {
         heading?: Snippet;
         content: Snippet;
         showblockspan: boolean;
         accentcolor: string;
+        centered?: boolean; // center the heading, and pad both sides equally on desktop (e.g. the homepage)
     } = $props();
+
+    let deskminwidth = AppConfig.desktopminwidth;
+    let vfwidth: number = $derived(innerWidth.current ? innerWidth.current : deskminwidth);
+    let mobileUIshown: boolean = $derived(vfwidth < deskminwidth);
 
     let maxW = `max-width: ${AppConfig.contentmaxwidth}px;`;
 </script>
 
-<div class="sectionbox">
-    <div class="sectionblock" style={maxW}>
+<!-- section (Figma 2384:39527). On desktop the side padding keeps the content clear of the floating sidebar. -->
+<div class="section" class:mobile={mobileUIshown} class:centered>
+    <div class="container" style={maxW}>
         {#if heading}
-            {@render heading()}
+            <div class="headingbox">
+                {@render heading()}
+            </div>
         {/if}
 
-        <div class="sectioncontents">
+        <div class="contents" style={maxW}>
             {#if showblockspan}
                 <Vdiv
                     color={accentcolor}
@@ -35,7 +45,7 @@
                     rightpad={10}
                 />
             {/if}
-            <div class="contentbox">
+            <div class="blockbox" style={maxW}>
                 {@render content()}
             </div>
         </div>
@@ -43,35 +53,56 @@
 </div>
 
 <style>
-    .sectionbox {
-        /* background-color: green; */
+    .section {
         display: flex;
+        box-sizing: border-box;
+        flex-direction: column;
+        align-items: center;
         align-self: stretch;
+        padding: 0 25px 0 85px;
+    }
+    .section.centered {
+        padding: 0 85px;
+    }
+    .section.mobile {
+        padding: 0;
+    }
+    .centered .container {
+        padding: 0 13px;
+    }
+    .centered .headingbox {
         justify-content: center;
     }
-    .sectionblock {
-        /* border: 1px solid aqua; */
+    .container {
         display: flex;
-        /* min-width: 378px; */
+        box-sizing: border-box;
         flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
         padding: 0 10px 0 16px;
-        flex: 1 0 0;
     }
-    .sectioncontents {
-        /* background-color: blueviolet; */
+    .headingbox {
         display: flex;
-        padding: 4px 0 12px 0;
+        align-items: flex-start;
+        align-self: stretch;
+    }
+    .contents {
+        display: flex;
+        box-sizing: border-box;
         justify-content: center;
         align-items: center;
         align-self: stretch;
+        padding: 4px 0 12px 0;
     }
-    .contentbox {
-        /* background-color: darkorange; */
+    .blockbox {
         display: flex;
-        padding: 10px 0 15px 0;
+        box-sizing: border-box;
         flex-direction: column;
         align-items: flex-start;
-        gap: 30px;
+        align-self: stretch;
         flex: 1 0 0;
+        min-width: 0;
+        gap: 30px;
+        padding: 10px 0 15px 0;
     }
 </style>

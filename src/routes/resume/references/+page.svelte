@@ -5,7 +5,7 @@
     import type { AppPageCfgTemp, AppPageSidebarCfgTemp, TxtStyleDefTemp } from '#lib/config';
     import { REFS_INFO } from '#lib/data';
     import { Viewpane } from '#lib/ui';
-    import { Section, Heading, InfoBlock, KVP, Quote, EmailBtn, MobileHeader, DesktopHeader } from '#lib/components';
+    import { Section, Heading, InfoCard, KVP, Quote, EmailBtn, MobileHeader, DesktopHeader } from '#lib/components';
     import { FONTCFG_MULISH, REFS_PAGECFG, REFS_TILE, setPage, ABOUT_PAGECFGS, findicon, AppConfig } from '#lib/config';
     import type { AssetPath } from '$app/types';
 
@@ -65,7 +65,7 @@
 
 
 <!--$ Page Formatter -->
-<Viewpane {header} {bodycontent} {pagecfg} {tileimgpath} {sidebarcfg} />
+<Viewpane {header} {bodycontent} {pagecfg} {tileimgpath} />
 
 
 <!--& Canvas Contents -->
@@ -104,7 +104,7 @@
 {/snippet}
 
 {#snippet sec_content_a()}
-    <InfoBlock {accentcolor} blocks={blocks} />
+    <InfoCard {accentcolor} blocks={blocks} />
 
     {#snippet blocks()}
         <KVP keytxt={"Relation: "} valuetxt={ref_a.relation} {accentcolor} />
@@ -129,7 +129,7 @@
 {/snippet}
 
 {#snippet sec_content_b()}
-    <InfoBlock {accentcolor} blocks={blocks} />
+    <InfoCard {accentcolor} blocks={blocks} />
 
     {#snippet blocks()}
         <KVP keytxt={"Relation: "} valuetxt={ref_b.relation} {accentcolor} />
@@ -154,7 +154,7 @@
 {/snippet}
 
 {#snippet sec_content_c()}
-    <InfoBlock {accentcolor} blocks={blocks} />
+    <InfoCard {accentcolor} blocks={blocks} />
 
     {#snippet blocks()}
         <KVP keytxt={"Relation: "} valuetxt={ref_c.relation} {accentcolor} />

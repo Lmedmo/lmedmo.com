@@ -58,16 +58,20 @@
         box-sizing: border-box;
         flex-direction: column;
         align-items: flex-start;
-        align-self: stretch;
+        /* Full width up to the max, and centered in the pane once the window is wider than that */
+        align-self: center;
         width: 100%;
         max-width: 1300px;
         padding: 20px 12px 10px 12px;
     }
     .pagetabs.mobile { padding-right: 8px; }
-    /* Desktop: tab pane is centered under the page header */
+    /* Desktop: same side padding as .section (85px clears the floating sidebar), with the tab pane
+       centered in what's left, so it lines up with the section headings and cards */
     .pagetabs:not(.mobile) {
+        align-self: stretch;
+        max-width: none;
         align-items: center;
-        padding-right: 0;
+        padding: 20px 25px 10px 85px;
     }
 
     /* Glass pane holding the tabs */

@@ -40,15 +40,15 @@
 </script>
 
 
-<Viewpane {header} {bodycontent} {pagecfg} {tileimgpath} {sidebarcfg} />
+<Viewpane {header} {bodycontent} {pagecfg} {tileimgpath} />
 
 {#snippet header()}
     <CenterHeader hdrtxt={"Developed by"} mobile={mobileUIshown} />
 {/snippet}
 
 {#snippet bodycontent()}
-    <Section content={sec_content_i} heading={sec_head_i} {accentcolor} showblockspan={false} />
-    <Section content={sec_content_ii} heading={sec_head_ii} {accentcolor} showblockspan={false} />
+    <Section content={sec_content_i} heading={sec_head_i} {accentcolor} showblockspan={false} centered />
+    <Section content={sec_content_ii} heading={sec_head_ii} {accentcolor} showblockspan={false} centered />
 {/snippet}
 
 <!--> Section 1 ---------------------------------->
