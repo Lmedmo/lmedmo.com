@@ -3,14 +3,14 @@
     import type { BasicInfoTemp, CVDefTemp } from "#lib/data";
     import { BASIC_INFO, CV_DEF } from '#lib/data';
     import { Viewpane as Viewpane, CanvasNav, IconLinkButton } from '#lib/ui';
-    import { setPage, AppConfig, HOME_PAGECFG, DUOLEAF_TILEPATH, LMEDMO_HDR_PIXELTXT, DOC_CV_EXT, FONTCFG_MULISH } from '#lib/config';
+    import { setPage, AppConfig, HOME_PAGECFG, GHOSTLEAF_L_TILE, LMEDMO_HDR_PIXELTXT, DOC_CV_EXT, FONTCFG_MULISH } from '#lib/config';
     import { Section, CodeEditor, DashLnBxInfoBlock, PageHeader, DashLineBoxHeading, DetailBlock, Txt, IconTxtButton } from '#lib/components';
 
     let pagecfg: AppPageCfgTemp = HOME_PAGECFG;
 
     setPage(pagecfg);
 
-    let tileimgpath = DUOLEAF_TILEPATH;
+    let tileimgpath = GHOSTLEAF_L_TILE;
     let accentcolor = pagecfg.colors.main;
 
     let info: BasicInfoTemp = BASIC_INFO;
@@ -34,9 +34,9 @@
 </script>
 
 
-<Viewpane {contents} {pagecfg} {tileimgpath} {sidebarcfg} />
+<Viewpane {header} {bodycontent} {pagecfg} {tileimgpath} {sidebarcfg} />
 
-{#snippet contents()}
+{#snippet header()}
     <PageHeader
         hdrtxt={"Developed by"}
         pos={"center"}
@@ -45,13 +45,12 @@
         imgpath={LMEDMO_HDR_PIXELTXT}
         imgtype={"textimg"}
     />
-
-    <div class="bodyBox">
-        <Section content={sec_content_i} heading={sec_head_i} {accentcolor} showblockspan={false} />
-        <Section content={sec_content_ii} heading={sec_head_ii} {accentcolor} showblockspan={false} />
-    </div>
 {/snippet}
 
+{#snippet bodycontent()}
+    <Section content={sec_content_i} heading={sec_head_i} {accentcolor} showblockspan={false} />
+    <Section content={sec_content_ii} heading={sec_head_ii} {accentcolor} showblockspan={false} />
+{/snippet}
 
 <!--> Section 1 ---------------------------------->
 {#snippet sec_head_i()}

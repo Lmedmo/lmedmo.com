@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { AppIconTemp, AppPageCfgTemp, AppTheme } from "#lib/config";
+    import type { AppIconTemp, AppPageCfgTemp, AppThemeOpt } from "#lib/config";
     import { AppConfig, isSelected, AppState } from "#lib/config";
     import { Iconblock } from "#lib/components";
 
@@ -11,27 +11,12 @@
         activpgcfg: AppPageCfgTemp
     } = $props();
 
-    let theme: AppTheme = $derived(AppState.theme);
-    let tabicon: AppIconTemp = $derived(theme === "light" ? tabpagecfg.iconset.tabDark : tabpagecfg.iconset.tabLight);
-    let seltabicon: AppIconTemp = $derived(tabpagecfg.iconset.tabLight);
-    // Selected-state gradients from the design (one per accent: R, O, Y, G, B, P), keyed by the page accent color.
-    // Accents without a design variant fall back to the page's own gradient colors.
-    const SELECTED_GRADIENTS: Record<string, string> = {
-        "#FF4422": "linear-gradient(102.65deg, #FF6633 9.18%, #FF4314 52.2%, #EB2F00 95.22%)", // red
-        "#FF7300": "linear-gradient(102.65deg, #FF9E1F 9.18%, #FF7300 52.2%, #EB5600 95.22%)", // orange
-        "#FFE733": "linear-gradient(102.65deg, #FFEC3D 9.18%, #FFD82D 52.2%, #FFBE0A 95.22%)", // yellow
-        "#55CC00": "linear-gradient(102.65deg, #86E500 9.18%, #55CC00 52.2%, #00B22D 95.22%)", // green
-        "#77DD00": "linear-gradient(102.65deg, #86E500 9.18%, #55CC00 52.2%, #00B22D 95.22%)", // green (certificates)
-        "#0080FF": "linear-gradient(112.4deg, #4DB5FF 5%, #0080FF 50%, #0055CC 95%)",           // blue
-        "#A022FF": "linear-gradient(102.65deg, #D22DFF 9.18%, #AA15FF 52.2%, #8C00F0 95.22%)"  // purple
-    };
+    let theme: AppThemeOpt = $derived(AppState.theme);
+    let darktabicon = $derived(tabpagecfg.iconset.tabDark);
+    let lighttabicon = $derived(tabpagecfg.iconset.tabLight);
+    let tabicon: AppIconTemp = $derived(theme === "light" ? darktabicon : lighttabicon);
 
-    let selStyle = $derived.by(() => {
-        let c = activpgcfg.colors;
-        let grad = SELECTED_GRADIENTS[c.main.toUpperCase()]
-            ?? `linear-gradient(102.65deg, ${c.tabGradL} 9.18%, ${c.main} 52.2%, ${c.tabGradD} 95.22%)`;
-        return `background: ${grad};`;
-    });
+    let selStyle = $derived(`background: ${activpgcfg.colors.btnGrad};`);
 
     let tabUrl = $derived.by(() => {
         if (tabpagecfg.redirects) {
@@ -58,7 +43,7 @@
 
 {#if (isSelected(tabpagecfg, activpgcfg))}
     <a class="tbarnavbtn selected" class:dark={theme === "dark"} href={tabUrl} style={selStyle} aria-current="page">
-        <Iconblock icon={seltabicon} style={"ttab"} />
+        <Iconblock icon={lighttabicon} style={"ttab"} />
         <span class="label">{tabpagecfg.name}</span>
     </a>
 {:else}

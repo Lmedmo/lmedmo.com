@@ -14,11 +14,11 @@
 
     let tileimgpath = CAREER_TILE;
     let accentcolor = pagecfg.colors.main;
-    let textcolor = pagecfg.colors.txtcolor;
+
     let headericon = pagecfg.iconset.std;
     let headericonsrc = $derived(asset(`${headericon.pack}/${headericon.key}.svg` as AssetPath));
 
-    // let textcolor = `hsl(from ${accentcolor} h calc(s - 25) calc(l - 12))`;
+    // let textcolor = `hsl(from ${{accentcolor} 25) calc(l - 12))`;
 
     let resumepgs = ABOUT_PAGECFGS;
     let sidebarcfg: AppPageSidebarCfgTemp = {
@@ -39,11 +39,11 @@
 
 
 <!--$ Page Formatter -->
-<Viewpane {contents} {pagecfg} {tileimgpath} {sidebarcfg} />
+<Viewpane {header} {bodycontent} {pagecfg} {tileimgpath} {sidebarcfg} />
 
 
 <!--& Canvas Contents -->
-{#snippet contents()}
+{#snippet header()}
     <PageHeader hdrtxt={pagecfg.name}
         pos={"left"}
         ord={"*:txt"}
@@ -51,18 +51,18 @@
         imgpath={headericonsrc}
         imgtype={"icon"}
     />
+{/snippet}
 
-    <div class="bodyBox">
-        <Section content={sec_content_a} heading={sec_head_a} {accentcolor}
-            showblockspan={true}
-        />
-        <Section content={sec_content_b} heading={sec_head_b} {accentcolor}
-            showblockspan={true}
-        />
-        <Section content={sec_content_c} heading={sec_head_c} {accentcolor}
-            showblockspan={true}
-        />
-    </div>
+{#snippet bodycontent()}
+    <Section content={sec_content_a} heading={sec_head_a} {accentcolor}
+        showblockspan={true}
+    />
+    <Section content={sec_content_b} heading={sec_head_b} {accentcolor}
+        showblockspan={true}
+    />
+    <Section content={sec_content_c} heading={sec_head_c} {accentcolor}
+        showblockspan={true}
+    />
 {/snippet}
 
 
@@ -75,14 +75,14 @@
     <InfoBlock blocks={blocks} {accentcolor} />
 
     {#snippet blocks()}
-        <KVP accentcolor={textcolor} keytxt={"Tenure:"} valuetxt={`
+        <KVP {accentcolor} keytxt={"Tenure:"} valuetxt={`
             ${job_a.tenure.start} - ${job_a.tenure.is_current ? "Current" : job_a.tenure.end}
         `} />
-        <KVP accentcolor={textcolor} keytxt={"Location:"} valuetxt={a_loc} />
-        <KVP accentcolor={textcolor} keytxt={"Salary:"} valuetxt={job_a.salary} />
-        <KVP accentcolor={textcolor} keytxt={"Duties:"} valuetxt={""} />
+        <KVP {accentcolor} keytxt={"Location:"} valuetxt={a_loc} />
+        <KVP {accentcolor} keytxt={"Salary:"} valuetxt={job_a.salary} />
+        <KVP {accentcolor} keytxt={"Duties:"} valuetxt={""} />
         {#each job_a.duties as duty}
-            <NestedKVP sublvl={1} keytxt={duty.label} valuetxt={duty.description} accentcolor={textcolor} />
+            <NestedKVP sublvl={1} keytxt={duty.label} valuetxt={duty.description} {accentcolor} />
         {/each}
     {/snippet}
 {/snippet}
@@ -96,14 +96,14 @@
     <InfoBlock blocks={blocks} {accentcolor} />
 
     {#snippet blocks()}
-        <KVP accentcolor={textcolor} keytxt={"Tenure:"} valuetxt={`
+        <KVP {accentcolor} keytxt={"Tenure:"} valuetxt={`
             ${job_b.tenure.start} - ${job_b.tenure.is_current ? "Current" : job_b.tenure.end}
         `} />
-        <KVP accentcolor={textcolor} keytxt={"Location:"} valuetxt={b_loc} />
-        <KVP accentcolor={textcolor} keytxt={"Salary:"} valuetxt={job_b.salary} />
-        <KVP accentcolor={textcolor} keytxt={"Duties:"} valuetxt={""} />
+        <KVP {accentcolor} keytxt={"Location:"} valuetxt={b_loc} />
+        <KVP {accentcolor} keytxt={"Salary:"} valuetxt={job_b.salary} />
+        <KVP {accentcolor} keytxt={"Duties:"} valuetxt={""} />
         {#each job_b.duties as duty}
-            <NestedKVP sublvl={1} keytxt={duty.label} valuetxt={duty.description} accentcolor={textcolor} />
+            <NestedKVP sublvl={1} keytxt={duty.label} valuetxt={duty.description} {accentcolor} />
         {/each}
     {/snippet}
 {/snippet}
@@ -117,14 +117,14 @@
     <InfoBlock blocks={blocks} {accentcolor} />
 
     {#snippet blocks()}
-        <KVP accentcolor={textcolor} keytxt={"Tenure:"} valuetxt={`
+        <KVP {accentcolor} keytxt={"Tenure:"} valuetxt={`
             ${job_c.tenure.start} - ${job_c.tenure.is_current ? "Current" : job_c.tenure.end}
         `} />
-        <KVP accentcolor={textcolor} keytxt={"Location:"} valuetxt={c_loc} />
-        <KVP accentcolor={textcolor} keytxt={"Salary:"} valuetxt={job_c.salary} />
-        <KVP accentcolor={textcolor} keytxt={"Duties:"} valuetxt={""} />
+        <KVP {accentcolor} keytxt={"Location:"} valuetxt={c_loc} />
+        <KVP {accentcolor} keytxt={"Salary:"} valuetxt={job_c.salary} />
+        <KVP {accentcolor} keytxt={"Duties:"} valuetxt={""} />
         {#each job_c.duties as duty}
-            <NestedKVP sublvl={1} keytxt={duty.label} valuetxt={duty.description} accentcolor={textcolor} />
+            <NestedKVP sublvl={1} keytxt={duty.label} valuetxt={duty.description} {accentcolor} />
         {/each}
     {/snippet}
 {/snippet}

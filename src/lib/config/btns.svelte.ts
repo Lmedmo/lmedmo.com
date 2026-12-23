@@ -11,6 +11,12 @@ export type ButtonActionOpt =
 
 export type ButtonStyleOpt = "normal" | "tab" | "side" | "mobl";
 
+export interface ButtonIconSet {
+    light: AppIconTemp;
+    dark: AppIconTemp;
+    hover: AppIconTemp;
+}
+
 export interface ButtonStyleTemp {
   padstyle: string;
   brstyle: string;

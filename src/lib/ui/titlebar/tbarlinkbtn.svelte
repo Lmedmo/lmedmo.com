@@ -1,51 +1,100 @@
 <script lang="ts">
-    import { AppState, type AppIconTemp, type LinkTypeOption, type AppTheme } from "#lib";
-    import { Iconblock, LinkBtn, GithubBtn, LinkedinBtn, XBtn, EmailBtn } from "#lib/components";
+    import { asset } from "$app/paths";
+    import type { AssetPath } from "$app/types";
+    import type { AppIconTemp, LinkTypeOption, AppThemeOpt, ButtonIconSet } from "#lib";
+    import { AppState } from "#lib";
+    import {
+        EMAIL_HOVER_ICON,
+        EMAIL_DOL_NOFILL_ICON,
+        EMAIL_LOD_NOFILL_ICON,
+        LINK_HOVER_ICON,
+        LINK_DOL_NOFILL_ICON,
+        LINK_LOD_NOFILL_ICON,
+        LINKEDIN_HOVER_ICON,
+        LINKEDIN_DOL_NOFILL_ICON,
+        LINKEDIN_LOD_NOFILL_ICON,
+        GITHUB_HOVER_ICON,
+        GITHUB_DOL_NOFILL_ICON,
+        GITHUB_LOD_NOFILL_ICON,
+        X_HOVER_ICON,
+        X_DOL_NOFILL_ICON,
+        X_LOD_NOFILL_ICON
+    } from "#lib";
 
     let {
-    	type,
-    	displayname,
+    	type, // "GitHub" | "LinkedIn" | "X" | "Website" | "Email" | "Phone" | "Discord"
     	url,
-    	icon,
-    	hovicon,
-        accentcolor
     }: {
 		type: LinkTypeOption,
-		displayname: string,
 		url: string,
-		icon?: AppIconTemp,
-		hovicon?: AppIconTemp,
-        accentcolor: string
     } = $props();
 
-    let theme: AppTheme = $derived(AppState.theme);
-    let color = $derived(theme === "light" ? "#000000" : "#FFFFFF");
-    // let linkicon = $derived(icon);
-	// let hovericon = $derived(hovicon);
-	// let txt = $derived(displayname);
+    let theme: AppThemeOpt = $derived(AppState.theme);
 
-    let size: number = 40;
-    // Resting icons are white on the dark title bar panes; accent color is still used for hover
-    // let restcolor: string = "#FFFFFF";
+    let iconset: ButtonIconSet = $derived.by(()=>{
+        switch (type) {
+            case "Email":
+                return { light: EMAIL_DOL_NOFILL_ICON, dark: EMAIL_LOD_NOFILL_ICON, hover: EMAIL_HOVER_ICON }
+            case "GitHub":
+                return { light: GITHUB_DOL_NOFILL_ICON, dark: GITHUB_LOD_NOFILL_ICON, hover: GITHUB_HOVER_ICON }
+            case "Website":
+                return { light: LINK_DOL_NOFILL_ICON, dark: LINK_LOD_NOFILL_ICON, hover: LINK_HOVER_ICON }
+            case "LinkedIn":
+                return { light: LINKEDIN_DOL_NOFILL_ICON, dark: LINKEDIN_LOD_NOFILL_ICON, hover: LINKEDIN_HOVER_ICON }
+            case "X":
+                return { light: X_DOL_NOFILL_ICON, dark: X_LOD_NOFILL_ICON, hover: X_HOVER_ICON }
+            default:
+                return { light: LINK_DOL_NOFILL_ICON, dark: LINK_LOD_NOFILL_ICON, hover: LINK_HOVER_ICON }
+        }
+    })
 
-    let desc = $derived(type);
+    let hovered = $state(false)
+    
+    let linkicon: AppIconTemp = $derived.by(()=>{
+        if (hovered){
+            return iconset.hover
+        } else if (theme === "light"){
+            return iconset.light
+        } else {
+            return iconset.dark
+        }
+    });
+
+    let iconsrc = $derived(asset(`${linkicon.pack}/${linkicon.key}.svg` as AssetPath))
+
+    function onmouseenter() {
+        hovered = true;
+    }
+    function onmouseleave() {
+        hovered = false;
+    }
 </script>
 
-<a href={url} target="_blank" rel="noopener noreferrer">
-    {#if (desc === "GitHub")}
-        <GithubBtn {color} {size} iconcolor={color} />
-        <!-- <Iconblock icon={linkicon} style={"link"} /> -->
-    {:else if (desc === "X")}
-        <XBtn {color} {size} iconcolor={color} />
-        <!-- <Iconblock icon={linkicon} style={"link"} /> -->
-    {:else if (desc === "LinkedIn")}
-        <LinkedinBtn {color} {size} iconcolor={color}/>
-        <!-- <Iconblock icon={linkicon} style={"link"} /> -->
-    {:else if (desc === "Email")}
-        <EmailBtn {color} {size} iconcolor={color} />
-		<!-- <Iconblock icon={linkicon} style={"link"} /> -->
-    {:else}
-        <LinkBtn {color} {size} iconcolor={color} />
-        <!-- <Iconblock icon={linkicon} style={"link"} /> -->
-    {/if}
+<a class={"linkbtn"} href={url} {onmouseenter} {onmouseleave} target="_blank" rel="noopener noreferrer">
+    <img src={iconsrc} alt={linkicon.alt} />
 </a>
+
+<style>
+    .linkbtn {
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+        background: none;
+        border: none;
+        aspect-ratio: 1/1;
+        height: 40px;
+        width: 40px;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+        cursor: pointer;
+    }
+    img {
+        display: flex;
+        box-sizing: border-box;
+        width: 100%;
+        height: 100%;
+        justify-content: center;
+        align-items: center;
+    }
+</style>

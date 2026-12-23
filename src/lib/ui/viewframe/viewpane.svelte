@@ -6,12 +6,14 @@
     import { SidebarMenu, MobileActionBar } from "#lib/ui";
 
     let {
-        contents,
+        header,
+        bodycontent,
         pagecfg,
         tileimgpath,
         sidebarcfg,
     }: {
-        contents: Snippet,
+        header: Snippet,
+        bodycontent: Snippet,
         pagecfg: AppPageCfgTemp,
         tileimgpath?: string,
         sidebarcfg: AppPageSidebarCfgTemp
@@ -21,50 +23,18 @@
     let pgcfg: AppPageCfgTemp = $derived(pagecfg);
     let theme = $derived(AppState.theme);
 
-    // Pane layers from the v4 viewpane design: page gradient (base) -> tile pattern (screen blend) -> vertical fade (light: near-white, dark: near-black)
-    let panestyle = $derived.by(() => {
-        const common = `
-            --vf-tile: url(${tileimgpath});
-            --vf-light: ${fgradL};
-            --vf-dark: ${fgradD};
-        `;
-        if (theme === "dark") {
-            return common + `
-                --vf-angle: 97.03deg;
-                --vf-canvas-bg: rgba(0, 0, 0, 0.05);
-                --vf-canvas-blur: 3px;
-                --vf-grad: linear-gradient(180deg,
-                    rgba(48, 48, 48, 0.10) 0%,
-                    rgba(32, 32, 32, 0.98) 20%,
-                    rgba(16, 16, 16, 0.90) 60%,
-                    rgba(16, 16, 16, 0.98) 95%,
-                    #000 100%
-                );
-            `;
-        } else {
-            return common + `
-                --vf-angle: 97.17deg;
-                --vf-canvas-bg: rgba(255, 255, 255, 0.05);
-                --vf-canvas-blur: 2.5px;
-                --vf-grad: linear-gradient(180deg,
-                    rgba(255, 255, 255, 0.10) 0%,
-                    rgba(252, 252, 252, 0.98) 20%,
-                    rgba(252, 252, 252, 0.90) 60%,
-                    rgba(252, 252, 252, 0.98) 95%,
-                    #fff 100%
-                );
-            `;
-        }
-    });
-
-    let fgradL = $derived(pgcfg.colors.frameGradL);
-    let fgradD = $derived(pgcfg.colors.frameGradD);
+    // v4 viewpane layers, bottom to top:
+    //   .viewpane       -> page gradient (pagecfg.colors.vpaneGrad)
+    //   .contentcanvas  -> page tile pattern (overlay blend, 40%)
+    //   .headerbox      -> top of the theme overlay gradient
+    //   .bodybox        -> rest of the theme overlay gradient (seamless with the header's bottom stop)
+    // Theme-specific overlay colors live in the CSS (.viewpane.dark).
+    let panestyle = $derived(`--vp-grad: ${pgcfg.colors.vpaneGrad}; --vp-tile: url(${tileimgpath});`);
 
     let deskminwidth = AppConfig.desktopminwidth;
     let vfwidth: number = $derived(innerWidth.current ? innerWidth.current : deskminwidth);
 
     let sbtoggle: boolean = $state(false);
-    let sbdisplay: SidebarDisplayOpt = $derived(sidebarcfg.display);
     let sbpages: AppPageCfgTemp[] = $derived(sidebarcfg.options);
 
     let mobileUIshown: boolean = $derived(vfwidth < deskminwidth);
@@ -73,30 +43,58 @@
 </script>
 
 
-<div class="viewpane" style={panestyle}>
-    {#if sidebarcfg.display === "left" && sidebarShown}
-      <div class="sidebarBox-L">
-          <SidebarMenu pages={sbpages} currentpage={pgcfg} normalposition={desktopUIshown}/>
+<!-- The sidebar sits outside the viewpane and floats over its edge (v4-layout design) -->
+<div class="viewlayout">
+    {#if sidebarcfg.display !== "none" && sidebarShown}
+      <div class="sidebarlayer" class:right={sidebarcfg.display === "right"}>
+          <div class="sidebarBox">
+              <SidebarMenu pages={sbpages} currentpage={pgcfg} normalposition={desktopUIshown}/>
+          </div>
       </div>
     {/if}
 
+  <div class="viewpane" class:dark={theme === "dark"} class:mobile={mobileUIshown} style={panestyle}
+       class:inset-l={desktopUIshown && sidebarcfg.display === "left"}
+       class:inset-r={desktopUIshown && sidebarcfg.display === "right"}>
     <div class="contentcanvas">
-    	{@render contents()}
-
-      {#if mobileUIshown}
-        <MobileActionBar bind:sidebartoggle={sbtoggle} sidebardisplay={sbdisplay} currentpage={pgcfg} />
-      {/if}
+        <div class="headerbox">
+            {@render header()}
+        </div>
+        <div class="bodybox">
+            {@render bodycontent()}
+        </div>
     </div>
+  </div>
 
-    {#if sidebarcfg.display === "right" && sidebarShown}
-      <div class="sidebarBox-R">
-          <SidebarMenu pages={sbpages} currentpage={pgcfg} normalposition={desktopUIshown}/>
-      </div>
-    {/if}
+  <!-- Like the sidebar, the action bar sits outside the viewpane (v4-layout design) -->
+  {#if mobileUIshown}
+    <div class="actionbarbox">
+        <MobileActionBar bind:sidebartoggle={sbtoggle} currentpage={pgcfg} />
+    </div>
+  {/if}
 </div>
 
 
 <style>
+    /* Theme overlay colors: header fades from --vp-hdr-top to --vp-base, body continues from --vp-base */
+    .viewpane {
+        --vp-hdr-top: rgba(255, 255, 255, 0.10);
+        --vp-base: rgb(252, 252, 252);
+        --vp-body: linear-gradient(180deg, var(--vp-base) 0%, var(--vp-base) 10%, rgba(252, 252, 252, 0.90) 60%, rgba(252, 252, 252, 0.98) 95%, #fff 100%);
+        --vp-shadow: 1px 2px 8px 2px rgba(112, 112, 112, 0.30);
+        --vp-rim: inset -2px -2px 3px 0 rgba(255, 255, 255, 0.50), inset 2px 2px 3px 0 rgba(255, 255, 255, 0.50);
+    }
+    .viewpane.dark {
+        --vp-hdr-top: rgba(48, 48, 48, 0.10);
+        --vp-base: rgb(32, 32, 32);
+        --vp-body: linear-gradient(180deg, var(--vp-base) 0%, var(--vp-base) 10%, rgba(32, 32, 32, 0.90) 60%, rgba(16, 16, 16, 0.98) 95%, #000 100%);
+    }
+    .viewpane.mobile {
+        --vp-shadow: 1px 1px 10px 2px rgba(255, 255, 255, 0.30);
+        --vp-rim: inset 1px -1px 2px 0 rgba(255, 255, 255, 0.50), inset -2px 2px 3px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    /* Layer 1: page gradient */
     .viewpane {
         position: relative;
         isolation: isolate;
@@ -106,39 +104,62 @@
         flex: 1 0 0;
         border-radius: 28px;
         overflow: clip;
-        background: linear-gradient(var(--vf-angle), var(--vf-light) 2.36%, var(--vf-dark) 84.47%);
-        box-shadow: 1px 2px 8px 2px rgba(112, 112, 112, 0.30);
+        background: var(--vp-grad);
+        box-shadow: var(--vp-shadow);
     }
-    /* Layer 1: page tile pattern, blended softly into the base gradient */
-    .viewpane::before {
+    /* Inner white rim, drawn over the content */
+    .viewpane::after {
         content: "";
         position: absolute;
         inset: 0;
-        z-index: -2;
+        z-index: 1;
         border-radius: inherit;
         pointer-events: none;
-        background: var(--vf-tile) 0 0 / 143.36px 143.36px repeat;
-        mix-blend-mode: screen;
+        box-shadow: var(--vp-rim);
     }
-    /* Layer 2: dark vertical overlay (fades the gradient/tile to near-black toward the bottom) */
-    .viewpane::after {
+    .contentcanvas {
+        position: relative;
+        z-index: 1;
+        isolation: isolate;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex: 1 0 0;
+        min-width: 0;
+        align-self: stretch;
+        border-radius: 28px;
+    }
+    /* Layer 2: page tile pattern */
+    .contentcanvas::before {
         content: "";
         position: absolute;
         inset: 0;
         z-index: -1;
         border-radius: inherit;
         pointer-events: none;
-        background: var(--vf-grad);
+        background: var(--vp-tile) 0 0 / 204.8px 204.8px repeat;
+        mix-blend-mode: overlay;
+        opacity: 0.4;
     }
-    .contentcanvas {
+    /* Layer 3: theme overlay, split across header and body */
+    .headerbox {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        align-self: stretch;
+        background: linear-gradient(180deg, var(--vp-hdr-top), var(--vp-base));
+        backdrop-filter: blur(4px);
+    }
+    .bodybox {
         display: flex;
         flex-direction: column;
         align-items: center;
-        flex: 1 0 0;
         align-self: stretch;
-        border-radius: 28px;
-        background: var(--vf-canvas-bg);
-        backdrop-filter: blur(var(--vf-canvas-blur));
+        flex: 1 0 auto;
+        padding-bottom: 80px;
+        background: var(--vp-body);
+        backdrop-filter: blur(2.5px);
+    }
     /*
     	box-shadow: 1px -1px 2px 0 rgba(255, 255, 255, 0.50) inset, -2px 2px 3px 0 rgba(255, 255, 255, 0.45) inset;
      	backdrop-filter: blur(2.5px);
@@ -149,14 +170,55 @@
         scrollbar-gutter: stable;
         scrollbar-color: rgba(0, 0, 0, 0.05) transparent;
     */
+    /* On desktop the sidebar overlaps the pane by 68px (15px gap + 58px bar - 5px page padding);
+       inset the content by that much so nothing sits under it, while the overlay backgrounds stay full width */
+    .viewpane.inset-l :is(.headerbox, .bodybox) { padding-left: 68px; }
+    .viewpane.inset-r :is(.headerbox, .bodybox) { padding-right: 68px; }
+
+    /* Wraps the pane and the floating sidebar; takes the pane's old place in .pagecontentbox */
+    .viewlayout {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        flex: 1 0 0;
+        align-self: stretch;
+        /* Don't let wide content (e.g. the section tabs on narrow phones) widen the layout past the screen */
+        min-width: 0;
     }
-    .sidebarBox-L, .sidebarBox-R {
+    .viewlayout > .viewpane {
+        align-self: stretch;
+        flex: 1 0 auto;
+    }
+    /* Sticks to the bottom of the window over the pane; at the end of the page it rests below it.
+       The -5px margins cancel .pagecontentbox's side padding so the bar spans the full width, as in the design. */
+    .actionbarbox {
+        position: sticky;
+        z-index: 3;
+        bottom: 0;
+        display: flex;
+        margin: 0 -5px;
+    }
+    .actionbarbox > :global(*) {
+        flex: 1 0 0;
+    }
+    /* Full-height layer over the pane's edge. -5px cancels .pagecontentbox's side padding so the
+       sidebar lines up with the window edge, as in the design. Clicks pass through to the pane. */
+    .sidebarlayer {
+        position: absolute;
+        z-index: 2;
+        top: 0;
+        bottom: 0;
+        left: -5px;
+        pointer-events: none;
+    }
+    .sidebarlayer.right {
+        left: auto;
+        right: -5px;
+    }
+    .sidebarBox {
         /* Stick below the titlebar so the menu stays centered while the page scrolls.
            66px is the titlebar height. */
         position: sticky;
-        /* Above .contentcanvas: its backdrop-filter makes it a stacking context that, being later in the DOM,
-           would otherwise paint over the (mobile, fixed-position) menu */
-        z-index: 2;
         top: 66px;
         height: calc(100dvh - 66px);
         display: flex;
@@ -164,7 +226,13 @@
         flex-direction: column;
         justify-content: center;
         align-items: flex-start;
-        align-self: flex-start;
+    }
+    /* Only the button bar takes clicks (the menu's wrapper stretches to the full height) */
+    .sidebarBox :global(.buttonbar) {
+        pointer-events: auto;
+    }
+    .sidebarlayer.right .sidebarBox {
+        align-items: flex-end;
     }
 
     /* .page-viewframe {

@@ -1,11 +1,13 @@
-import type { AppPageCfgTemp, AppPageIconSet } from '#lib/config';
+import type { AppPageCfgTemp, AppPageIconSet, AppPageColorSet } from '#lib/config';
+// Import from the defining file: the #lib/config barrel loads pages/ before colors, so these would still be uninitialized here.
+import { BTN_GRADIENT_P, BTN_GRADIENT_O, BTN_GRADIENT_G, BTN_GRADIENT_B, BTN_GRADIENT_Y, BTN_GRADIENT_R, VPANE_GRADIENT_R, VPANE_GRADIENT_Y, VPANE_GRADIENT_B, VPANE_GRADIENT_G, VPANE_GRADIENT_O, VPANE_GRADIENT_P } from '../colors.svelte';
 import { 
     RESUME_DOL_ICON,
     RESUME_LOD_ICON,
     CAREER_ICON,
     CAREER_NOFILL_ICON,
     SKILLS_ICON,
-    SKILLS_NOFILL,
+    SKILLS_NOFILL_ICON,
     EDUCATION_ICON,
     EDUCATION_NOFILL_ICON,
     CERTIFICATE_ICON,
@@ -25,7 +27,7 @@ const CAREER_PGICONSET: AppPageIconSet = {
 };
 const SKILLS_PGICONSET: AppPageIconSet = {
     std: SKILLS_ICON,
-    alt: SKILLS_NOFILL,
+    alt: SKILLS_NOFILL_ICON,
     tabDark: RESUME_DOL_ICON,
     tabLight: RESUME_LOD_ICON
 };
@@ -54,6 +56,37 @@ const REFS_PGICONSET: AppPageIconSet = {
     tabLight: RESUME_LOD_ICON
 };
 
+const SKILLS_COLORSET: AppPageColorSet = {
+    main: "#FF4422",
+    btnGrad: BTN_GRADIENT_R,
+    vpaneGrad: VPANE_GRADIENT_R
+}
+const CAREER_COLORSET: AppPageColorSet = {
+    main: "#FFE733",
+    btnGrad: BTN_GRADIENT_Y,
+    vpaneGrad: VPANE_GRADIENT_Y
+}
+const EDU_COLORSET: AppPageColorSet = {
+    main: "#0080FF",
+    btnGrad: BTN_GRADIENT_B,
+    vpaneGrad: VPANE_GRADIENT_B
+}
+const CERTS_COLORSET: AppPageColorSet = {
+    main: "#77DD00",
+    btnGrad: BTN_GRADIENT_G,
+    vpaneGrad: VPANE_GRADIENT_G
+}
+const PROJ_COLORSET: AppPageColorSet = {
+    main: "#FF7300",
+    btnGrad: BTN_GRADIENT_O,
+    vpaneGrad: VPANE_GRADIENT_O
+}
+const REFS_COLORSET: AppPageColorSet = {
+    main: "#A022FF",
+    btnGrad: BTN_GRADIENT_P,
+    vpaneGrad: VPANE_GRADIENT_P
+}
+
 
 //$ Page Configs ------------------------------------------------------- */
 export const SKILLS_PAGECFG: AppPageCfgTemp = {
@@ -62,17 +95,7 @@ export const SKILLS_PAGECFG: AppPageCfgTemp = {
     redirects: false,
     name: "Skills",
     iconset: SKILLS_PGICONSET,
-    // theme: "light",
-    colors: { 
-        main: "#FF4422",
-        frameGradD: "#FF383C",
-        frameGradL: "#FF8F8F",
-        tabGradL: "#FB5F51",
-        tabGradD: "#D41111",
-        frameStroke: "#FF3030",
-        frameShad: "#B2000F",
-        txtcolor: "#FF3030"
-    },
+    colors: SKILLS_COLORSET,
     parent: 1,
 }
 export const CAREER_PAGECFG: AppPageCfgTemp = {
@@ -81,17 +104,7 @@ export const CAREER_PAGECFG: AppPageCfgTemp = {
     redirects: false,
     name: "Career",
     iconset: CAREER_PGICONSET,
-    // theme: "light",
-    colors: { 
-        main: "#FFE733",
-        frameGradD: "#E5AC00",
-        frameGradL: "#FFE229",
-        tabGradL: "#FFE566",
-        tabGradD: "#F0C000",
-        frameStroke: "#F7DC6E",
-        frameShad: "#C3A822",
-        txtcolor: "#E5BF00"
-    },
+    colors: CAREER_COLORSET,
     parent: 1
 }
 export const EDU_PAGECFG: AppPageCfgTemp = {
@@ -100,17 +113,7 @@ export const EDU_PAGECFG: AppPageCfgTemp = {
     redirects: false,
     name: "Education",
     iconset: EDU_PGICONSET,
-    // theme: "light",
-    colors: { 
-        main: "#0080FF",
-        frameGradD: "#0043C6",
-        frameGradL: "#00B2FF",
-        tabGradL: "#0080FF",
-        tabGradD: "#0033CC",
-        frameStroke: "#3377FF",
-        frameShad: "#4D6DCB",
-        txtcolor: "#3366FF"
-    },
+    colors: EDU_COLORSET,
     parent: 1
 }
 export const CERTS_PAGECFG: AppPageCfgTemp = {
@@ -119,17 +122,7 @@ export const CERTS_PAGECFG: AppPageCfgTemp = {
     redirects: false,
     name: "Certificates",
     iconset: CERTS_PGICONSET,
-    // theme: "light",
-    colors: { 
-        main: "#77DD00",
-        frameGradD: "#409900",
-        frameGradL: "#86E500",
-        tabGradL: "#86E500",
-        tabGradD: "#00B22D",
-        frameStroke: "#11CC00",
-        frameShad: "#204D00",
-        txtcolor: "#55CC00"
-    },
+    colors: CERTS_COLORSET,
     parent: 1
 }
 export const PROJ_PAGECFG: AppPageCfgTemp = {
@@ -138,17 +131,7 @@ export const PROJ_PAGECFG: AppPageCfgTemp = {
     redirects: false,
     name: "Projects",
     iconset: PROJ_PGICONSET,
-    // theme: "light",
-    colors: { 
-        main: "#FF7300", 
-        frameGradD: "#FF670F", 
-        frameGradL: "#FF9F1A",
-        tabGradL: "#FF9F1A", 
-        tabGradD: "#FF5500",
-        frameStroke: "#FF6B00",
-        frameShad: "#CC6600",
-        txtcolor: "#FF6B00"
-    },
+    colors: PROJ_COLORSET,
     parent: 1
 }
 export const REFS_PAGECFG: AppPageCfgTemp = {
@@ -157,17 +140,7 @@ export const REFS_PAGECFG: AppPageCfgTemp = {
     redirects: false,
     name: "References",
     iconset: REFS_PGICONSET,
-    // theme: "light",
-    colors: { 
-        main: "#A022FF", 
-        frameGradD: "#A800B1", 
-        frameGradL: "#FF33BB",
-        tabGradL: "#FA00F2", 
-        tabGradD: "#660099",
-        frameStroke: "#D100F6",
-        frameShad: "#AA00CC",
-        txtcolor: "#B300D3"
-    },
+    colors: REFS_COLORSET,
     parent: 1
 }
 

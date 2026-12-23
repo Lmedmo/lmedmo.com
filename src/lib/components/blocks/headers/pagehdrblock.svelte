@@ -43,8 +43,6 @@
                 style = `        
                     width: 96px;
                     height: 96px;
-                    border-radius: 18.28px;
-                    box-shadow: 5.152px 5.152px 9.659px 0 rgba(0, 0, 0, 0.15);
                     aspect-ratio: 1/1;
                     flex-shrink: 0;
                 `;

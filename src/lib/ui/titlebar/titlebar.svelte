@@ -1,9 +1,9 @@
 <script lang="ts">
     import { asset } from '$app/paths';
-    import type { AssetPath } from '$app/types';
-    import type { AppIconTemp, AppPageCfgTemp, AppTheme } from "#lib/config";
-    import type { LinkTemp } from "#lib/data";
     import { page } from "$app/state";
+    import type { AssetPath } from '$app/types';
+    import type { AppIconTemp, AppPageCfgTemp, AppThemeOpt } from "#lib/config";
+    import type { LinkTemp } from "#lib/data";
     import { innerWidth } from 'svelte/reactivity/window';
     import { AppConfig, getPageByUrl, AppState } from "#lib/config";
     import { Iconblock } from '#lib/components';
@@ -20,7 +20,7 @@
     } = $props();
 
     let deskminwidth = AppConfig.desktopminwidth;
-    let theme: AppTheme = $derived(AppState.theme);
+    let theme: AppThemeOpt = $derived(AppState.theme);
     let appicon = $derived(theme === "light" ? AppConfig.iconLight : AppConfig.iconDark);
     let appiconsrc = $derived(asset(`${appicon.pack}/${appicon.key}.svg` as AssetPath));
     let tbwidth = $derived(innerWidth.current);
@@ -31,7 +31,6 @@
     let url = $derived(page.url.pathname);
     
     let currentPage: AppPageCfgTemp = $derived(getPageByUrl(url));
-    let pagecolor: string = $derived(currentPage.colors.main);
     let pageicon: AppIconTemp = $derived(currentPage.iconset.alt);
 
     let mainpgs: AppPageCfgTemp[] = $derived(pages.filter((pg) => pg.parent === 0));
@@ -65,11 +64,7 @@
         <TbarBtnDrawer />
         <div class="pane tbarlinkpane">
             {#each links as link}
-                <TbarLinkBtn type={link.type} displayname={link.displayname} url={link.url}
-                    icon={link.icon}
-                    hovicon={link.hovicon}
-                    accentcolor={pagecolor}
-                />
+                <TbarLinkBtn type={link.type} url={link.url} />
             {/each}
         </div>
     </div>

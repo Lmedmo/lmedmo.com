@@ -1,4 +1,4 @@
-import type { AppIconTemp, AppPageColorSet } from '#lib/config';
+import type { AppIconTemp } from '#lib/config';
 import { AppConfig, defaultAppPage } from '#lib/config';
 
 
@@ -21,6 +21,11 @@ export interface AppPageIconSet {
     alt: AppIconTemp;
     tabDark: AppIconTemp;
     tabLight: AppIconTemp;
+}
+export interface AppPageColorSet {
+    main: string;
+    btnGrad: string;
+    vpaneGrad: string;
 }
 export interface AppPageSidebarCfgTemp {
     display: SidebarDisplayOpt;

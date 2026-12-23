@@ -1,9 +1,9 @@
 <script lang="ts">
     import type { BasicInfoTemp, LinkTemp } from "#lib/data";
-    import type { AppPageCfgTemp, AppTheme } from "#lib/config";
+    import type { AppPageCfgTemp, AppThemeOpt } from "#lib/config";
     import { asset } from '$app/paths';
     import type { AssetPath } from "$app/types";
-    import { AppConfig, NODEGRID_L_TILEPATH, NODEGRID_D_TILEPATH, LMEDMO_GRAD_ICON, AppState } from "#lib/config";
+    import { AppConfig, NODEGRID_L_TILE, NODEGRID_D_TILE, LMEDMO_GRAD_ICON, AppState } from "#lib/config";
     import { BASIC_INFO } from "#lib/data";
     import { Titlebar } from "#lib/ui";
 
@@ -23,7 +23,7 @@
         border: 1px solid #000000;
         box-shadow: 1px 1px 10px 2px rgba(255, 255, 255, 0.30);
         background:
-            url(${NODEGRID_L_TILEPATH}) 0% 0% / 2% auto repeat,
+            url(${NODEGRID_L_TILE}) 0% 0% / 2% auto repeat,
             linear-gradient(97deg, #FAFAFA 3%, #EEE 85%);
         background-blend-mode: plus-lighter, normal;
     `;
@@ -31,11 +31,11 @@
         border: 1px solid #000000;
         box-shadow: 1px 1px 10px 2px rgba(255, 255, 255, 0.30);
         background:
-            url(${NODEGRID_D_TILEPATH}) 0% 0% / 2% auto repeat,
+            url(${NODEGRID_D_TILE}) 0% 0% / 2% auto repeat,
             linear-gradient(97deg, #252525 3%, #151515 85%);
     `;
     
-    let theme: AppTheme = $derived(AppState.theme);
+    let theme: AppThemeOpt = $derived(AppState.theme);
 
     let bg = $derived(theme === "light" ? styleL : styleD);
     let fontpath = $derived(asset('fonts/fonts.css'));

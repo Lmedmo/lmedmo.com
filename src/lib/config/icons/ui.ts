@@ -1,6 +1,8 @@
 import type { AppIconTemp } from "#lib/config";
 
 const UI_ICON_PACK = "icons/ui";
+
+// Download
 export const DOWNLOAD_DOL_ICON: AppIconTemp = {
     key: "downloadDoL",
     alt: "downloadDoL-icon",
@@ -13,30 +15,48 @@ export const DOWNLOAD_LOD_ICON: AppIconTemp = {
     color: "#000000",
     pack: UI_ICON_PACK
 }
-export const EMAIL_BTN_ICON: AppIconTemp = {
-    key: "emailBtn",
-    alt: "emailBtn-icon",
+
+// Email
+export const EMAIL_DOL_NOFILL_ICON: AppIconTemp = {
+    key: "email-o0F-D",
+    alt: "email-icon",
     color: "#000000",
     pack: UI_ICON_PACK
 }
-export const EMAIL_BTN_DOL_ICON: AppIconTemp = {
-    key: "emailBtnDoL",
-    alt: "emailBtnDoL-icon",
+export const EMAIL_LOD_NOFILL_ICON: AppIconTemp = {
+    key: "email-o0F-L",
+    alt: "email-icon",
     color: "#000000",
     pack: UI_ICON_PACK
 }
-export const GITHUB_BTN_ICON: AppIconTemp = {
-    key: "githubBtn",
-    alt: "githubBtn-icon",
+export const EMAIL_HOVER_ICON: AppIconTemp = {
+    key: "email-o3D-B",
+    alt: "email-icon",
     color: "#000000",
     pack: UI_ICON_PACK
 }
-export const GITHUB_BTN_DOL_ICON: AppIconTemp = {
-    key: "githubBtnDoL",
-    alt: "githubBtnDoL-icon",
+
+// GitHub
+export const GITHUB_DOL_NOFILL_ICON: AppIconTemp = {
+    key: "github-o0F-D",
+    alt: "github-icon",
     color: "#000000",
     pack: UI_ICON_PACK
 }
+export const GITHUB_LOD_NOFILL_ICON: AppIconTemp = {
+    key: "github-o0F-L",
+    alt: "github-icon",
+    color: "#000000",
+    pack: UI_ICON_PACK
+}
+export const GITHUB_HOVER_ICON: AppIconTemp = {
+    key: "github-o3D",
+    alt: "github-icon",
+    color: "#000000",
+    pack: UI_ICON_PACK
+}
+
+// Home
 export const HOME_DOL_ICON: AppIconTemp = {
     key: "home-o3D-L",
     alt: "home-icon",
@@ -61,42 +81,68 @@ export const HOME_L_NOFILL_ICON: AppIconTemp = {
     color: "#000000",
     pack: UI_ICON_PACK
 }
-export const HUGGINGFACE_BTN_ICON: AppIconTemp = {
-    key: "huggingfaceBtn",
-    alt: "huggingfaceBtn-icon",
+
+// HuggingFace
+export const HUGGINGFACE_DOL_NOFILL_ICON: AppIconTemp = {
+    key: "huggingface-o0F-D",
+    alt: "huggingface-icon",
     color: "#000000",
     pack: UI_ICON_PACK
 }
-export const HUGGINGFACE_BTN_DOL_ICON: AppIconTemp = {
-    key: "huggingfaceBtnDoL",
-    alt: "huggingfaceBtnDoL-icon",
+export const HUGGINGFACE_LOD_NOFILL_ICON: AppIconTemp = {
+    key: "huggingface-o0F-L",
+    alt: "huggingface-icon",
     color: "#000000",
     pack: UI_ICON_PACK
 }
-export const LINK_BTN_ICON: AppIconTemp = {
-    key: "linkBtn",
-    alt: "linkBtn-icon",
+export const HUGGINGFACE_HOVER_ICON: AppIconTemp = {
+    key: "huggingface-o3D",
+    alt: "huggingface-icon",
     color: "#000000",
     pack: UI_ICON_PACK
 }
-export const LINK_BTN_DOL_ICON: AppIconTemp = {
-    key: "linkBtnDoL",
-    alt: "linkBtnDoL-icon",
+
+// Link
+export const LINK_DOL_NOFILL_ICON: AppIconTemp = {
+    key: "link-o0F-D",
+    alt: "link-icon",
     color: "#000000",
     pack: UI_ICON_PACK
 }
-export const LINKEDIN_BTN_ICON: AppIconTemp = {
-    key: "linkedinBtn",
-    alt: "linkedinBtn-icon",
+export const LINK_LOD_NOFILL_ICON: AppIconTemp = {
+    key: "link-o0F-L",
+    alt: "link-icon",
     color: "#000000",
     pack: UI_ICON_PACK
 }
-export const LINKEDIN_BTN_DOL_ICON: AppIconTemp = {
-    key: "linkedinBtnDoL",
-    alt: "linkedinBtnDoL-icon",
+export const LINK_HOVER_ICON: AppIconTemp = {
+    key: "link-o3D-O",
+    alt: "link-icon",
     color: "#000000",
     pack: UI_ICON_PACK
 }
+
+// LinkedIn
+export const LINKEDIN_DOL_NOFILL_ICON: AppIconTemp = {
+    key: "linkedin-o0F-D",
+    alt: "linkedin-icon",
+    color: "#000000",
+    pack: UI_ICON_PACK
+}
+export const LINKEDIN_LOD_NOFILL_ICON: AppIconTemp = {
+    key: "linkedin-o0F-L",
+    alt: "linkedin-icon",
+    color: "#000000",
+    pack: UI_ICON_PACK
+}
+export const LINKEDIN_HOVER_ICON: AppIconTemp = {
+    key: "linkedin-o3D",
+    alt: "linkedin-icon",
+    color: "#000000",
+    pack: UI_ICON_PACK
+}
+
+// Moon (Darkmode)
 export const MOON_ICON: AppIconTemp = {
     key: "moon-o3D",
     alt: "moon-icon",
@@ -115,6 +161,8 @@ export const MOON_NOFILL_ICON: AppIconTemp = {
     color: "#000000",
     pack: UI_ICON_PACK
 }
+
+// Phone
 export const PHONE_BTN_ICON: AppIconTemp = {
     key: "phoneBtn",
     alt: "phoneBtn-icon",
@@ -127,6 +175,8 @@ export const PHONE_BTN_DOL_ICON: AppIconTemp = {
     color: "#000000",
     pack: UI_ICON_PACK
 }
+
+// Resume
 export const RESUME_DOL_ICON: AppIconTemp = {
     key: "resume-o3D-L",
     alt: "resume-icon",
@@ -151,6 +201,8 @@ export const RESUME_L_NOFILL_ICON: AppIconTemp = {
     color: "#000000",
     pack: UI_ICON_PACK
 }
+
+// Settings
 export const SETTINGS_DOL_ICON: AppIconTemp = {
     key: "settings-o3D-L",
     alt: "settingsDoL-icon",
@@ -175,6 +227,8 @@ export const SETTINGS_L_NOFILL_ICON: AppIconTemp = {
     color: "#000000",
     pack: UI_ICON_PACK
 }
+
+// Showmenu
 export const SHOWMENU_DOL_ICON: AppIconTemp = {
     key: "showmenu-o3D-L",
     alt: "showmenu-icon",
@@ -199,6 +253,8 @@ export const SHOWMENU_L_NOFILL_ICON: AppIconTemp = {
     color: "#000000",
     pack: UI_ICON_PACK
 }
+
+// Sun (Lightmode)
 export const SUN_ICON: AppIconTemp = {
     key: "sun-o3D",
     alt: "sun-icon",
@@ -217,14 +273,22 @@ export const SUN_NOFILL_ICON: AppIconTemp = {
     color: "#000000",
     pack: UI_ICON_PACK
 }
-export const X_BTN_ICON: AppIconTemp = {
-    key: "xBtn",
+
+// X
+export const X_DOL_NOFILL_ICON: AppIconTemp = {
+    key: "x-o0F-D",
     alt: "xBtn-icon",
     color: "#000000",
     pack: UI_ICON_PACK
 }
-export const X_BTN_DOL_ICON: AppIconTemp = {
-    key: "xBtnDoL",
+export const X_LOD_NOFILL_ICON: AppIconTemp = {
+    key: "x-o0F-L",
+    alt: "xBtnDoL-icon",
+    color: "#000000",
+    pack: UI_ICON_PACK
+}
+export const X_HOVER_ICON: AppIconTemp = {
+    key: "x-o3D-D",
     alt: "xBtnDoL-icon",
     color: "#000000",
     pack: UI_ICON_PACK
@@ -234,20 +298,25 @@ export const X_BTN_DOL_ICON: AppIconTemp = {
 export const UI_ICONS: AppIconTemp[] = [
     DOWNLOAD_DOL_ICON,
     DOWNLOAD_LOD_ICON,
-    EMAIL_BTN_ICON,
-    EMAIL_BTN_DOL_ICON,
-    GITHUB_BTN_ICON,
-    GITHUB_BTN_DOL_ICON,
+    EMAIL_HOVER_ICON,
+    EMAIL_DOL_NOFILL_ICON,
+    EMAIL_LOD_NOFILL_ICON,
+    GITHUB_HOVER_ICON,
+    GITHUB_DOL_NOFILL_ICON,
+    GITHUB_LOD_NOFILL_ICON,
     HOME_DOL_ICON,
     HOME_LOD_ICON,
     HOME_D_NOFILL_ICON,
     HOME_L_NOFILL_ICON,
-    HUGGINGFACE_BTN_ICON,
-    HUGGINGFACE_BTN_DOL_ICON,
-    LINK_BTN_ICON,
-    LINK_BTN_DOL_ICON,
-    LINKEDIN_BTN_ICON,
-    LINKEDIN_BTN_DOL_ICON,
+    HUGGINGFACE_HOVER_ICON,
+    HUGGINGFACE_DOL_NOFILL_ICON,
+    HUGGINGFACE_LOD_NOFILL_ICON,
+    LINK_HOVER_ICON,
+    LINK_DOL_NOFILL_ICON,
+    LINK_LOD_NOFILL_ICON,
+    LINKEDIN_HOVER_ICON,
+    LINKEDIN_DOL_NOFILL_ICON,
+    LINKEDIN_LOD_NOFILL_ICON,
     MOON_ICON,
     MOON_L_ICON,
     PHONE_BTN_ICON,
@@ -267,8 +336,9 @@ export const UI_ICONS: AppIconTemp[] = [
     SUN_ICON,
     SUN_L_ICON,
     SUN_NOFILL_ICON,
-    X_BTN_ICON,
-    X_BTN_DOL_ICON
+    X_HOVER_ICON,
+    X_DOL_NOFILL_ICON,
+    X_LOD_NOFILL_ICON
 ];
 
 //$ OLD CODE --------------------------------- //

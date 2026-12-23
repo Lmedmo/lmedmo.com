@@ -717,7 +717,7 @@ export const SKILLS_ICON: AppIconTemp = {
     color: "#000000",
     pack: CUSTOM_ICON_PACK
 }
-export const SKILLS_NOFILL: AppIconTemp = {
+export const SKILLS_NOFILL_ICON: AppIconTemp = {
     key: "skills0F",
     alt: "skills0F-icon",
     color: "#000000",
@@ -963,7 +963,7 @@ export const CUSTOM_ICONS: AppIconTemp[] = [
     SETTINGS_L_ICON,
     SHOW_ICON,
     SKILLS_ICON,
-    SKILLS_NOFILL,
+    SKILLS_NOFILL_ICON,
     SOFTWAREDES_ICON,
     SOFTWAREDEV_ICON,
     SOFTWAREENG_ICON,

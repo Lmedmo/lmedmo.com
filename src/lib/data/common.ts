@@ -11,9 +11,9 @@ export type LinkTypeOption = "GitHub" | "LinkedIn" | "X" | "Website" | "Email" |
 export interface LinkTemp {
     type: LinkTypeOption;
     displayname: string;
-		url: string;
-		icon?: AppIconTemp;
-		hovicon?: AppIconTemp;
+    url: string;
+    icon?: AppIconTemp;
+    hovicon?: AppIconTemp;
 }
 
 export interface InfoMetadataTemp {

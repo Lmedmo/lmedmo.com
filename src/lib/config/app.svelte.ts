@@ -16,11 +16,11 @@ import type {
 
 
 //> Models ------------------------------------------------------- */
-export type AppTheme = "light" | "dark" | "none";
+export type AppThemeOpt = "light" | "dark" | "none";
 
 export interface AppStateTemp {
     page: AppPageCfgTemp;
-    theme: AppTheme;
+    theme: AppThemeOpt;
 }
 
 export interface AppConfigTemp {
@@ -28,7 +28,7 @@ export interface AppConfigTemp {
     iconDark: AppIconTemp;
     contentmaxwidth: number;
     desktopminwidth: number;
-    theme: AppTheme
+    theme: AppThemeOpt
     text: AppTextCfgTemp;
     fonts: AppFontDefinitionTemp[];
     pages: AppPageCfgTemp[];
@@ -66,7 +66,7 @@ export function defaultAppPage(): AppPageCfgTemp {
 const THEME_STORAGE_KEY = "lmedmo-theme";
 const inBrowser = typeof window !== "undefined";
 
-function readSavedTheme(): AppTheme | null {
+function readSavedTheme(): AppThemeOpt | null {
     if (!inBrowser) return null;
     try {
         const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
@@ -76,12 +76,12 @@ function readSavedTheme(): AppTheme | null {
     }
 }
 
-function systemTheme(): AppTheme {
+function systemTheme(): AppThemeOpt {
     if (inBrowser && window.matchMedia("(prefers-color-scheme: dark)").matches) return "dark";
     return "light";
 }
 
-function applyColorScheme(theme: AppTheme) {
+function applyColorScheme(theme: AppThemeOpt) {
     // Lets native UI (scrollbars, form controls) match the chosen theme
     if (inBrowser) document.documentElement.style.colorScheme = theme === "dark" ? "dark" : "light";
 }
@@ -102,7 +102,7 @@ if (inBrowser) {
     });
 }
 
-export function setTheme(theme: AppTheme) {
+export function setTheme(theme: AppThemeOpt) {
     console.log("[fn]: setTheme, [arg]: 'theme' = ", theme);
 
     AppState.theme = theme;

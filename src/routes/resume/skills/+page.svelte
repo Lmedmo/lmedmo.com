@@ -58,11 +58,9 @@
 
 
 <!--$ Page Formatter -->
-<Viewpane {contents} {pagecfg} {tileimgpath} {sidebarcfg} />
+<Viewpane {header} {bodycontent} {pagecfg} {tileimgpath} {sidebarcfg} />
 
-
-<!--& Canvas Contents -->
-{#snippet contents()}
+{#snippet header()}
     <PageHeader hdrtxt={pagecfg.name}
         pos={"left"}
         ord={"*:txt"}
@@ -70,52 +68,55 @@
         imgpath={headericonsrc}
         imgtype={"icon"}
     />
-
-    <div class="bodyBox">
-        <SectionTabs {tabs} bind:selected={activetab} />
-
-        {#if activetab === 'Business'}
-            <Section content={sec_content_a} heading={sec_head_a} {accentcolor}
-                showblockspan={true}
-            />
-        {/if}
-        {#if activetab === 'Design'}
-            <Section content={sec_content_b} heading={sec_head_b} {accentcolor}
-                showblockspan={true}
-            />
-        {/if}
-        {#if activetab === 'Software'}
-            <Section content={sec_content_c} heading={sec_head_c} {accentcolor}
-                showblockspan={true}
-            />
-        {/if}
-        {#if activetab === 'AI'}
-            <Section content={sec_content_d} heading={sec_head_d} {accentcolor}
-                showblockspan={true}
-            />
-        {/if}
-        {#if activetab === 'Databases'}
-            <Section content={sec_content_e} heading={sec_head_e} {accentcolor}
-                showblockspan={true}
-            />
-        {/if}
-        {#if activetab === 'Systems'}
-            <Section content={sec_content_f} heading={sec_head_f} {accentcolor}
-                showblockspan={true}
-            />
-        {/if}
-        {#if activetab === 'Network'}
-            <Section content={sec_content_g} heading={sec_head_g} {accentcolor}
-                showblockspan={true}
-            />
-        {/if}
-        {#if activetab === 'Security'}
-            <Section content={sec_content_h} heading={sec_head_h} {accentcolor}
-                showblockspan={true}
-            />
-        {/if}
-    </div>
 {/snippet}
+
+
+<!--& Canvas Contents -->
+{#snippet bodycontent()}
+    <SectionTabs {tabs} bind:selected={activetab} />
+
+    {#if activetab === 'Business'}
+        <Section content={sec_content_a} heading={sec_head_a} {accentcolor}
+            showblockspan={true}
+        />
+    {/if}
+    {#if activetab === 'Design'}
+        <Section content={sec_content_b} heading={sec_head_b} {accentcolor}
+            showblockspan={true}
+        />
+    {/if}
+    {#if activetab === 'Software'}
+        <Section content={sec_content_c} heading={sec_head_c} {accentcolor}
+            showblockspan={true}
+        />
+    {/if}
+    {#if activetab === 'AI'}
+        <Section content={sec_content_d} heading={sec_head_d} {accentcolor}
+            showblockspan={true}
+        />
+    {/if}
+    {#if activetab === 'Databases'}
+        <Section content={sec_content_e} heading={sec_head_e} {accentcolor}
+            showblockspan={true}
+        />
+    {/if}
+    {#if activetab === 'Systems'}
+        <Section content={sec_content_f} heading={sec_head_f} {accentcolor}
+            showblockspan={true}
+        />
+    {/if}
+    {#if activetab === 'Network'}
+        <Section content={sec_content_g} heading={sec_head_g} {accentcolor}
+            showblockspan={true}
+        />
+    {/if}
+    {#if activetab === 'Security'}
+        <Section content={sec_content_h} heading={sec_head_h} {accentcolor}
+            showblockspan={true}
+        />
+    {/if}
+{/snippet}
+
 
 
 <!--) Section A (Programming) --------------------------------------------------------------->

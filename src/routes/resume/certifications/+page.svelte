@@ -14,7 +14,7 @@
 
     let tileimgpath = CERT_TILE;
     let accentcolor = pagecfg.colors.main;
-    let textcolor = pagecfg.colors.txtcolor;
+
     let headericon = pagecfg.iconset.std;
     let headericonsrc = $derived(asset(`${headericon.pack}/${headericon.key}.svg` as AssetPath));
 
@@ -58,11 +58,11 @@
 
 
 <!--$ Page Formatter -->
-<Viewpane {contents} {pagecfg} {tileimgpath} {sidebarcfg} />
+<Viewpane {header} {bodycontent} {pagecfg} {tileimgpath} {sidebarcfg} />
 
 
 <!--& Canvas Contents -->
-{#snippet contents()}
+{#snippet header()}
     <PageHeader hdrtxt={pagecfg.name}
         pos={"left"}
         ord={"*:txt"}
@@ -70,19 +70,20 @@
         imgpath={headericonsrc}
         imgtype={"icon"}
     />
-
-    <div class="bodyBox">
-        <Section content={sec_content_a} heading={sec_head_a} {accentcolor}
-            showblockspan={true}
-        />
-        <Section content={sec_content_b} heading={sec_head_b} {accentcolor}
-            showblockspan={true}
-        />
-        <Section content={sec_content_c} heading={sec_head_c} {accentcolor}
-            showblockspan={true}
-        />
-    </div>
 {/snippet}
+
+{#snippet bodycontent()}
+    <Section content={sec_content_a} heading={sec_head_a} {accentcolor}
+        showblockspan={true}
+    />
+    <Section content={sec_content_b} heading={sec_head_b} {accentcolor}
+        showblockspan={true}
+    />
+    <Section content={sec_content_c} heading={sec_head_c} {accentcolor}
+        showblockspan={true}
+    />
+{/snippet}
+
 
 
 <!--) Section A ------------------------------------------------------------------>

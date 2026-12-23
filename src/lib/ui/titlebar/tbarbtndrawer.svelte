@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { AppIconTemp, AppTheme } from '#lib/config';
+    import type { AppIconTemp, AppThemeOpt } from '#lib/config';
     import {
         AppState,
         setTheme,
@@ -15,7 +15,7 @@
     import { Iconblock } from '#lib/components';
     import { fade } from 'svelte/transition';
 
-    let theme: AppTheme = $derived(AppState.theme);
+    let theme: AppThemeOpt = $derived(AppState.theme);
     let lightmode: boolean = $derived(theme === 'light');
     let darkmode: boolean = $derived(theme === 'dark');
 

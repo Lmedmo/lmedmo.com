@@ -1,6 +1,6 @@
 <script lang="ts">
     import { asset } from '$app/paths';
-    import type { AppIconTemp, AppTheme } from '#lib/config';
+    import type { AppIconTemp, AppThemeOpt } from '#lib/config';
     import { AppConfig, AppState } from '#lib/config';
     import { innerWidth } from 'svelte/reactivity/window';
     import type { PageTabTemp } from './index';
@@ -14,7 +14,7 @@
         selected?: string
     } = $props();
 
-    let theme: AppTheme = $derived(AppState.theme);
+    let theme: AppThemeOpt = $derived(AppState.theme);
     let darkmode: boolean = $derived(theme === 'dark');
     function tabicon(icon: AppIconTemp) {
         let path = `${icon.pack}/${icon.key}.svg` as AssetPath;
@@ -28,7 +28,8 @@
 
 
 <div class="pagetabs" class:dark={darkmode} class:mobile>
-    <div class="tabpane" role="tablist">
+    <div class="tabpane">
+      <div class="tabrow" role="tablist">
         {#each tabs as tab (tab.label)}
             {@const active = tab.label === selected}
             <button
@@ -46,6 +47,7 @@
                 {/if}
             </button>
         {/each}
+      </div>
     </div>
 </div>
 
@@ -73,19 +75,35 @@
         position: relative;
         display: flex;
         box-sizing: border-box;
-        align-items: center;
-        gap: 4px;
-        padding: 4px 5px;
         overflow: clip;
         border-radius: 15px;
         box-shadow: 2px 2px 8px 0 rgba(85, 85, 85, 0.15);
         max-width: 100%;
     }
-    .pagetabs.mobile .tabpane {
-        width: 100%;
-        justify-content: space-between;
-        padding: 4px;
+    /* Row of tabs inside the glass pane (the pane's padding lives here so tab shadows aren't clipped) */
+    .tabrow {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        box-sizing: border-box;
+        flex: 1 1 auto;
+        min-width: 0;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 5px;
     }
+    /* Mobile: tabs spread across the full width. No fixed gap (space-between spaces them), so the row
+       fits phones down to ~390px; on narrower screens it scrolls sideways instead of overflowing the page. */
+    .pagetabs.mobile { min-width: 0; }
+    .pagetabs.mobile .tabpane { width: 100%; }
+    .pagetabs.mobile .tabrow {
+        justify-content: space-between;
+        gap: 0;
+        padding: 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+    .pagetabs.mobile .tabrow::-webkit-scrollbar { display: none; }
     .tabpane::before {
         content: "";
         position: absolute;
