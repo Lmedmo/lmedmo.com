@@ -46,6 +46,7 @@ export const ABOUT_PAGECFG: AppPageCfgTemp = {
   iconset: ABOUT_ICONSET,
   colors: ABOUT_COLORSET,
   parent: 0,
+  
 };
 
 export const MAIN_PAGECFGS: AppPageCfgTemp[] = [ HOME_PAGECFG, ABOUT_PAGECFG ];

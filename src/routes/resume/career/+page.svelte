@@ -10,8 +10,13 @@
     import type { AssetPath } from '$app/types';
 
     let pagecfg: AppPageCfgTemp = CAREER_PAGECFG;
+    let sidebarcfg: AppPageSidebarCfgTemp = {
+        display: "left",
+        options: ABOUT_PAGECFGS,
+        shown: false
+    };
 
-    setPage(pagecfg);
+    setPage(pagecfg, sidebarcfg);
     
     let deskminwidth = AppConfig.desktopminwidth;
     let vfwidth: number = $derived(innerWidth.current ? innerWidth.current : deskminwidth);
@@ -25,11 +30,8 @@
 
     // let textcolor = `hsl(from ${{accentcolor} 25) calc(l - 12))`;
 
-    let resumepgs = ABOUT_PAGECFGS;
-    let sidebarcfg: AppPageSidebarCfgTemp = {
-        display: "left",
-        options: resumepgs
-    };
+
+    
 
     let jobs: JobTemp[] = CAREER_INFO;
 

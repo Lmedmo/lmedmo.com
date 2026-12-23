@@ -11,8 +11,13 @@
     import type { AssetPath } from '$app/types';
 
     let pagecfg: AppPageCfgTemp = EDU_PAGECFG;
+    let sidebarcfg: AppPageSidebarCfgTemp = {
+        display: "left",
+        options: ABOUT_PAGECFGS,
+        shown: false
+    };
 
-    setPage(pagecfg);
+    setPage(pagecfg, sidebarcfg);
 
     let deskminwidth = AppConfig.desktopminwidth;
     let vfwidth: number = $derived(innerWidth.current ? innerWidth.current : deskminwidth);
@@ -27,11 +32,8 @@
     let font = "Mulish";
     let fc = FONTCFG_MULISH;
 
-    let resumepgs = ABOUT_PAGECFGS;
-    let sidebarcfg: AppPageSidebarCfgTemp = {
-        display: "left",
-        options: resumepgs
-    };
+
+    
 
   //~ Layer/Component Background Styles ~//
     // let framebgstyle = $derived(`

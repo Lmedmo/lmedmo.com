@@ -13,8 +13,8 @@ export interface AppPageCfgTemp {
     name: string;
     iconset: AppPageIconSet;
     colors: AppPageColorSet;
-    // theme: AppTheme;
     parent: number;
+    sidebar?: AppPageSidebarCfgTemp;
 }
 export interface AppPageIconSet {
     std: AppIconTemp;
@@ -30,6 +30,7 @@ export interface AppPageColorSet {
 export interface AppPageSidebarCfgTemp {
     display: SidebarDisplayOpt;
     options: AppPageCfgTemp[];
+    shown: boolean;
 }
 export interface AppRoutingPageCfgTemp {
     id: number;

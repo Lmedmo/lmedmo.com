@@ -59,7 +59,6 @@
         {/each}
     </div>
 
-
     <div class="rightgroup">
         <TbarBtnDrawer />
         <div class="pane tbarlinkpane">

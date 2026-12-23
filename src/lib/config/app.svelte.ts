@@ -1,4 +1,5 @@
 import {
+    ABOUT_PAGECFGS,
     ALL_PAGECFGS,
     APP_BASELINE_FONTSIZE,
     APP_FONTS,
@@ -11,7 +12,8 @@ import type {
     AppFontDefinitionTemp,
     AppTextCfgTemp,
     AppPageCfgTemp,
-    AppRoutingPageCfgTemp
+    AppRoutingPageCfgTemp,
+    AppPageSidebarCfgTemp
 } from "#lib/config";
 
 
@@ -88,8 +90,9 @@ function applyColorScheme(theme: AppThemeOpt) {
 
 export const AppState: AppStateTemp = $state({
     page: defaultAppPage(),
-    theme: readSavedTheme() ?? systemTheme()
+    theme: readSavedTheme() ?? systemTheme(),
 });
+
 applyColorScheme(AppState.theme);
 
 // While the user hasn't picked a theme explicitly, track live OS theme changes
@@ -115,7 +118,7 @@ export function setTheme(theme: AppThemeOpt) {
     console.log("[fn]: setTheme, [updated-state]: 'AppState' = ", $state.snapshot(AppState));
 }
 
-export function setPage(p: AppPageCfgTemp) {
+export function setPage(p: AppPageCfgTemp, s: AppPageSidebarCfgTemp) {
     console.log("[fn]: setPage, [arg]: 'p' = ", p);
 
     AppState.page.id = p.id;
@@ -123,6 +126,7 @@ export function setPage(p: AppPageCfgTemp) {
     AppState.page.name = p.name;
     AppState.page.iconset = p.iconset;
     AppState.page.parent = p.parent;
+    AppState.page.sidebar = s;
 
     console.log("[fn]: setPage, [updated-state]: 'AppState' = ", $state.snapshot(AppState));
 }

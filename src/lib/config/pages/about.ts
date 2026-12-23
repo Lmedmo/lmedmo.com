@@ -18,7 +18,7 @@ import {
     COMMENT_NOFILL_ICON
 } from '#lib/config';
 
-
+// Page Iconsets
 const CAREER_PGICONSET: AppPageIconSet = {
     std: CAREER_ICON,
     alt: CAREER_NOFILL_ICON,
@@ -56,6 +56,7 @@ const REFS_PGICONSET: AppPageIconSet = {
     tabLight: RESUME_LOD_ICON
 };
 
+// Page Colorsets
 const SKILLS_COLORSET: AppPageColorSet = {
     main: "#FF4422",
     btnGrad: BTN_GRADIENT_R,
@@ -87,6 +88,11 @@ const REFS_COLORSET: AppPageColorSet = {
     vpaneGrad: VPANE_GRADIENT_P
 }
 
+// const CERTS_SIDEBARCFG: AppPageSidebarCfgTemp = {
+//     display: "left",
+//     options: ABOUT_PAGECFGS
+// };
+
 
 //$ Page Configs ------------------------------------------------------- */
 export const SKILLS_PAGECFG: AppPageCfgTemp = {
@@ -96,7 +102,7 @@ export const SKILLS_PAGECFG: AppPageCfgTemp = {
     name: "Skills",
     iconset: SKILLS_PGICONSET,
     colors: SKILLS_COLORSET,
-    parent: 1,
+    parent: 1
 }
 export const CAREER_PAGECFG: AppPageCfgTemp = {
     id: 3,

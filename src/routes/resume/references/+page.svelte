@@ -10,8 +10,13 @@
     import type { AssetPath } from '$app/types';
 
     let pagecfg: AppPageCfgTemp = REFS_PAGECFG;
+    let sidebarcfg: AppPageSidebarCfgTemp = {
+        display: "left",
+        options: ABOUT_PAGECFGS,
+        shown: false
+    };
 
-    setPage(pagecfg);
+    setPage(pagecfg, sidebarcfg);
 
     let deskminwidth = AppConfig.desktopminwidth;
     let vfwidth: number = $derived(innerWidth.current ? innerWidth.current : deskminwidth);
@@ -22,12 +27,6 @@
     let headericon = pagecfg.iconset.std;
     let headingicon = pagecfg.iconset.alt;
     let headericonsrc = $derived(asset(`${headericon.pack}/${headericon.key}.svg` as AssetPath));
-
-    let resumepgs = ABOUT_PAGECFGS;
-    let sidebarcfg: AppPageSidebarCfgTemp = {
-        display: "left",
-        options: resumepgs
-    };
 
     let font = "Mulish";
     let flovs: TxtStyleDefTemp = FONTCFG_MULISH.hi ? FONTCFG_MULISH.hi : FONTCFG_MULISH.reg;

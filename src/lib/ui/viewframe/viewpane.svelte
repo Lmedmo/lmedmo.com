@@ -1,9 +1,8 @@
 <script lang="ts">
     import type { Snippet } from "svelte";
-    import type { AppPageSidebarCfgTemp, AppPageCfgTemp, SidebarDisplayOpt } from "#lib/config";
+    import type { AppPageSidebarCfgTemp, AppPageCfgTemp } from "#lib/config";
     import { innerWidth } from 'svelte/reactivity/window';
     import { AppConfig, AppState } from "#lib/config";
-    import { SidebarMenu, MobileActionBar } from "#lib/ui";
 
     let {
         header,
@@ -35,23 +34,17 @@
     let vfwidth: number = $derived(innerWidth.current ? innerWidth.current : deskminwidth);
     let mobileUIshown: boolean = $derived(vfwidth < deskminwidth);
 
-    let sbtoggle: boolean = $state(false);
-    let sbpages: AppPageCfgTemp[] = $derived(sidebarcfg.options);
+    // let sbtoggle: boolean = $state(false);
+    // let sbpages: AppPageCfgTemp[] = $derived(sidebarcfg.options);
 
     let desktopUIshown: boolean = $derived(!mobileUIshown);
-    let sidebarShown: boolean = $derived(sbtoggle || desktopUIshown);
+    // let sidebarShown: boolean = $derived(sbtoggle || desktopUIshown);
 </script>
 
 
 <!-- The sidebar sits outside the viewpane and floats over its edge (v4-layout design) -->
 <div class="viewlayout">
-    {#if sidebarcfg.display !== "none" && sidebarShown}
-      <div class="sidebarlayer" class:right={sidebarcfg.display === "right"}>
-          <div class="sidebarBox">
-              <SidebarMenu pages={sbpages} currentpage={pgcfg} normalposition={desktopUIshown}/>
-          </div>
-      </div>
-    {/if}
+
 
   <div class="viewpane" class:dark={theme === "dark"} class:mobile={mobileUIshown} style={panestyle}
        class:inset-l={desktopUIshown && sidebarcfg.display === "left"}
@@ -67,11 +60,7 @@
   </div>
 
   <!-- Like the sidebar, the action bar sits outside the viewpane (v4-layout design) -->
-  {#if mobileUIshown}
-    <div class="actionbarbox">
-        <MobileActionBar bind:sidebartoggle={sbtoggle} currentpage={pgcfg} />
-    </div>
-  {/if}
+  
 </div>
 
 
@@ -189,51 +178,7 @@
         align-self: stretch;
         flex: 1 0 auto;
     }
-    /* Sticks to the bottom of the window over the pane; at the end of the page it rests below it.
-       The -5px margins cancel .pagecontentbox's side padding so the bar spans the full width, as in the design. */
-    .actionbarbox {
-        position: sticky;
-        z-index: 3;
-        bottom: 0;
-        display: flex;
-        margin: 0 -5px;
-    }
-    .actionbarbox > :global(*) {
-        flex: 1 0 0;
-    }
-    /* Full-height layer over the pane's edge. -5px cancels .pagecontentbox's side padding so the
-       sidebar lines up with the window edge, as in the design. Clicks pass through to the pane. */
-    .sidebarlayer {
-        position: absolute;
-        z-index: 2;
-        top: 0;
-        bottom: 0;
-        left: -5px;
-        pointer-events: none;
-    }
-    .sidebarlayer.right {
-        left: auto;
-        right: -5px;
-    }
-    .sidebarBox {
-        /* Stick below the titlebar so the menu stays centered while the page scrolls.
-           66px is the titlebar height. */
-        position: sticky;
-        top: 66px;
-        height: calc(100dvh - 66px);
-        display: flex;
-        box-sizing: border-box;
-        flex-direction: column;
-        justify-content: center;
-        align-items: flex-start;
-    }
-    /* Only the button bar takes clicks (the menu's wrapper stretches to the full height) */
-    .sidebarBox :global(.buttonbar) {
-        pointer-events: auto;
-    }
-    .sidebarlayer.right .sidebarBox {
-        align-items: flex-end;
-    }
+
 
     /* .page-viewframe {
         display: flex;

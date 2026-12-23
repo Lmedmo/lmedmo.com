@@ -4,12 +4,17 @@
     import { innerWidth } from 'svelte/reactivity/window';
     import { BASIC_INFO, CV_DEF } from '#lib/data';
     import { Viewpane as Viewpane, CanvasNav, IconLinkButton } from '#lib/ui';
-    import { setPage, AppConfig, HOME_PAGECFG, GHOSTLEAF_L_TILE, DOC_CV_EXT, FONTCFG_MULISH } from '#lib/config';
+    import { setPage, AppConfig, HOME_PAGECFG, GHOSTLEAF_L_TILE, DOC_CV_EXT, FONTCFG_MULISH, ABOUT_PAGECFGS } from '#lib/config';
     import { Section, CodeEditor, DashLnBxInfoBlock, CenterHeader, DashLineBoxHeading, DetailBlock, Txt, IconTxtButton } from '#lib/components';
 
     let pagecfg: AppPageCfgTemp = HOME_PAGECFG;
+    let sidebarcfg: AppPageSidebarCfgTemp = {
+        display: "left",
+        options: ABOUT_PAGECFGS,
+        shown: false
+    };
 
-    setPage(pagecfg);
+    setPage(pagecfg, sidebarcfg);
 
     let deskminwidth = AppConfig.desktopminwidth;
     let vfwidth: number = $derived(innerWidth.current ? innerWidth.current : deskminwidth);
@@ -32,10 +37,6 @@
     }
 
     let resumepgs: AppPageCfgTemp[] = AppConfig.pages.filter(p => p.parent === 1);
-    let sidebarcfg: AppPageSidebarCfgTemp = {
-        display: "none",
-        options: []
-    };
 </script>
 
 

@@ -36,6 +36,14 @@
     let aboutbtnstate: boolean = $derived(!homebtnstate);
 
     let draweropen: boolean = $state(false);
+    let drawerel: HTMLDivElement | undefined = $state();
+
+    // Close the theme drawer when a click lands outside it and its settings button (same as the titlebar drawer)
+    function onwindowclick(e: MouseEvent) {
+        if (draweropen && drawerel && !drawerel.contains(e.target as Node)) {
+            draweropen = false;
+        }
+    }
 
     // Actionbar: Selected icons carry their own fill: black on light theme, white on dark theme
     let sidebaricon: AppIconTemp = $derived(lightmode ? SHOWMENU_D_NOFILL_ICON : SHOWMENU_L_NOFILL_ICON);
@@ -48,6 +56,8 @@
     let homeicon: AppIconTemp = $derived(lightmode ? HOME_D_NOFILL_ICON : HOME_L_NOFILL_ICON);
     let abouticon: AppIconTemp = $derived(lightmode ? RESUME_D_NOFILL_ICON : RESUME_L_NOFILL_ICON);
 </script>
+
+<svelte:window onclick={onwindowclick} />
 
 
 <div class="actionbar" class:dark={!lightmode}>
@@ -68,7 +78,7 @@
         </div>
         
       <!--% Right Corner -->
-        <div class="buttondrawer">
+        <div class="buttondrawer" bind:this={drawerel}>
           {#if draweropen}
             <Themebuttondrawer />
           {/if}
