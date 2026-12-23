@@ -2,16 +2,21 @@
     import type { AppPageCfgTemp, AppPageSidebarCfgTemp } from '#lib/config';
     import type { EducationInfoTemp } from '#lib/data';
     import { Viewpane } from '#lib/ui';
-    import { setPage, ABOUT_PAGECFGS, EDU_PAGECFG, EDUCATION_TILE, FONTCFG_MULISH } from '#lib/config';
-    import { Section, PageHeader, Heading, InfoBlock, KVP, NestedKVP } from '#lib/components';
+    import { setPage, ABOUT_PAGECFGS, EDU_PAGECFG, EDUCATION_TILE, FONTCFG_MULISH, AppConfig } from '#lib/config';
+    import { Section, InfoBlock, KVP, NestedKVP, MobileHeader, DesktopHeader, H1, H2, MH1, MH2 } from '#lib/components';
     import { findicon } from '#lib/config';
     import { EDU_INFO } from '#lib/data';
     import { asset } from '$app/paths';
+    import { innerWidth } from 'svelte/reactivity/window';
     import type { AssetPath } from '$app/types';
 
     let pagecfg: AppPageCfgTemp = EDU_PAGECFG;
 
     setPage(pagecfg);
+
+    let deskminwidth = AppConfig.desktopminwidth;
+    let vfwidth: number = $derived(innerWidth.current ? innerWidth.current : deskminwidth);
+    let mobileUIshown: boolean = $derived(vfwidth < deskminwidth);
 
     let tileimgpath = EDUCATION_TILE;
     let accentcolor = pagecfg.colors.main;
@@ -65,15 +70,13 @@
 
 <!--& Canvas Contents -->
 {#snippet header()}
-    <PageHeader hdrtxt={pagecfg.name}
-        pos={"left"}
-        ord={"*:txt"}
-        hasImg={true}
-        imgpath={headericonsrc}
-        imgtype={"icon"}
-    />
-
+  {#if mobileUIshown}
+    <MobileHeader hdrtxt={pagecfg.name} imgpath={headericonsrc} />
+  {:else}
+    <DesktopHeader hdrtxt={pagecfg.name} imgpath={headericonsrc} />
+  {/if}
 {/snippet}
+
 {#snippet bodycontent()}
     <Section content={sec_content_a} heading={sec_head_a} {accentcolor}
         showblockspan={true}
@@ -87,17 +90,23 @@
 <!-- )) Sections (( -->
 <!--$ Section A ------------------------------------------------------->
 {#snippet sec_head_a()}
-    <Heading htxt={hs.school.level} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} />
+    {#if mobileUIshown}
+      <MH1 htxt={hs.school.level} />
+    {:else}
+      <H1 htxt={hs.school.level} eol={false} />
+    {/if}
+    <!-- <Heading htxt={hs.school.level} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} /> -->
 {/snippet}
 
 {#snippet sec_content_a()}
     <InfoBlock blocks={hsblocks} {accentcolor} htxtbox={htxtbox_hs} />
 
     {#snippet htxtbox_hs()}
-        <Heading htxt={hs.school.name} hlvl={"h2"} {accentcolor} {font} flovs={fc.hii ? fc.hii : fc.reg}
-            icon={findicon(hs.school.meta.iconkey)}
-            showiconpane={true}
-        />
+        {#if mobileUIshown}
+          <MH2 htxt={hs.school.name} icon={findicon(hs.school.meta.iconkey)} />
+        {:else}
+          <H2 htxt={hs.school.name} icon={findicon(hs.school.meta.iconkey)} eol={false} />
+        {/if}
     {/snippet}
 
     {#snippet hsblocks()}
@@ -113,17 +122,23 @@
 
 <!--$ Section B ------------------------------------------------------->
 {#snippet sec_head_b()}
-      <Heading htxt={ps.school.level} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} />
+      {#if mobileUIshown}
+        <MH1 htxt={ps.school.level} />
+      {:else}
+        <H1 htxt={ps.school.level} eol={false} />
+      {/if}
+      <!-- <Heading htxt={ps.school.level} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} /> -->
 {/snippet}
 
 {#snippet sec_content_b()}
     <InfoBlock blocks={psblocks} {accentcolor} htxtbox={htxtbox_ps} />
 
     {#snippet htxtbox_ps()}
-        <Heading htxt={ps.school.name} hlvl={"h2"} {accentcolor} {font} flovs={fc.hii ? fc.hii : fc.reg}
-            icon={findicon(ps.school.meta.iconkey)}
-            showiconpane={true}
-        />
+        {#if mobileUIshown}
+          <MH2 htxt={ps.school.name} icon={findicon(ps.school.meta.iconkey)} />
+        {:else}
+          <H2 htxt={ps.school.name} icon={findicon(ps.school.meta.iconkey)} eol={false} />
+        {/if}
     {/snippet}
 
     {#snippet psblocks()}
@@ -143,15 +158,4 @@
 {/snippet}
 
 
-<style>
-    .bodyBox {
-        /* background-color: darkgray; */
-        display: flex;
-        /*min-width: 378px;*/
-        padding-bottom: 40px;
-        flex-direction: column;
-        align-items: center;
-        /*flex: 1 0 0;*/
-        align-self: stretch;
-    }
-</style>
+

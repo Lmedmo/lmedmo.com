@@ -2,15 +2,20 @@
     import type { ProjectInfoTemp } from '#lib/data';
     import type { AppPageCfgTemp, AppPageSidebarCfgTemp } from '#lib/config';
     import { Viewpane } from '#lib/ui';
-    import { PageHeader, Section, Heading, InfoBlock, KVP, AsideBlock, TopicTag } from '#lib/components';
-    import { PROJ_PAGECFG, PROJX_TILE, setPage, ABOUT_PAGECFGS, FONTCFG_MULISH, findicon } from '#lib/config';
+    import { Section, InfoBlock, KVP, AsideBlock, TopicTag, MobileHeader, DesktopHeader, H1, MH1, H2, MH2 } from '#lib/components';
+    import { PROJ_PAGECFG, PROJX_TILE, setPage, ABOUT_PAGECFGS, FONTCFG_MULISH, findicon, AppConfig } from '#lib/config';
     import { PROJECTS_INFO } from '#lib/data';
     import type { AssetPath } from '$app/types';
     import { asset } from '$app/paths';
+    import { innerWidth } from 'svelte/reactivity/window';
 
     let pagecfg: AppPageCfgTemp = PROJ_PAGECFG;
 
     setPage(pagecfg);
+
+    let deskminwidth = AppConfig.desktopminwidth;
+    let vfwidth: number = $derived(innerWidth.current ? innerWidth.current : deskminwidth);
+    let mobileUIshown: boolean = $derived(vfwidth < deskminwidth);
 
     let tileimgpath = PROJX_TILE;
     let accentcolor = pagecfg.colors.main;
@@ -60,15 +65,13 @@
 
 <!--& Canvas Contents -->
 {#snippet header()}
-    <PageHeader hdrtxt={pagecfg.name}
-        pos={"left"}
-        ord={"*:txt"}
-        hasImg={true}
-        imgpath={headericonsrc}
-        imgtype={"icon"}
-    />
-
+  {#if mobileUIshown}
+    <MobileHeader hdrtxt={pagecfg.name} imgpath={headericonsrc} />
+  {:else}
+    <DesktopHeader hdrtxt={pagecfg.name} imgpath={headericonsrc} />
+  {/if}
 {/snippet}
+
 {#snippet bodycontent()}
     <Section content={sec_content_a} heading={sec_head_a} {accentcolor}
         showblockspan={true}
@@ -81,7 +84,12 @@
 
 <!--) Section A ------------------------------------------------------------------>
 {#snippet sec_head_a()}
-    <Heading htxt={"Software Development"} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} />
+  {#if mobileUIshown}
+    <MH1 htxt={"Software Development"} />
+  {:else}
+    <H1 htxt={"Software Development"} eol={false} />
+  {/if}
+  <!-- <Heading htxt={"Software Development"} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} /> -->
 {/snippet}
 
 {#snippet sec_content_a()}
@@ -89,10 +97,11 @@
     <InfoBlock blocks={blocks} {accentcolor} htxtbox={htxtbox} />
 
     {#snippet htxtbox()}
-        <Heading htxt={codeprj.name} hlvl={"h2"} {accentcolor} {font} flovs={fc.hii ? fc.hii : fc.reg}
-            icon={findicon(codeprj.meta.iconkey)}
-            showiconpane={true}
-        />
+      {#if mobileUIshown}
+        <MH2 htxt={codeprj.name} icon={findicon(codeprj.meta.iconkey)} />
+      {:else}
+        <H2 htxt={codeprj.name} icon={findicon(codeprj.meta.iconkey)} eol={false} />
+      {/if}
     {/snippet}
 
     {#snippet blocks()}
@@ -115,7 +124,12 @@
 
 <!--) Section B ------------------------------------------------------------------>
 {#snippet sec_head_b()}
-    <Heading htxt={"Systems, Networking, & Services"} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} />
+  {#if mobileUIshown}
+    <MH1 htxt={"Systems, Networking, & Services"} />
+  {:else}
+    <H1 htxt={"Systems, Networking, & Services"} eol={false} />
+  {/if}
+    <!-- <Heading htxt={"Systems, Networking, & Services"} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} /> -->
 {/snippet}
 
 {#snippet sec_content_b()}
@@ -123,10 +137,11 @@
     <InfoBlock blocks={blocks} {accentcolor} htxtbox={htxtbox} />
 
     {#snippet htxtbox()}
-        <Heading htxt={sysprj.name} hlvl={"h2"} {accentcolor} {font} flovs={fc.hii ? fc.hii : fc.reg}
-            icon={findicon(sysprj.meta.iconkey)}
-            showiconpane={true}
-        />
+      {#if mobileUIshown}
+        <MH2 htxt={sysprj.name} icon={findicon(sysprj.meta.iconkey)} />
+      {:else}
+        <H2 htxt={sysprj.name} icon={findicon(sysprj.meta.iconkey)} eol={false} />
+      {/if}
     {/snippet}
 
     {#snippet blocks()}
@@ -145,16 +160,3 @@
     {/snippet}
   {/each}
 {/snippet}
-
-
-<style>
-    .bodyBox {
-        display: flex;
-        /*min-width: 372px;*/
-        padding-bottom: 40px;
-        flex-direction: column;
-        align-items: center;
-        align-self: stretch;
-        /*flex: 1 0 0;*/
-    }
-</style>

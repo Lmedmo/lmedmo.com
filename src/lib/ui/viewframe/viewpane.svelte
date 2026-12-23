@@ -33,11 +33,11 @@
 
     let deskminwidth = AppConfig.desktopminwidth;
     let vfwidth: number = $derived(innerWidth.current ? innerWidth.current : deskminwidth);
+    let mobileUIshown: boolean = $derived(vfwidth < deskminwidth);
 
     let sbtoggle: boolean = $state(false);
     let sbpages: AppPageCfgTemp[] = $derived(sidebarcfg.options);
 
-    let mobileUIshown: boolean = $derived(vfwidth < deskminwidth);
     let desktopUIshown: boolean = $derived(!mobileUIshown);
     let sidebarShown: boolean = $derived(sbtoggle || desktopUIshown);
 </script>

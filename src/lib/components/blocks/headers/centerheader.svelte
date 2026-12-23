@@ -1,0 +1,85 @@
+<!-- v4 centerheader: centered title (Be Vietnam Pro Black) followed by the "lmedmo" pixel-text image.
+     Desktop: 58px title, 250px-wide image. Mobile: 45px title, 205px-wide image. -->
+<script lang="ts">
+    import { AppConfig, AppState, themebodytxt, LMEDMO_PIXELTXT_SVG, LMEDMO_PIXELTXT_M_SVG } from "#lib/config";
+
+    let {
+        hdrtxt,
+        mobile = false
+    }: {
+        hdrtxt: string,
+        mobile?: boolean
+    } = $props();
+
+    let color: string = $derived(themebodytxt(AppState.theme));
+    let imgsrc: string = $derived(mobile ? LMEDMO_PIXELTXT_M_SVG : LMEDMO_PIXELTXT_SVG);
+</script>
+
+
+<div class="centerheader" class:mobile style:max-width="{AppConfig.contentmaxwidth}px">
+    <h1 class="title" style:color>{hdrtxt}</h1>
+    <div class="imgtxtblock">
+        <div class="pixeltxt">
+            <!-- The SVG includes its glow, so it extends past the text box on every side -->
+            <img src={imgsrc} alt="lmedmo" />
+        </div>
+    </div>
+</div>
+
+
+<style>
+    .centerheader {
+        display: flex;
+        box-sizing: border-box;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        align-content: center;
+        align-self: stretch;
+        padding: 80px 10px 20px 10px;
+    }
+    .centerheader.mobile { padding-top: 55px; }
+
+    .title {
+        margin: 0;
+        font-family: "Be-Vietnam-Pro", sans-serif;
+        font-size: 58px;
+        font-weight: 900;
+        font-style: normal;
+        line-height: normal;
+        letter-spacing: -1.74px; /* -3% */
+        font-feature-settings: "case" on, "liga" off;
+        white-space: nowrap;
+    }
+    .mobile .title {
+        font-size: 45px;
+        letter-spacing: -1.35px; /* -3% */
+    }
+
+    .imgtxtblock {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        padding: 10px 15px 15px 15px;
+    }
+    .mobile .imgtxtblock { padding: 8.214px 12.321px 12.321px 12.321px; }
+
+    /* Text box; the image (with glow) overhangs it by 24.95% vertically and 4.8% horizontally */
+    .pixeltxt {
+        position: relative;
+        width: 250px;
+        height: 48.101px;
+    }
+    .mobile .pixeltxt {
+        width: 205.357px;
+        height: 39.512px;
+    }
+    .pixeltxt img {
+        position: absolute;
+        inset: -24.95% -4.8%;
+        display: block;
+        width: 109.6%;
+        height: 149.9%;
+        max-width: none;
+    }
+</style>

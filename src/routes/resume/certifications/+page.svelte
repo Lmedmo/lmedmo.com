@@ -1,16 +1,21 @@
 <script lang="ts">
     import { asset } from '$app/paths';
+    import { innerWidth } from 'svelte/reactivity/window';
     import type { CertificateInfoTemp } from '#lib/data';
     import type { AppPageCfgTemp, AppPageSidebarCfgTemp } from '#lib/config';
     import { CERTS_INFO } from '#lib/data';
     import { Viewpane } from '#lib/ui';
-    import { CERTS_PAGECFG, CERT_TILE, setPage, ABOUT_PAGECFGS, FONTCFG_MULISH, findicon } from '#lib/config';
-    import { Section, PageHeader, Heading, InfoBlock, KVP } from '#lib/components';
+    import { CERTS_PAGECFG, CERT_TILE, setPage, ABOUT_PAGECFGS, FONTCFG_MULISH, findicon, AppConfig } from '#lib/config';
+    import { Section, InfoBlock, KVP, MobileHeader, DesktopHeader, H1, H2, MH1, MH2 } from '#lib/components';
     import type { AssetPath } from '$app/types';
 
     let pagecfg: AppPageCfgTemp = CERTS_PAGECFG;
 
     setPage(pagecfg);
+
+    let deskminwidth = AppConfig.desktopminwidth;
+    let vfwidth: number = $derived(innerWidth.current ? innerWidth.current : deskminwidth);
+    let mobileUIshown: boolean = $derived(vfwidth < deskminwidth);
 
     let tileimgpath = CERT_TILE;
     let accentcolor = pagecfg.colors.main;
@@ -63,13 +68,11 @@
 
 <!--& Canvas Contents -->
 {#snippet header()}
-    <PageHeader hdrtxt={pagecfg.name}
-        pos={"left"}
-        ord={"*:txt"}
-        hasImg={true}
-        imgpath={headericonsrc}
-        imgtype={"icon"}
-    />
+  {#if mobileUIshown}
+    <MobileHeader hdrtxt={pagecfg.name} imgpath={headericonsrc} />
+  {:else}
+    <DesktopHeader hdrtxt={pagecfg.name} imgpath={headericonsrc} />
+  {/if}
 {/snippet}
 
 {#snippet bodycontent()}
@@ -88,7 +91,12 @@
 
 <!--) Section A ------------------------------------------------------------------>
 {#snippet sec_head_a()}
-    <Heading htxt={"Industry Certifications"} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} />
+    {#if mobileUIshown}
+      <MH1 htxt={"Industry Certifications"} />
+    {:else}
+      <H1 htxt={"Industry Certifications"} eol={false} />
+    {/if}
+    <!-- <Heading htxt={"Industry Certifications"} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} /> -->
 {/snippet}
 
 {#snippet sec_content_a()}
@@ -96,10 +104,11 @@
     <InfoBlock blocks={blocks_b} {accentcolor} htxtbox={htxtbox_b} />
 
     {#snippet htxtbox_a()}
-        <Heading htxt={crd_a.name} hlvl={"h2"} {accentcolor} {font} flovs={fc.hii ? fc.hii : fc.reg}
-            icon={findicon(crd_a.meta.iconkey)}
-            showiconpane={true}
-        />
+        {#if mobileUIshown}
+          <MH2 htxt={crd_a.name} icon={findicon(crd_a.meta.iconkey)} />
+        {:else}
+          <H2 htxt={crd_a.name} icon={findicon(crd_a.meta.iconkey)} eol={false} />
+        {/if}
     {/snippet}
 
     {#snippet blocks_a()}
@@ -107,10 +116,11 @@
     {/snippet}
 
     {#snippet htxtbox_b()}
-        <Heading htxt={crd_b.name} hlvl={"h2"} {accentcolor} {font} flovs={fc.hii ? fc.hii : fc.reg}
-            icon={findicon(crd_b.meta.iconkey)}
-            showiconpane={true}
-        />
+        {#if mobileUIshown}
+          <MH2 htxt={crd_b.name} icon={findicon(crd_b.meta.iconkey)} />
+        {:else}
+          <H2 htxt={crd_b.name} icon={findicon(crd_b.meta.iconkey)} eol={false} />
+        {/if}
     {/snippet}
 
     {#snippet blocks_b()}
@@ -121,17 +131,23 @@
 
 <!--) Section B ------------------------------------------------------------------>
 {#snippet sec_head_b()}
-    <Heading htxt={"Educational Certificates"} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} />
+    {#if mobileUIshown}
+      <MH1 htxt={"Educational Certificates"} />
+    {:else}
+      <H1 htxt={"Educational Certificates"} eol={false} />
+    {/if}
+    <!-- <Heading htxt={"Educational Certificates"} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} /> -->
 {/snippet}
 
 {#snippet sec_content_b()}
     <InfoBlock blocks={blocks} {accentcolor} htxtbox={htxtbox} />
 
     {#snippet htxtbox()}
-        <Heading htxt={crd_d.name} hlvl={"h2"} {accentcolor} {font} flovs={fc.hii ? fc.hii : fc.reg}
-            icon={findicon(crd_d.meta.iconkey)}
-            showiconpane={true}
-        />
+        {#if mobileUIshown}
+          <MH2 htxt={crd_d.name} icon={findicon(crd_d.meta.iconkey)} />
+        {:else}
+          <H2 htxt={crd_d.name} icon={findicon(crd_d.meta.iconkey)} eol={false} />
+        {/if}
     {/snippet}
 
     {#snippet blocks()}
@@ -143,17 +159,23 @@
 
 <!--) Section C ------------------------------------------------------------------>
 {#snippet sec_head_c()}
-    <Heading htxt={"Background Checks / Security Clearances"} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} />
+    {#if mobileUIshown}
+      <MH1 htxt={"Background Checks / Security Clearances"} />
+    {:else}
+      <H1 htxt={"Background Checks / Security Clearances"} eol={false} />
+    {/if}
+    <!-- <Heading htxt={"Background Checks / Security Clearances"} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} /> -->
 {/snippet}
 
 {#snippet sec_content_c()}
     <InfoBlock blocks={blocks} {accentcolor} htxtbox={htxtbox} />
 
     {#snippet htxtbox()}
-        <Heading htxt={crd_c.name} hlvl={"h2"} {accentcolor} {font} flovs={fc.hii ? fc.hii : fc.reg}
-            icon={findicon(crd_c.meta.iconkey)}
-            showiconpane={true}
-        />
+        {#if mobileUIshown}
+          <MH2 htxt={crd_c.name} icon={findicon(crd_c.meta.iconkey)} />
+        {:else}
+          <H2 htxt={crd_c.name} icon={findicon(crd_c.meta.iconkey)} eol={false} />
+        {/if}
     {/snippet}
 
     {#snippet blocks()}
@@ -163,14 +185,3 @@
 {/snippet}
 
 
-<style>
-    .bodyBox {
-        display: flex;
-        /*min-width: 372px;*/
-        padding-bottom: 40px;
-        flex-direction: column;
-        align-items: center;
-        align-self: stretch;
-        /*flex: 1 0 0;*/
-    }
-</style>

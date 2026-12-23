@@ -3,6 +3,9 @@ import { asset } from "$app/paths";
 
 //$ Images ------------------------------------------------------- */
 export const LMEDMO_HDR_PIXELTXT: string = asset("imgs/ui/textimg/lmedmo_hdr_pixeltxt.png");
+// v4 center header: vector "lmedmo" pixel text with its glow (desktop and 82% mobile exports)
+export const LMEDMO_PIXELTXT_SVG: string = asset("imgs/ui/textimg/lmedmo-pixeltxt.svg");
+export const LMEDMO_PIXELTXT_M_SVG: string = asset("imgs/ui/textimg/lmedmo-pixeltxt-m.svg");
 
 
 //$ Tile-paths ------------------------------------------------------- */

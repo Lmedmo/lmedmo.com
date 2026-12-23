@@ -1,24 +1,32 @@
 <script lang="ts">
     import { asset } from '$app/paths';
+    import { innerWidth } from 'svelte/reactivity/window';
     import type { AssetPath } from '$app/types';
     import type { MainSkillsetTemp } from '#lib/data';
     import type { AppPageCfgTemp, AppPageSidebarCfgTemp } from '#lib/config';
     import type { PageTabTemp } from '#lib/ui';
     import { SKILLS_INFO } from '#lib/data';
     import { Viewpane, SectionTabs } from '#lib/ui';
-    import { Section, PageHeader, InfoBlock, AsideBlock, TopicTag, Heading, BulletTxt } from '#lib/components';
+    import { Section, InfoBlock, AsideBlock, TopicTag, BulletTxt, MobileHeader, DesktopHeader, H1, H3, MH1, MH3 } from '#lib/components';
     import { 
         SKILLS_PAGECFG, 
         SKILLS_TILE, 
         setPage, 
         findicon, 
         ABOUT_PAGECFGS, 
-        FONTCFG_MULISH
+        FONTCFG_MULISH,
+
+        AppConfig
+
     } from '#lib/config';
 
     let pagecfg: AppPageCfgTemp = SKILLS_PAGECFG;
 
     setPage(pagecfg);
+
+    let deskminwidth = AppConfig.desktopminwidth;
+    let vfwidth: number = $derived(innerWidth.current ? innerWidth.current : deskminwidth);
+    let mobileUIshown: boolean = $derived(vfwidth < deskminwidth);
 
     let tileimgpath = SKILLS_TILE;
     let accentcolor = pagecfg.colors.main;
@@ -61,13 +69,11 @@
 <Viewpane {header} {bodycontent} {pagecfg} {tileimgpath} {sidebarcfg} />
 
 {#snippet header()}
-    <PageHeader hdrtxt={pagecfg.name}
-        pos={"left"}
-        ord={"*:txt"}
-        hasImg={true}
-        imgpath={headericonsrc}
-        imgtype={"icon"}
-    />
+  {#if mobileUIshown}
+    <MobileHeader hdrtxt={pagecfg.name} imgpath={headericonsrc} />
+  {:else}
+    <DesktopHeader hdrtxt={pagecfg.name} imgpath={headericonsrc} />
+  {/if}
 {/snippet}
 
 
@@ -119,9 +125,13 @@
 
 
 
-<!--) Section A (Programming) --------------------------------------------------------------->
 {#snippet sec_head_a()}
-    <Heading htxt={sklset_a.name} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} />
+  {#if mobileUIshown}
+    <MH1 htxt={sklset_a.name} />
+  {:else}
+    <H1 htxt={sklset_a.name} eol={false} />
+  {/if}
+  <!-- <Heading htxt={sklset_a.name} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} /> -->
 {/snippet}
 
 {#snippet sec_content_a()}
@@ -129,10 +139,7 @@
         <InfoBlock {blocks} {accentcolor} {htxtbox} />
 
         {#snippet htxtbox()}
-            <Heading htxt={s.name} hlvl={"h3"} {accentcolor} {font} flovs={fc.hiii ? fc.hiii : fc.reg}
-                icon={findicon(s.meta.iconkey)}
-                showiconpane={true}
-            />
+            <H3 htxt={s.name} icon={findicon(s.meta.iconkey)} eol={false} />
         {/snippet}
 
         {#snippet blocks()}
@@ -153,9 +160,13 @@
 
 
 
-<!--) Section B (Databases) ------------------------------------------------------------------>
 {#snippet sec_head_b()}
-    <Heading htxt={sklset_b.name} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} />
+    {#if mobileUIshown}
+        <MH1 htxt={sklset_b.name} />
+    {:else}
+        <H1 htxt={sklset_b.name} eol={false} />
+    {/if}
+    <!-- <Heading htxt={sklset_b.name} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} /> -->
 {/snippet}
 
 {#snippet sec_content_b()}
@@ -163,10 +174,11 @@
         <InfoBlock {blocks} {accentcolor} {htxtbox} />
 
         {#snippet htxtbox()}
-            <Heading htxt={s.name} hlvl={"h3"} {accentcolor} {font} flovs={fc.hiii ? fc.hiii : fc.reg}
-                icon={findicon(s.meta.iconkey)}
-                showiconpane={true}
-            />
+          {#if mobileUIshown}
+            <MH3 htxt={s.name} icon={findicon(s.meta.iconkey)} />
+          {:else}
+            <H3 htxt={s.name} icon={findicon(s.meta.iconkey)} eol={false} />
+          {/if}
         {/snippet}
 
         {#snippet blocks()}
@@ -186,9 +198,13 @@
 {/snippet}
 
 
-<!--) Section C (SysAdmin) ------------------------------------------------------------------>
 {#snippet sec_head_c()}
-    <Heading htxt={sklset_c.name} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} />
+    {#if mobileUIshown}
+        <MH1 htxt={sklset_c.name} />
+    {:else}
+        <H1 htxt={sklset_c.name} eol={false} />
+    {/if}
+    <!-- <Heading htxt={sklset_c.name} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} /> -->
 {/snippet}
 
 {#snippet sec_content_c()}
@@ -196,10 +212,11 @@
         <InfoBlock {blocks} {accentcolor} {htxtbox} />
 
         {#snippet htxtbox()}
-            <Heading htxt={s.name} hlvl={"h3"} {accentcolor} {font} flovs={fc.hiii ? fc.hiii : fc.reg}
-                icon={findicon(s.meta.iconkey)}
-                showiconpane={true}
-            />
+          {#if mobileUIshown}
+            <MH3 htxt={s.name} icon={findicon(s.meta.iconkey)} />
+          {:else}
+            <H3 htxt={s.name} icon={findicon(s.meta.iconkey)} eol={false} />
+          {/if}
         {/snippet}
 
         {#snippet blocks()}
@@ -219,9 +236,13 @@
 {/snippet}
 
 
-<!--) Section D (Network) ------------------------------------------------------------------>
 {#snippet sec_head_d()}
-    <Heading htxt={sklset_d.name} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} />
+    {#if mobileUIshown}
+        <MH1 htxt={sklset_d.name} />
+    {:else}
+        <H1 htxt={sklset_d.name} eol={false} />
+    {/if}
+    <!-- <Heading htxt={sklset_d.name} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} /> -->
 {/snippet}
 
 {#snippet sec_content_d()}
@@ -229,10 +250,11 @@
         <InfoBlock {blocks} {accentcolor} {htxtbox} />
 
         {#snippet htxtbox()}
-            <Heading htxt={s.name} hlvl={"h3"} {accentcolor} {font} flovs={fc.hiii ? fc.hiii : fc.reg}
-                icon={findicon(s.meta.iconkey)}
-                showiconpane={true}
-            />
+          {#if mobileUIshown}
+            <MH3 htxt={s.name} icon={findicon(s.meta.iconkey)} />
+          {:else}
+            <H3 htxt={s.name} icon={findicon(s.meta.iconkey)} eol={false} />
+          {/if}
         {/snippet}
 
         {#snippet blocks()}
@@ -252,9 +274,13 @@
 {/snippet}
 
 
-<!--) Section E (InfoSec) ------------------------------------------------------------------>
 {#snippet sec_head_e()}
-    <Heading htxt={sklset_e.name} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} />
+    {#if mobileUIshown}
+        <MH1 htxt={sklset_e.name} />
+    {:else}
+        <H1 htxt={sklset_e.name} eol={false} />
+    {/if}
+    <!-- <Heading htxt={sklset_e.name} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} /> -->
 {/snippet}
 
 {#snippet sec_content_e()}
@@ -262,10 +288,11 @@
         <InfoBlock {blocks} {accentcolor} {htxtbox} />
 
         {#snippet htxtbox()}
-            <Heading htxt={s.name} hlvl={"h3"} {accentcolor} {font} flovs={fc.hiii ? fc.hiii : fc.reg}
-                icon={findicon(s.meta.iconkey)}
-                showiconpane={true}
-            />
+          {#if mobileUIshown}
+            <MH3 htxt={s.name} icon={findicon(s.meta.iconkey)} />
+          {:else}
+            <H3 htxt={s.name} icon={findicon(s.meta.iconkey)} eol={false} />
+          {/if}
         {/snippet}
 
         {#snippet blocks()}
@@ -285,9 +312,13 @@
 {/snippet}
 
 
-<!--) Section F (ProjMgmt) ---------------------------------------------------------------->
 {#snippet sec_head_f()}
-    <Heading htxt={sklset_f.name} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} />
+    {#if mobileUIshown}
+        <MH1 htxt={sklset_f.name} />
+    {:else}
+        <H1 htxt={sklset_f.name} eol={false} />
+    {/if}
+    <!-- <Heading htxt={sklset_f.name} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} /> -->
 {/snippet}
 
 {#snippet sec_content_f()}
@@ -295,10 +326,11 @@
         <InfoBlock {blocks} {accentcolor} {htxtbox} />
 
         {#snippet htxtbox()}
-            <Heading htxt={s.name} hlvl={"h3"} {accentcolor} {font} flovs={fc.hiii ? fc.hiii : fc.reg}
-                icon={findicon(s.meta.iconkey)}
-                showiconpane={true}
-            />
+          {#if mobileUIshown}
+            <MH3 htxt={s.name} icon={findicon(s.meta.iconkey)} />
+          {:else}
+            <H3 htxt={s.name} icon={findicon(s.meta.iconkey)} eol={false} />
+          {/if}
         {/snippet}
 
         {#snippet blocks()}
@@ -318,9 +350,13 @@
 {/snippet}
 
 
-<!--) Section G (Design) ------------------------------------------------------------------>
 {#snippet sec_head_g()}
-    <Heading htxt={sklset_g.name} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} />
+    {#if mobileUIshown}
+        <MH1 htxt={sklset_g.name} />
+    {:else}
+        <H1 htxt={sklset_g.name} eol={false} />
+    {/if}
+    <!-- <Heading htxt={sklset_g.name} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} /> -->
 {/snippet}
 
 {#snippet sec_content_g()}
@@ -328,10 +364,11 @@
         <InfoBlock {blocks} {accentcolor} {htxtbox} />
 
         {#snippet htxtbox()}
-            <Heading htxt={s.name} hlvl={"h3"} {accentcolor} {font} flovs={fc.hiii ? fc.hiii : fc.reg}
-                icon={findicon(s.meta.iconkey)}
-                showiconpane={true}
-            />
+          {#if mobileUIshown}
+            <MH3 htxt={s.name} icon={findicon(s.meta.iconkey)} />
+          {:else}
+            <H3 htxt={s.name} icon={findicon(s.meta.iconkey)} eol={false} />
+          {/if}
         {/snippet}
 
         {#snippet blocks()}
@@ -351,9 +388,13 @@
 {/snippet}
 
 
-<!--) Section G (Design) ------------------------------------------------------------------>
 {#snippet sec_head_h()}
-    <Heading htxt={sklset_h.name} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} />
+    {#if mobileUIshown}
+        <MH1 htxt={sklset_h.name} />
+    {:else}
+        <H1 htxt={sklset_h.name} eol={false} />
+    {/if}
+    <!-- <Heading htxt={sklset_h.name} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} /> -->
 {/snippet}
 
 {#snippet sec_content_h()}
@@ -361,10 +402,11 @@
         <InfoBlock {blocks} {accentcolor} {htxtbox} />
 
         {#snippet htxtbox()}
-            <Heading htxt={s.name} hlvl={"h3"} {accentcolor} {font} flovs={fc.hiii ? fc.hiii : fc.reg}
-                icon={findicon(s.meta.iconkey)}
-                showiconpane={true}
-            />
+          {#if mobileUIshown}
+            <MH3 htxt={s.name} icon={findicon(s.meta.iconkey)} />
+          {:else}
+            <H3 htxt={s.name} icon={findicon(s.meta.iconkey)} eol={false} />
+          {/if}
         {/snippet}
 
         {#snippet blocks()}
@@ -383,16 +425,3 @@
     {/each}
 {/snippet}
 
-
-<style>
-    .bodyBox {
-        display: flex;
-        /*min-width: 372px;*/
-        padding-bottom: 80px;
-        flex-direction: column;
-        align-items: center;
-        align-self: stretch;
-        /*justify-content: center;*/
-        /*flex: 1 0 0;*/
-    }
-</style>

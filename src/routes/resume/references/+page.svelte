@@ -1,16 +1,21 @@
 <script lang="ts">
     import { asset } from '$app/paths';
+    import { innerWidth } from 'svelte/reactivity/window';
     import type { ReferenceInfoTemp } from '#lib/data';
     import type { AppPageCfgTemp, AppPageSidebarCfgTemp, TxtStyleDefTemp } from '#lib/config';
     import { REFS_INFO } from '#lib/data';
     import { Viewpane } from '#lib/ui';
-    import { Section, PageHeader, Heading, InfoBlock, KVP, Quote, EmailBtn } from '#lib/components';
-    import { FONTCFG_MULISH, REFS_PAGECFG, REFS_TILE, setPage, ABOUT_PAGECFGS, findicon } from '#lib/config';
+    import { Section, Heading, InfoBlock, KVP, Quote, EmailBtn, MobileHeader, DesktopHeader } from '#lib/components';
+    import { FONTCFG_MULISH, REFS_PAGECFG, REFS_TILE, setPage, ABOUT_PAGECFGS, findicon, AppConfig } from '#lib/config';
     import type { AssetPath } from '$app/types';
 
     let pagecfg: AppPageCfgTemp = REFS_PAGECFG;
 
     setPage(pagecfg);
+
+    let deskminwidth = AppConfig.desktopminwidth;
+    let vfwidth: number = $derived(innerWidth.current ? innerWidth.current : deskminwidth);
+    let mobileUIshown: boolean = $derived(vfwidth < deskminwidth);
 
     let tileimgpath = REFS_TILE;
     let accentcolor = pagecfg.colors.main;
@@ -66,15 +71,13 @@
 
 <!--& Canvas Contents -->
 {#snippet header()}
-    <PageHeader hdrtxt={pagecfg.name}
-        pos={"left"}
-        ord={"*:txt"}
-        hasImg={true}
-        imgpath={headericonsrc}
-        imgtype={"icon"}
-    />
-
+  {#if mobileUIshown}
+    <MobileHeader hdrtxt={pagecfg.name} imgpath={headericonsrc} />
+  {:else}
+    <DesktopHeader hdrtxt={pagecfg.name} imgpath={headericonsrc} />
+  {/if}
 {/snippet}
+
 {#snippet bodycontent()}
     <Section content={sec_content_a} heading={sec_head_a} {accentcolor}
         showblockspan={true}
@@ -161,16 +164,3 @@
         <Quote quotxt={ref_c.quote} color={accentcolor} />
     {/snippet}
 {/snippet}
-
-
-<style>
-    .bodyBox {
-        display: flex;
-        /*min-width: 372px;*/
-        padding-bottom: 40px;
-        flex-direction: column;
-        align-items: center;
-        align-self: stretch;
-        /*flex: 1 0 0;*/
-    }
-</style>

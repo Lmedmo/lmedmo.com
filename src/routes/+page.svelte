@@ -1,14 +1,19 @@
 <script lang="ts">
     import type { AppPageCfgTemp, AppPageSidebarCfgTemp, TextBlockCfgTemp } from '#lib/config';
     import type { BasicInfoTemp, CVDefTemp } from "#lib/data";
+    import { innerWidth } from 'svelte/reactivity/window';
     import { BASIC_INFO, CV_DEF } from '#lib/data';
     import { Viewpane as Viewpane, CanvasNav, IconLinkButton } from '#lib/ui';
-    import { setPage, AppConfig, HOME_PAGECFG, GHOSTLEAF_L_TILE, LMEDMO_HDR_PIXELTXT, DOC_CV_EXT, FONTCFG_MULISH } from '#lib/config';
-    import { Section, CodeEditor, DashLnBxInfoBlock, PageHeader, DashLineBoxHeading, DetailBlock, Txt, IconTxtButton } from '#lib/components';
+    import { setPage, AppConfig, HOME_PAGECFG, GHOSTLEAF_L_TILE, DOC_CV_EXT, FONTCFG_MULISH } from '#lib/config';
+    import { Section, CodeEditor, DashLnBxInfoBlock, CenterHeader, DashLineBoxHeading, DetailBlock, Txt, IconTxtButton } from '#lib/components';
 
     let pagecfg: AppPageCfgTemp = HOME_PAGECFG;
 
     setPage(pagecfg);
+
+    let deskminwidth = AppConfig.desktopminwidth;
+    let vfwidth: number = $derived(innerWidth.current ? innerWidth.current : deskminwidth);
+    let mobileUIshown: boolean = $derived(vfwidth < deskminwidth);
 
     let tileimgpath = GHOSTLEAF_L_TILE;
     let accentcolor = pagecfg.colors.main;
@@ -37,14 +42,7 @@
 <Viewpane {header} {bodycontent} {pagecfg} {tileimgpath} {sidebarcfg} />
 
 {#snippet header()}
-    <PageHeader
-        hdrtxt={"Developed by"}
-        pos={"center"}
-        hasImg={true}
-        ord={"txt:*"}
-        imgpath={LMEDMO_HDR_PIXELTXT}
-        imgtype={"textimg"}
-    />
+    <CenterHeader hdrtxt={"Developed by"} mobile={mobileUIshown} />
 {/snippet}
 
 {#snippet bodycontent()}
@@ -108,13 +106,6 @@
 
 
 <style>
-    .bodyBox {
-        display: flex;
-        padding-bottom: 40px;
-        flex-direction: column;
-        align-items: center;
-        align-self: stretch;
-    }
     .btnbox {
         display: flex;
         padding: 7px;
@@ -123,5 +114,4 @@
         gap: 20px;
         align-self: stretch;
     }
-
 </style>
