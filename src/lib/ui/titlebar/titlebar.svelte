@@ -37,6 +37,13 @@
 </script>
 
 
+<!-- Fill behind the titlebar (desktop only, Figma 2040:9723). It is a sibling rather than the titlebar's own
+     background because the sticky titlebar is an isolated layer, so a blend mode set inside it could not
+     mix with the page behind. -->
+{#if showdesktopstyle}
+    <div class="tbarfill" class:dark={darkmode} aria-hidden="true"></div>
+{/if}
+
 <div class="titlebar" class:dark={darkmode} class:desktop={showdesktopstyle} {style}>
     <div class="pane titleboxpane" class:withtxt={currentPage.id === 0}>
         <img class="icon" src={appiconsrc} alt={appicon.alt} />
@@ -87,6 +94,31 @@
         padding: 9px 9px 7px;
     }
     .titlebar.desktop { padding: 8px 9px; }
+
+    /* Blends the page into the browser UI: solid at the top edge, gone 65% of the way down.
+       Sticks with the titlebar, takes no space (the -64px margin), sits under the titlebar's panes
+       and ignores clicks. 64px = desktop titlebar height (8px + 48px pane + 8px). */
+    .tbarfill {
+        position: sticky;
+        z-index: 9;
+        top: 0;
+        align-self: stretch;
+        height: 64px;
+        margin-bottom: -64px;
+        pointer-events: none;
+        background: linear-gradient(180deg,
+            rgb(235, 235, 235) 0%,
+            rgba(224, 224, 224, 0.80) 25%,
+            rgba(224, 224, 224, 0) 65%);
+        mix-blend-mode: soft-light;
+    }
+    .tbarfill.dark {
+        background: linear-gradient(180deg,
+            rgb(17, 17, 17) 0%,
+            rgba(37, 37, 37, 0.80) 25%,
+            rgba(37, 37, 37, 0) 65%);
+        mix-blend-mode: color-burn;
+    }
 
     /* Shared glass pane (titleboxpane, tbarnavpane, tbarlinkpane). Light = frosted white, dark = grey glass. */
     .pane {

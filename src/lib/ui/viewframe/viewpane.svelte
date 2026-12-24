@@ -20,7 +20,8 @@
 
     // v4 viewpane layers, bottom to top:
     //   .viewpane       -> page gradient (pagecfg.colors.vpaneGrad)
-    //   .contentcanvas  -> page tile pattern (overlay blend, 40%)
+    //   .viewpane::before -> page tile pattern (desktop: plus-lighter 18%, mobile: overlay 40%)
+    //   .contentcanvas  -> holds the header and body
     //   .headerbox      -> top of the theme overlay gradient
     //   .bodybox        -> rest of the theme overlay gradient (seamless with the header's bottom stop)
     // Theme-specific overlay colors live in the CSS (.viewpane.dark).
@@ -77,6 +78,25 @@
         overflow: clip;
         background: var(--vp-grad);
         box-shadow: var(--vp-shadow);
+        isolation: isolate; /* the tile blends with the page gradient only */
+    }
+    /* Layer 2: page tile pattern. Lives on the pane (not .contentcanvas, which is
+       its own stacking context) so the blend mode reaches the gradient beneath it.
+       Desktop: linear dodge (plus-lighter) at 18%; mobile: overlay at 40%. */
+    .viewpane::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        background: var(--vp-tile) 0 0 / 204.8px 204.8px repeat;
+        mix-blend-mode: plus-lighter;
+        opacity: 0.18;
+    }
+    .viewpane.mobile::before {
+        mix-blend-mode: overlay;
+        opacity: 0.4;
     }
     /* Inner white rim, drawn over the content */
     .viewpane::after {
@@ -91,7 +111,6 @@
     .contentcanvas {
         position: relative;
         z-index: 1;
-        isolation: isolate;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -99,18 +118,6 @@
         min-width: 0;
         align-self: stretch;
         border-radius: 28px;
-    }
-    /* Layer 2: page tile pattern */
-    .contentcanvas::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        border-radius: inherit;
-        pointer-events: none;
-        background: var(--vp-tile) 0 0 / 204.8px 204.8px repeat;
-        mix-blend-mode: overlay;
-        opacity: 0.4;
     }
     /* Layer 3: theme overlay, split across header and body */
     .headerbox {

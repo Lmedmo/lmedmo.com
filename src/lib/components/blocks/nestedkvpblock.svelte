@@ -98,6 +98,12 @@
         line-height: normal;
         /* flex-wrap: wrap; */
     }
+    .subarrowcharbox {
+        display: inline-flex;
+        padding-bottom: 2px;
+        justify-content: center;
+        align-items: flex-start;
+    }
     .txtblock {
         display: inline;
         box-sizing: border-box;
@@ -115,18 +121,6 @@
         white-space: normal;
         line-height: normal;
     }
-    .subcharbox {
-        display: inline-flex;
-        padding-top: 2px;
-        justify-content: center;
-        align-items: flex-start;
-    }
-    .subarrowcharbox {
-        display: inline-flex;
-        padding-bottom: 2px;
-        justify-content: center;
-        align-items: flex-start;
-    }
     .subkeytxt {
         display: inline-flex;
         box-sizing: border-box;
@@ -135,6 +129,12 @@
         word-spacing: normal;
         white-space: normal;
         line-height: normal;
+    }
+    .subcharbox {
+        display: inline-flex;
+        padding-top: 2px;
+        justify-content: center;
+        align-items: flex-start;
     }
     .subvaluetxt {
         display: inline;

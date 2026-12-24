@@ -19,9 +19,9 @@ export const GHOSTLEAF_D_TILE: string = asset("tiles/ghostleaf/ghostleaf-D.png")
 
 
 //% Tile-paths > Resume Pages ------------------------------------------------- */
-export const EDUCATION_TILE: string = asset("tiles/icontiles/edu-tile.png");
+export const EDUCATION_TILE: string = asset("tiles/icontiles/education.png");
 export const CERT_TILE: string = asset("tiles/icontiles/certificate.png");
 export const SKILLS_TILE: string = asset("tiles/icontiles/skills.png");
-export const REFS_TILE: string = asset("tiles/icontiles/refs-tile.png");
-export const PROJX_TILE: string = asset("tiles/icontiles/proj-tile.png");
-export const CAREER_TILE: string = asset("tiles/icontiles/career-tile.png");
+export const REFS_TILE: string = asset("tiles/icontiles/references.png");
+export const PROJX_TILE: string = asset("tiles/icontiles/projects.png");
+export const CAREER_TILE: string = asset("tiles/icontiles/career.png");

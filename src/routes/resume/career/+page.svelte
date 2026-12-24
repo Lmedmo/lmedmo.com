@@ -5,7 +5,7 @@
     import type { AppPageCfgTemp, AppPageSidebarCfgTemp } from '#lib/config';
     import { CAREER_INFO } from '#lib/data';
     import { Viewpane } from '#lib/ui';
-    import { Section, DualTierHeading, InfoCard, KVP, NestedKVP, MobileHeader, DesktopHeader } from '#lib/components';
+    import { Section, DualTierHeading, InfoCard, KVP, MobileHeader, DesktopHeader } from '#lib/components';
     import { CAREER_PAGECFG, CAREER_TILE, setPage, ABOUT_PAGECFGS, AppConfig } from '#lib/config';
     import type { AssetPath } from '$app/types';
 
@@ -27,11 +27,6 @@
 
     let headericon = pagecfg.iconset.std;
     let headericonsrc = $derived(asset(`${headericon.pack}/${headericon.key}.svg` as AssetPath));
-
-    // let textcolor = `hsl(from ${{accentcolor} 25) calc(l - 12))`;
-
-
-    
 
     let jobs: JobTemp[] = CAREER_INFO;
 
@@ -88,7 +83,7 @@
         <KVP {accentcolor} keytxt={"Salary:"} valuetxt={job_a.salary} />
         <KVP {accentcolor} keytxt={"Duties:"} valuetxt={""} />
         {#each job_a.duties as duty}
-            <NestedKVP sublvl={1} keytxt={duty.label} valuetxt={duty.description} {accentcolor} />
+            <KVP {accentcolor} keytxt={duty.label} valuetxt={duty.description} bullet={"deltaarrow"} indentlvl={1} sepchar={"-->"} />
         {/each}
     {/snippet}
 {/snippet}
@@ -109,7 +104,7 @@
         <KVP {accentcolor} keytxt={"Salary:"} valuetxt={job_b.salary} />
         <KVP {accentcolor} keytxt={"Duties:"} valuetxt={""} />
         {#each job_b.duties as duty}
-            <NestedKVP sublvl={1} keytxt={duty.label} valuetxt={duty.description} {accentcolor} />
+            <KVP {accentcolor} keytxt={duty.label} valuetxt={duty.description} bullet={"deltaarrow"} indentlvl={1} sepchar={"-->"} />
         {/each}
     {/snippet}
 {/snippet}
@@ -130,7 +125,7 @@
         <KVP {accentcolor} keytxt={"Salary:"} valuetxt={job_c.salary} />
         <KVP {accentcolor} keytxt={"Duties:"} valuetxt={""} />
         {#each job_c.duties as duty}
-            <NestedKVP sublvl={1} keytxt={duty.label} valuetxt={duty.description} {accentcolor} />
+            <KVP {accentcolor} keytxt={duty.label} valuetxt={duty.description} bullet={"deltaarrow"} indentlvl={1} sepchar={"-->"} />
         {/each}
     {/snippet}
 {/snippet}

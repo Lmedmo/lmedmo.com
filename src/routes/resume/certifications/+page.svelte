@@ -5,7 +5,7 @@
     import type { AppPageCfgTemp, AppPageSidebarCfgTemp } from '#lib/config';
     import { CERTS_INFO } from '#lib/data';
     import { Viewpane } from '#lib/ui';
-    import { CERTS_PAGECFG, CERT_TILE, setPage, ABOUT_PAGECFGS, FONTCFG_MULISH, findicon, AppConfig } from '#lib/config';
+    import { CERTS_PAGECFG, CERT_TILE, setPage, ABOUT_PAGECFGS, findicon, AppConfig } from '#lib/config';
     import { Section, InfoCard, KVP, MobileHeader, DesktopHeader, H1, H2, MH1, MH2 } from '#lib/components';
     import type { AssetPath } from '$app/types';
 
@@ -27,30 +27,6 @@
 
     let headericon = pagecfg.iconset.std;
     let headericonsrc = $derived(asset(`${headericon.pack}/${headericon.key}.svg` as AssetPath));
-
-    let font = "Mulish";
-    let fc = FONTCFG_MULISH;
-
-  //~ Layer/Component Background Styles ~//
-    // let framebg = $derived(`
-    //     box-shadow: 6px 6px 20px 0 rgba(77, 77, 77, 0.20) inset, -6px -6px 20px 0 ${pageshadcolor}66 inset;
-    //     background:
-    //         linear-gradient(180deg, rgba(255, 255, 255, 0.00) 80%, #FFF 98%),
-    //         linear-gradient(97deg, ${pagegradDark} 2.36%, ${pagegradLight} 84.47%);
-    // `);
-    // let canvasbg = $derived(`
-    //     background: url(${CERT_TILE}) 0px 0px / 4% auto repeat;
-    //     backdrop-filter: blur(32.5px);
-    // `);
-    // let hdr_bg = $derived(`
-    //     background: linear-gradient(180deg, #ffffff00 0%, #FFF 65%);
-    // `);
-    // let body_bg = $derived(`
-    //     background:
-    //         url(${NODEGRID_TILEPATH}) 0px 0px / 2% auto repeat,
-    //         linear-gradient(180deg, #FFF 0%, #fffffff5 30%, #fffffff5 60%, #FFF 100%);
-    //     background-blend-mode: plus-lighter, normal;
-    // `);
 
     let certs: CertificateInfoTemp[] = CERTS_INFO;
 
@@ -111,7 +87,7 @@
     {/snippet}
 
     {#snippet blocks_a()}
-        <KVP keytxt={"Description"} valuetxt={crd_a.description} {accentcolor} />
+        <KVP keytxt={"Description"} valuetxt={crd_a.description} {accentcolor} bullet={"none"} sepchar={"-->"} />
     {/snippet}
 
     {#snippet htxtbox_b()}
@@ -123,7 +99,7 @@
     {/snippet}
 
     {#snippet blocks_b()}
-        <KVP keytxt={"Description"} valuetxt={crd_b.description} {accentcolor} />
+        <KVP keytxt={"Description"} valuetxt={crd_b.description} {accentcolor} bullet={"none"} sepchar={"-->"} />
     {/snippet}
 {/snippet}
 
@@ -151,7 +127,7 @@
 
     {#snippet blocks()}
 
-        <KVP keytxt={"Description"} valuetxt={crd_d.description} {accentcolor} />
+        <KVP keytxt={"Description"} valuetxt={crd_d.description} {accentcolor} bullet={"none"} sepchar={"-->"} />
     {/snippet}
 {/snippet}
 
@@ -179,7 +155,7 @@
 
     {#snippet blocks()}
 
-        <KVP keytxt={"Description"} valuetxt={crd_c.description} {accentcolor} />
+        <KVP keytxt={"Description"} valuetxt={crd_c.description} {accentcolor} bullet={"none"} sepchar={"-->"} />
     {/snippet}
 {/snippet}
 
