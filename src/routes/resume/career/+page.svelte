@@ -83,7 +83,7 @@
         <KVP {accentcolor} keytxt={"Salary:"} valuetxt={job_a.salary} />
         <KVP {accentcolor} keytxt={"Duties:"} valuetxt={""} />
         {#each job_a.duties as duty}
-            <KVP {accentcolor} keytxt={duty.label} valuetxt={duty.description} bullet={"deltaarrow"} indentlvl={1} sepchar={"-->"} />
+            <KVP {accentcolor} keytxt={duty.label + ":"} valuetxt={duty.description} bullet={"deltaarrow"} indentlvl={1} />
         {/each}
     {/snippet}
 {/snippet}
@@ -104,7 +104,7 @@
         <KVP {accentcolor} keytxt={"Salary:"} valuetxt={job_b.salary} />
         <KVP {accentcolor} keytxt={"Duties:"} valuetxt={""} />
         {#each job_b.duties as duty}
-            <KVP {accentcolor} keytxt={duty.label} valuetxt={duty.description} bullet={"deltaarrow"} indentlvl={1} sepchar={"-->"} />
+            <KVP {accentcolor} keytxt={duty.label + ":"} valuetxt={duty.description} bullet={"deltaarrow"} indentlvl={1} />
         {/each}
     {/snippet}
 {/snippet}
@@ -125,7 +125,7 @@
         <KVP {accentcolor} keytxt={"Salary:"} valuetxt={job_c.salary} />
         <KVP {accentcolor} keytxt={"Duties:"} valuetxt={""} />
         {#each job_c.duties as duty}
-            <KVP {accentcolor} keytxt={duty.label} valuetxt={duty.description} bullet={"deltaarrow"} indentlvl={1} sepchar={"-->"} />
+            <KVP {accentcolor} keytxt={duty.label} valuetxt={duty.description} bullet={"deltaarrow"} indentlvl={1} />
         {/each}
     {/snippet}
 {/snippet}
