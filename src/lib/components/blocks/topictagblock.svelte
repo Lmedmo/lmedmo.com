@@ -20,10 +20,8 @@
         // lvl: "tag",
         color: color,
         fontstyle: "normal",
-        // letspace: -1.44,
         txtalign: "left",
-        shdwstyle: "0.9px 0.7px 2px rgba(32, 32, 32, 0.30)",
-        fxstyle: "font-kerning: none; font-feature-settings: 'ss03' on;",
+        fxstyle: "font-variation-settings: 'MONO' 1; font-kerning: none; font-feature-settings: 'case' on, 'ss03' on;",
     });
 
     let tagstyle = $derived.by(() => {
@@ -56,18 +54,18 @@
 <style>
     .topictag {
         display: flex;
-        padding: 4px;
+        padding: 4px 12px 4px 4px;
         align-items: center;
         gap: 6px;
-        border-radius: 8px;
+        border-radius: 10px;
         corner-shape: squircle;      
         background-blend-mode: hard-light, normal;
         box-shadow: 1px 1px 2px 0 rgba(48, 48, 48, 0.20);
     }
     .txtbox {
         display: flex;
-        max-height: 20px;
-        padding: 1px 10px 0 3px;
         align-items: center;
+        line-height: normal;
+        white-space: nowrap;
     }
 </style>

@@ -100,7 +100,7 @@ export function geticonstyle(opt: AppIconStyleOpt): AppIconStyleTemp {
             xy = 28; br = 0; shd = "0.9px 0.6px 1.5px 0 rgba(48, 48, 48, 0.30)"; break;
         }
         case "tag": {
-            xy = 22; br = 4.19; shd = "0.6px 0.4px 2px 0 rgba(32, 32, 32, 0.20)"; break;
+            xy = 22; br = 4.19; shd = "0.8px 0.8px 1.5px 0 rgba(48, 48, 48, 0.30)"; break;
         }
 		default: {
 			xy = 0; br = 0; shd = ""; break;

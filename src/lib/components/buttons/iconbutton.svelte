@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { ButtonCfgTemp } from '#lib/config';
+    import type { ButtonStyleOpt, ButtonCfgTemp } from '#lib/config';
     import { toBtnStyle, DEFAULT_ICON } from '#lib/config';
     import { Iconblock } from '#lib/components';
 
@@ -11,7 +11,7 @@
         selected = $bindable(false),
         icon = DEFAULT_ICON,
         iconstyle = "btn"
-     }: ButtonCfgTemp = $props();
+     }: ButtonCfgTemp & { btnstyle: ButtonStyleOpt } = $props();
 
     let btntype = $derived(action);
     let link = $derived(href);

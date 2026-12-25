@@ -3,15 +3,15 @@ import type { AppIconTemp } from "#lib/config";
 const UI_ICON_PACK = "icons/ui";
 
 // Download
-export const DOWNLOAD_DOL_ICON: AppIconTemp = {
-    key: "downloadDoL",
-    alt: "downloadDoL-icon",
+export const DOWNLOAD_D_NOFILL_ICON: AppIconTemp = {
+    key: "download-o0F-D",
+    alt: "download-icon",
     color: "#000000",
     pack: UI_ICON_PACK
 }
-export const DOWNLOAD_LOD_ICON: AppIconTemp = {
-    key: "downloadLoD",
-    alt: "downloadLoD-icon",
+export const DOWNLOAD_L_NOFILL_ICON: AppIconTemp = {
+    key: "download-o0F-L",
+    alt: "download-icon",
     color: "#000000",
     pack: UI_ICON_PACK
 }
@@ -296,8 +296,8 @@ export const X_HOVER_ICON: AppIconTemp = {
 
 
 export const UI_ICONS: AppIconTemp[] = [
-    DOWNLOAD_DOL_ICON,
-    DOWNLOAD_LOD_ICON,
+    DOWNLOAD_D_NOFILL_ICON,
+    DOWNLOAD_L_NOFILL_ICON,
     EMAIL_HOVER_ICON,
     EMAIL_DOL_NOFILL_ICON,
     EMAIL_LOD_NOFILL_ICON,

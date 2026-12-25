@@ -1,4 +1,5 @@
 import type { AppIconStyleOpt, AppIconTemp } from "./icons";
+import { DOWNLOAD_D_NOFILL_ICON, DOWNLOAD_L_NOFILL_ICON } from "./icons/ui";
 
 //~ Buttons */
 export type ButtonActionOpt =
@@ -28,7 +29,7 @@ export interface ButtonStyleTemp {
 
 export interface ButtonCfgTemp {
   action: ButtonActionOpt;
-  btnstyle: ButtonStyleOpt;
+//   btnstyle: ButtonStyleOpt;
   href: string; // email_address, asset_filepath, link(external), page(internal), directory(host)
   assetname?: string; // Only used for "download" action
   selected?: boolean; // Only used for "flipto" action
@@ -37,6 +38,43 @@ export interface ButtonCfgTemp {
   maintxt?: string;
   subtxt?: string;
 }
+
+//~ IconTxtBtn */
+export type ButtonOrderOpt = "iconfirst" | "textfirst";
+export type ButtonPosOpt = "left" | "center" | "right";
+
+export interface IconTxtBtnCfgTemp extends Omit<ButtonCfgTemp, "action" | "selected"> {
+  action: Exclude<ButtonActionOpt, "flipto" | "findir">; // Links only
+  order?: ButtonOrderOpt;
+  pos?: ButtonPosOpt;
+  accentcolor?: string; // Page accent; colors the main text, or the whole button on hover
+}
+
+// x/y are the offsets inside the 28px icon box; without a size the image keeps its natural size
+export interface ButtonGlyphTemp {
+  src: string;
+  x: number;
+  y: number;
+  size?: number;
+  filter?: string;
+  blend?: "soft" | "layered"; // How the dark glyph picks up the fill color (see icontxtbtn)
+}
+export interface ButtonGlyphSet {
+  white: ButtonGlyphTemp; // On the dark-mode button
+  dark: ButtonGlyphTemp; // On the light-mode button and on hover
+}
+
+export const DOWNLOAD_BTN_GLYPHS: ButtonGlyphSet = {
+  white: { src: `${DOWNLOAD_L_NOFILL_ICON.pack}/${DOWNLOAD_L_NOFILL_ICON.key}.svg`, x: 0, y: 0, size: 28 },
+  dark: { src: `${DOWNLOAD_D_NOFILL_ICON.pack}/${DOWNLOAD_D_NOFILL_ICON.key}.svg`, x: 0, y: 0, size: 28, blend: "soft" },
+};
+export const ARROW_BTN_GLYPHS: ButtonGlyphSet = {
+  white: {
+    src: "icons/ui/thinarrow-btn-L.svg", x: 5.11, y: 5.11,
+    filter: "drop-shadow(1.5px 1.2px 1.2px rgba(48, 48, 48, 0.20))",
+  },
+  dark: { src: "icons/ui/thinarrow-btn-D.svg", x: 0, y: 0, blend: "layered" }, // Shadow is baked in
+};
 
 export function toBtnStyle(bso: ButtonStyleOpt, hovered: boolean) {
   let s: ButtonStyleTemp;

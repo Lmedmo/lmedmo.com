@@ -6,7 +6,7 @@
     import { CERTS_INFO } from '#lib/data';
     import { Viewpane } from '#lib/ui';
     import { CERTS_PAGECFG, CERT_TILE, setPage, ABOUT_PAGECFGS, findicon, AppConfig } from '#lib/config';
-    import { Section, InfoCard, KVP, MobileHeader, DesktopHeader, H1, H2, MH1, MH2 } from '#lib/components';
+    import { Section, InfoCard, KVP, MobileHeader, DesktopHeader, H1, H2, MH1, MH2, IconTxtBtn } from '#lib/components';
     import type { AssetPath } from '$app/types';
 
     let pagecfg: AppPageCfgTemp = CERTS_PAGECFG;
@@ -88,6 +88,7 @@
 
     {#snippet blocks_a()}
         <KVP keytxt={"Description"} valuetxt={crd_a.description} {accentcolor} bullet={"none"} sepchar={"-->"} />
+        <IconTxtBtn action="download" href={crd_a.attachments[0].filepath} assetname={crd_a.attachments[0].filename} maintxt={"Download Certificate"} subtxt={"(.pdf)"} pos="right" {accentcolor} />
     {/snippet}
 
     {#snippet htxtbox_b()}
@@ -100,6 +101,10 @@
 
     {#snippet blocks_b()}
         <KVP keytxt={"Description"} valuetxt={crd_b.description} {accentcolor} bullet={"none"} sepchar={"-->"} />
+        <div class="btnrow">
+            <IconTxtBtn action="download" href={crd_b.attachments[0].filepath} assetname={crd_b.attachments[0].filename} maintxt={"Download Certificate"} subtxt={"(.png)"} {accentcolor} />
+            <IconTxtBtn action="download" href={crd_b.attachments[1].filepath} assetname={crd_b.attachments[1].filename} maintxt={"Download Report"} subtxt={"(.pdf)"} {accentcolor} />
+        </div>
     {/snippet}
 {/snippet}
 
@@ -160,3 +165,14 @@
 {/snippet}
 
 
+<style>
+    /* Buttons side by side; they wrap onto separate lines when the card is too narrow */
+    .btnrow {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        align-self: stretch;
+        gap: 12px;
+        padding-top: 12px;
+    }
+</style>

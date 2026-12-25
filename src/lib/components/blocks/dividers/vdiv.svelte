@@ -23,13 +23,13 @@
 
     let boxstyle = $derived(`padding: ${toppad}px ${rightpad}px ${botpad}px ${leftpad}px;`);
 
-    // Light: accent tint + faint white, multiplied into the pane. Dark: white + accent tint, both overlay-blended.
+    // Light: accent tint + faint white, multiplied into the pane. Dark: plain white, overlay-blended.
     let fillstyle = $derived.by(() => {
         if (translucent) {
             return "background: #404040A6; background-blend-mode: color-burn;";
         }
         if (AppState.theme === "dark") {
-            return `background: linear-gradient(${color}40, ${color}40), #FFFFFF; mix-blend-mode: overlay;`;
+            return "background: #FFFFFF; mix-blend-mode: overlay;";
         }
         return `background: linear-gradient(0deg, #ffffff26 0%, #ffffff26 100%), ${color}40; background-blend-mode: multiply, multiply; mix-blend-mode: multiply; backdrop-filter: blur(75px);`;
     });

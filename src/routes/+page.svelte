@@ -5,7 +5,7 @@
     import { BASIC_INFO, CV_DEF } from '#lib/data';
     import { Viewpane as Viewpane, CanvasNav, IconLinkButton } from '#lib/ui';
     import { setPage, AppConfig, HOME_PAGECFG, GHOSTLEAF_L_TILE, DOC_CV_EXT, FONTCFG_MULISH, ABOUT_PAGECFGS } from '#lib/config';
-    import { Section, CodeEditor, DashLnBxInfoBlock, CenterHeader, DashLineBoxHeading, DetailBlock, Txt, IconTxtButton } from '#lib/components';
+    import { Section, CodeEditor, DashLnBxInfoBlock, CenterHeader, DashLineBoxHeading, DetailBlock, Txt, IconTxtBtn } from '#lib/components';
 
     let pagecfg: AppPageCfgTemp = HOME_PAGECFG;
     let sidebarcfg: AppPageSidebarCfgTemp = {
@@ -71,14 +71,7 @@
 
     <div class="btnbox">
         <Txt txt={"Or if you prefer..."} txtstylecfg={btnmsg} />
-        <IconTxtButton
-            action={"download"}
-            btnstyle={"normal"}
-            href={DOC_CV_EXT.filepath}
-            assetname={DOC_CV_EXT.filename}
-            maintxt={"Download CV"}
-            subtxt={"(.pdf)"}
-        />
+        <IconTxtBtn action={"download"} href={DOC_CV_EXT.filepath} assetname={DOC_CV_EXT.filename} maintxt={"Download CV"} subtxt={"(.pdf)"} {accentcolor} />
     </div>
 
     {#snippet links()}

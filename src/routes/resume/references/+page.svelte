@@ -5,7 +5,7 @@
     import type { AppPageCfgTemp, AppPageSidebarCfgTemp, TxtStyleDefTemp } from '#lib/config';
     import { REFS_INFO } from '#lib/data';
     import { Viewpane } from '#lib/ui';
-    import { Section, Heading, InfoCard, KVP, Quote, EmailBtn, MobileHeader, DesktopHeader } from '#lib/components';
+    import { Section, Heading, InfoCard, KVP, Quote, EmailBtn, MobileHeader, DesktopHeader, IconTxtBtn } from '#lib/components';
     import { FONTCFG_MULISH, REFS_PAGECFG, REFS_TILE, setPage, ABOUT_PAGECFGS, findicon, AppConfig } from '#lib/config';
     import type { AssetPath } from '$app/types';
 
@@ -30,27 +30,6 @@
 
     let font = "Mulish";
     let flovs: TxtStyleDefTemp = FONTCFG_MULISH.hi ? FONTCFG_MULISH.hi : FONTCFG_MULISH.reg;
-
-  //~ Layer/Component Background Styles ~//
-    // let framebgstyle = $derived(`
-    //     box-shadow: 6px 6px 20px 0 rgba(77, 77, 77, 0.20) inset, -6px -6px 20px 0 ${pageshadcolor}66 inset;
-    //     background:
-    //         linear-gradient(180deg, rgba(255, 255, 255, 0.00) 80%, #FFF 98%),
-    //         linear-gradient(97deg, ${pagegradDark} 2.36%, ${pagegradLight} 84.47%);
-    // `);
-    // let canvasbgstyle = $derived(`
-    //     background: url(${REFS_TILE}) 0px 0px / 4% auto repeat;
-    //     backdrop-filter: blur(32.5px);
-    // `);
-    // let hdr_bg = $derived(`
-    //     background: linear-gradient(180deg, #ffffff00 0%, #FFF 65%);
-    // `);
-    // let body_bg = $derived(`
-    //     background:
-    //         url(${NODEGRID_TILEPATH}) 0px 0px / 2% auto repeat,
-    //         linear-gradient(180deg, #FFF 0%, #fffffff5 30%, #fffffff5 60%, #FFF 100%);
-    //     background-blend-mode: plus-lighter, normal;
-    // `);
 
     let refs: ReferenceInfoTemp[] = REFS_INFO;
 
@@ -111,6 +90,7 @@
         <KVP keytxt={"Occupation: "} valuetxt={ref_a.occupation} {accentcolor} />
         <KVP keytxt={"Recommendation:"} valuetxt={""} {accentcolor} />
         <Quote quotxt={ref_a.quote} color={accentcolor} />
+        <IconTxtBtn action="download" href={ref_a.attachment.filepath} assetname={ref_a.attachment.filename} maintxt={"Download Letter"} subtxt={"(.pdf)"} pos="right" {accentcolor} />
     {/snippet}
 {/snippet}
 
@@ -136,6 +116,7 @@
         <KVP keytxt={"Occupation: "} valuetxt={ref_b.occupation} {accentcolor} />
         <KVP keytxt={"Recommendation:"} valuetxt={""} {accentcolor} />
         <Quote quotxt={ref_b.quote} color={accentcolor} />
+        <IconTxtBtn action="download" href={ref_b.attachment.filepath} assetname={ref_b.attachment.filename} maintxt={"Download Letter"} subtxt={"(.pdf)"} pos="right" {accentcolor} />
     {/snippet}
 {/snippet}
 
@@ -161,5 +142,6 @@
         <KVP keytxt={"Occupation: "} valuetxt={ref_c.occupation} {accentcolor} />
         <KVP keytxt={"Recommendation:"} valuetxt={""} {accentcolor} />
         <Quote quotxt={ref_c.quote} color={accentcolor} />
+        <IconTxtBtn action="download" href={ref_c.attachment.filepath} assetname={ref_c.attachment.filename} maintxt={"Download Letter"} subtxt={"(.pdf)"} pos="right" {accentcolor} />
     {/snippet}
 {/snippet}

@@ -13,8 +13,8 @@ export const APP_TEXT_LEVELS: TextLevelDefTemp[] = [
     { name: "cnav", sz: 19 },
     { name: "tbar", sz: 18 },
     { name: "tab",  sz: 18 },
-    { name: "tag",  sz: 18 },
-    { name: "btn",  sz: 18 },
+    { name: "tag",  sz: 16 },
+    { name: "btn",  sz: 17 },
     { name: "qt",   sz: 18 },
     { name: "bold", sz: 18 },
     { name: "reg",  sz: 18 }
@@ -47,8 +47,8 @@ export const H_IV_SZ: number = 20;
 export const CNAV_SZ: number = 19;
 export const TBAR_SZ: number = 18;
 export const TAB_SZ: number = 18;
-export const TAG_SZ: number = 18;
-export const BTN_SZ: number = 18;
+export const TAG_SZ: number = 16;
+export const BTN_SZ: number = 17;
 export const QT_SZ: number = 18;
 export const BOLD_SZ: number = 18;
 export const REG_SZ: number = 18;
@@ -131,8 +131,8 @@ export const FONTCFG_SONO: AppFontDefinitionTemp = {
     hiii: {  style: "normal", sz: H_III_SZ, wght: 445, letspace: 0 },
     hiv:  {  style: "normal", sz: H_IV_SZ,  wght: 510, letspace: -0.4 },
     cnav: {  style: "normal", sz: CNAV_SZ,  wght: 385, letspace: -1.52 },
-    btn:  {  style: "normal", sz: BTN_SZ,   wght: 410, letspace: 0 },
-    tag:  {  style: "normal", sz: TAG_SZ,   wght: 430, letspace: -1.44 },
+    btn:  {  style: "normal", sz: BTN_SZ,   wght: 400, letspace: 0 },
+    tag:  {  style: "normal", sz: TAG_SZ,   wght: 430, letspace: -1.28 },
     reg:  {  style: "normal", sz: REG_SZ,   wght: 400, letspace: 0 }
 }
 
