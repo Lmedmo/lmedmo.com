@@ -6,7 +6,7 @@ export interface LocationInfo {
   country: string;
 }
 
-export type LinkTypeOption = "GitHub" | "LinkedIn" | "X" | "Website" | "Email" | "Phone" | "Discord";
+export type LinkTypeOption = "GitHub" | "LinkedIn" | "X" | "Website" | "Email" | "Phone" | "Discord" | "Hugging Face";
 
 export interface LinkTemp {
     type: LinkTypeOption;

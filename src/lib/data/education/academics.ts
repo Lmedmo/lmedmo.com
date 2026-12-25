@@ -1,6 +1,7 @@
-import type { SchoolInfoTemp } from "./schools";
-import { SCHOOL_GCTC, SCHOOL_BCHS } from "./schools";
+import type { InfoMetadataTemp, LocationInfo } from "../common";
 
+
+export type EducationLevel = "High School" | "Post-Secondary" | string;
 export type AcademicCredentialOpt = "Diploma" | "Degree" | string;
 
 export interface AcademicCredentialTemp {
@@ -8,7 +9,6 @@ export interface AcademicCredentialTemp {
     description: string;
     date_received: string;
 }
-
 export interface EducationInfoTemp {
     school: SchoolInfoTemp;
     date_enrolled: string;
@@ -19,8 +19,40 @@ export interface EducationInfoTemp {
     major?: string;
     focus?: string | null;
 }
+export interface SchoolInfoTemp {
+    name: string;
+    location: LocationInfo;
+    level: EducationLevel;
+    meta: InfoMetadataTemp;
+}
 
+// Schools
+export const SCHOOL_GCTC: SchoolInfoTemp = {
+    name: "Gateway Community and Technical College",
+    location: { city: "Florence", state: "KY", country: "USA" },
+    level: "Post-Secondary",
+    meta: {
+        iconkey: "kctcs",
+        last_updated: "",
+        hide: false,
+        topickeys: [],
+        links: []
+    }
+};
+export const SCHOOL_BCHS: SchoolInfoTemp = {
+    name: "Boone County High School",
+    location: { city: "Florence", state: "KY", country: "USA" },
+    level: "High School",
+    meta: {
+        iconkey: "bchs",
+        last_updated: "",
+        hide: false,
+        topickeys: [],
+        links: []
+    }
+};
 
+// Education Items
 export const EDU_COLLEGE: EducationInfoTemp = {
     school: SCHOOL_GCTC,
     date_enrolled: "August 2020",
@@ -35,7 +67,6 @@ export const EDU_COLLEGE: EducationInfoTemp = {
     major: "Computer and Information Technology",
     focus: "Computer Programming"
 }
-
 export const EDU_HS: EducationInfoTemp = {
     school: SCHOOL_BCHS,
     date_enrolled: "August 2012",

@@ -19,8 +19,8 @@ export const PROJINFO_LMEDMOSITE: ProjectInfoTemp = {
     name: "lmedmo.com",
     type: "Personal",
     category: "site",
-    full_description: "lmedmo.com is a simple, but incredibly flexible, modern web application, 100% designed and developed by myself. The site was deliberately built without using any sort of 'website builder' tools (ex. Wix, Squarespace, WordPress), without using a pre-built UI component library (ex. Bootstrap, Tailwind), and without using any AI generated code. One of the core reasons I have for wanting a personal webpage to begin with, is the opportunity that it provides to demonstrate, with a real-world example, my knowledge and skillset with regard to web development and the many sub-disciplines and topics that are invoked when developing a web application for the modern web. In other words, I figured a great way to show that I can build a website, would be to do exactly that, but do it as close to “from scratch” as possible, because after all, it is only by minimizing abstraction that one can truly begin to understand how something actually works. This means starting with the building blocks of what essentially all websites are at their core; some HTML, CSS, and JavaScript (or TypeScript) hosted from an HTTP server most likely running on some distribution of Linux, and building from there. By maintaining a philosophy that having fewer 'moving parts' in a system is ideal for increasing it's predictability, performance, and reliability, this project incorporates technologies only if they are well understood and offer an additional demonstrative opportunity. Those chosen have been done so by considering various factors, the most influential of those being flexibility, security, and simplicity, and by comparing them to alternative technologies that fulfill the same purpose. The result is a simple, cutting edge stack, that will scale as the site grows over time, and can be adapted for future projects and use cases.",
-    short_description: "lmedmo.com is a simple, but incredibly flexible, modern web application, 100% designed and developed by myself. The site was deliberately built without using any sort of 'website builder' tools (ex. Wix, Squarespace, WordPress), without using a pre-built UI component library (ex. Bootstrap, Tailwind), and without using any AI generated code, in order to demonstrate, with a real-world example, my knowledge and skillset with regard to web development and the many sub-disciplines and topics that are invoked when developing a web application for the modern web. This website includes all of the information found in my resume organized into the pages of a web application, plus many examples of my work and resources related to my projects, skills, education, references, and credentials that you do not get with a PDF or paper resume.",
+    full_description: "A flexible, modern web application, 100% designed and developed by hand. The site was deliberately built without using AI generated code, website builder tools (ex. Wix, Squarespace, WordPress), and without using pre-built UI component libraries (ex. Bootstrap, Tailwind). This was to demonstrate, with a real-world example, my knowledge and skillset related to web development. This website includes all of the information found in my resume, plus many resources and work examples that cannot be included in a PDF or traditional resume.",
+    short_description: "",
     meta: { 
         iconkey: "lmedmoDev", 
         last_updated: "", 
@@ -35,7 +35,7 @@ export const PROJINFO_FINANCEAPP: ProjectInfoTemp = {
     name: "Finance App",
     type: "Personal",
     category: "app",
-    full_description: "A cross-platform Desktop and Mobile app which can calculate budget category spending totals, allow a user to create custom budget plans, allow a user to add transactions easily and on the fly, give the user the ability to view, edit, and perform calculations on their account statement(s), and much more.",
+    full_description: "A cross-platform Desktop and Mobile app which can calculate budget category spending totals; allow a user to create custom budget plans; add new transactions on the fly; view, edit, and perform calculations on their account statement(s), and much more.",
     short_description: "",
     meta: { 
         iconkey: "dollar", 
@@ -65,7 +65,7 @@ export const PROJINFO_XAMPSITE: ProjectInfoTemp = {
     name: "XAMP Site",
     type: "Academic",
     category: "site",
-    full_description: "A simple PHP web app with a MySQL backend datastore, running locally on Apache HTTP Server. This was the final project of my Data Driven Webpages course that I completed as part of my Computer Programming degree in college. The application page hierarchy and interface was provided with the instructions for the project; thus this is mostly a basic demonstration of how to implement Models, Views, and Controllers in PHP. My plan is to eventually experiment with a more advanced example using the same core technologies, but built from the ground up with a custom frontend and the addition of more advanced features (i.e. Implement with Docker, include a frontend JavaScript framework, etc.).",
+    full_description: "A Data Driven web app built with PHP, MySQL, & Apache HTTP Server. Completed as the final project of my CIT 253 course in college. The application is a basic demonstration of how to implement Models, Views, and Controllers in PHP.",
     short_description: "",
     meta: { 
         iconkey: "xampL", 
@@ -80,7 +80,7 @@ export const PROJINFO_CFGMGRLAB: ProjectInfoTemp = {
     name: "Configuration Management Lab",
     type: "Professional",
     category: "lab",
-    full_description: "This lab walks you through the process of setting up MECM within a Hyper-V virtual machine environment. Additionally, this guide demonstrates essential functions of MECM including creating a Windows 10 images, deploying images, creating software collections and deploying packages.",
+    full_description: "Demonstrates the process of setting up MECM within a Hyper-V virtual machine environment, in addition to the essential functions of MECM including creating and deploying Windows 11 system images within a Active Directory Domain, creating software collections and deploying packages.",
     short_description: "",
     meta: { 
         iconkey: "mecmL", 
