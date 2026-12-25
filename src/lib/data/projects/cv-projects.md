@@ -2,7 +2,7 @@
 ---
 ## Software
 ### Personal Website
-- **Description:** A flexible, modern web application, 100% designed and developed by hand. The site was deliberately built without using AI generated code, website builder tools (ex. Wix, Squarespace, WordPress), and without using pre-built UI component libraries (ex. Bootstrap, Tailwind). This was to demonstrate, with a real-world example, my knowledge and skillset related to web development. This website includes all of the information found in my resume, plus many resources and work examples that cannot be included in a PDF or traditional resume.
+- **Description:** A flexible, modern web application, 100% designed and developed by hand. The site was initially built without using AI generated code, website builder tools (ex. Wix, Squarespace, WordPress), and without using pre-built UI component libraries (ex. Bootstrap, Tailwind). This was to demonstrate, with a real-world example, my knowledge and skillset related to web development. Since deployment, I have begun leveraging AI engineering concepts to accelerate development and enhancements. This website includes all of the information found in my resume, plus many resources and work examples that cannot be included in a PDF or traditional resume.
 - **GitHub:** [https://github.com/Lmedmo/lmedmo.com](https://github.com/Lmedmo/lmedmo.com)
 - **URL:** [https://lmedmo.com/](https://lmedmo.com/)
 - **Technologies Used:**
