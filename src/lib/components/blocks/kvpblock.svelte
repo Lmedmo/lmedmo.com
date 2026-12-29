@@ -95,6 +95,7 @@
     .kvp {
         display: flex;
         box-sizing: border-box;
+        padding-top: 4px; /* breathing room above each KVP; left/right padding is set inline by indent level */
         align-items: flex-start;
         /* padding-left: 10px; */
         align-self: stretch;

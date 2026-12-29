@@ -65,7 +65,7 @@
         /* background-color: springgreen; */
         display: flex;
         flex-direction: column;
-        padding-top: 5px;
+        padding-top: 7px; /* 2px below the text's top (5px), as in KVP: centers the 20px arrow on the first line */
         align-items: flex-start;
         align-self: stretch;
         /* flex: 1 0 0; */

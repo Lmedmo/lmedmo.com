@@ -42,7 +42,7 @@ export const PROJINFO_FINANCEAPP: ProjectInfoTemp = {
         iconkey: "dollar", 
         last_updated: "", 
         hide: false, 
-        topickeys: [ "tauri", "rust", "svelte", "typescript", "sqliteL" ],
+        topickeys: [ "tauri", "rust", "svelte", "typescript", "sqlite" ],
         links: []
     }
 }
@@ -84,7 +84,7 @@ export const PROJINFO_CFGMGRLAB: ProjectInfoTemp = {
         iconkey: "mecmL", 
         last_updated: "", 
         hide: false,            
-        topickeys: [ "mssqlL", "hyperv", "windows", "mecm" ],
+        topickeys: [ "mssql", "hyperv", "windows", "mecm" ],
         links: []
     }
 }
