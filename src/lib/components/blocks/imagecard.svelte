@@ -91,6 +91,8 @@
         justify-content: center;
         align-items: center;
         align-self: stretch;
+        /* Narrowest a card gets in a row: past this the row wraps (on phones) instead of shrinking */
+        min-width: 240px;
     }
 
     /* Shared rounded frame (card and preview) */

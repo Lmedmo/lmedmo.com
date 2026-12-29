@@ -1,8 +1,10 @@
-<!-- v4 dual-tier heading: 80px icon + main line (Mulish Bold 38px parts split by an accent divider) + sub line (Mulish Bold 28px) -->
+<!-- v4 dual-tier heading: 80px icon + main line (Mulish Bold 38px parts split by an accent divider) + sub line (Mulish Bold 28px).
+     Mobile: 62px icon + 30px main line + 24px sub line, top-aligned with the icon. -->
 <script lang="ts">
     import { asset } from "$app/paths";
     import type { AssetPath } from "$app/types";
     import { AppConfig, AppState, themebodytxt, findicon } from "#lib/config";
+    import { innerWidth } from "svelte/reactivity/window";
 
     // Icon: pass a path (imgpath) or an icon key from the icon config (iconkey)
     let {
@@ -19,6 +21,7 @@
         iconkey?: string
     } = $props();
 
+    let mobile = $derived((innerWidth.current ?? AppConfig.desktopminwidth) < AppConfig.desktopminwidth);
     let color: string = $derived(themebodytxt(AppState.theme));
     let iconsrc: string = $derived.by(() => {
         if (imgpath) return imgpath;
@@ -29,7 +32,7 @@
 </script>
 
 
-<div class="heading" style:max-width="{AppConfig.contentmaxwidth}px" style:color>
+<div class="heading" class:mobile style:max-width="{AppConfig.contentmaxwidth}px" style:color>
   {#if iconsrc}
     <img class="icon" src={iconsrc} alt="" />
   {/if}
@@ -85,7 +88,7 @@
         align-items: center;
         align-content: center;
         align-self: stretch;
-        gap: 12px;
+        gap: 0 12px; /* no extra row gap when the titles wrap */
         margin-bottom: -3px;
     }
     .maintxt, .subtxt {
@@ -120,5 +123,38 @@
         box-shadow:
             1px 1px 4px 0 rgba(32, 32, 32, 0.20),
             inset -0.5px -0.5px 1px 0 rgba(32, 32, 32, 0.20);
+    }
+
+    /* Mobile sizes (Figma mobile variant) */
+    .heading.mobile {
+        align-items: flex-start; /* icon and text box share a top edge */
+        align-content: flex-start;
+        gap: 14px;
+        padding-top: 30px;
+    }
+    .mobile .icon {
+        width: 62px;
+        height: 62px;
+        filter: drop-shadow(4.441px 4.441px 8.327px rgba(0, 0, 0, 0.15));
+    }
+    .mobile .htxtbox {
+        min-height: 0;
+    }
+    .mobile .mainrow {
+        margin-bottom: -4px;
+    }
+    .mobile .maintxt {
+        font-size: 30px;
+        font-weight: 730;
+        letter-spacing: -0.6px; /* -2% */
+    }
+    .mobile .subtxt {
+        font-size: 24px;
+        font-weight: 720;
+        letter-spacing: -0.72px; /* -3% */
+    }
+    .mobile .divider {
+        height: 38px;
+        padding: 0;
     }
 </style>

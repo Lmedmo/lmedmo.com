@@ -149,16 +149,17 @@
 
 <style>
     /* Screenshots side by side, spanning the description's width. Each card grows by its
-       image's aspect ratio (--imgratio from ImageCard), so all images share one height. */
+       image's aspect ratio (--imgratio from ImageCard), so all images share one height.
+       Cards stop shrinking at ImageCard's min-width, and the row wraps instead (phones). */
     .imagerow {
         display: flex;
+        flex-wrap: wrap;
         align-items: flex-start;
         align-self: stretch;
-        gap: 20px;
-        padding-left: 8px; /* lines the leftmost card's border up with the text and the AsideBlock pane */
+        gap: 0 20px; /* row gap (when cards wrap on phones; the cards' own 4px padding still spaces them), column gap */
+        padding: 6px 0 0 8px; /* lines the leftmost card's border up with the text and the AsideBlock pane */
     }
     .imagerow > :global(.imagecard) {
         flex: var(--imgratio, 1) 1 0;
-        min-width: 0;
     }
 </style>

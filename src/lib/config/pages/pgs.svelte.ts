@@ -26,6 +26,9 @@ export interface AppPageColorSet {
     main: string;
     btnGrad: string;
     vpaneGrad: string;
+    // Optional viewpane tile overrides (a CSS blend mode and opacity), for gradients the default
+    // tile blend can't lift, such as the near-white yellow on the Career page
+    vpaneTile?: { blend?: string; opacity?: number; mblend?: string; mopacity?: number };
 }
 export interface AppPageSidebarCfgTemp {
     display: SidebarDisplayOpt;

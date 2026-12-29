@@ -65,7 +65,8 @@ const SKILLS_COLORSET: AppPageColorSet = {
 const CAREER_COLORSET: AppPageColorSet = {
     main: "#FFE733",
     btnGrad: BTN_GRADIENT_Y,
-    vpaneGrad: VPANE_GRADIENT_Y
+    vpaneGrad: VPANE_GRADIENT_Y,
+    vpaneTile: { blend: "normal", opacity: 0.5, mblend: "normal", mopacity: 0.55 }
 }
 const EDU_COLORSET: AppPageColorSet = {
     main: "#0080FF",

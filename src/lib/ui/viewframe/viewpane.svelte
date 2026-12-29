@@ -26,7 +26,14 @@
     //   .bodybox        -> rest of the theme overlay gradient (seamless with the header's bottom stop)
     // Theme-specific overlay colors live in the CSS (.viewpane.dark).
     // The sidebar and mobile action bar float over the pane from +layout.svelte.
-    let panestyle = $derived(`--vp-grad: ${pagecfg.colors.vpaneGrad}; --vp-tile: url(${tileimgpath});`);
+    let tilefx = $derived(pagecfg.colors.vpaneTile);
+    let panestyle = $derived(
+        `--vp-grad: ${pagecfg.colors.vpaneGrad}; --vp-tile: url(${tileimgpath});` +
+        (tilefx?.blend ? ` --vp-tile-blend: ${tilefx.blend};` : "") +
+        (tilefx?.opacity !== undefined ? ` --vp-tile-op: ${tilefx.opacity};` : "") +
+        (tilefx?.mblend ? ` --vp-tile-mblend: ${tilefx.mblend};` : "") +
+        (tilefx?.mopacity !== undefined ? ` --vp-tile-mop: ${tilefx.mopacity};` : "")
+    );
 
     let deskminwidth = AppConfig.desktopminwidth;
     let vfwidth: number = $derived(innerWidth.current ? innerWidth.current : deskminwidth);
@@ -83,7 +90,8 @@
     }
     /* Layer 2: page tile pattern. Lives on the pane (not .contentcanvas, which is
        its own stacking context) so the blend mode reaches the gradient beneath it.
-       Desktop: linear dodge (plus-lighter) at 18%; mobile: overlay at 40%. */
+       Desktop: linear dodge (plus-lighter) at 18%; mobile: overlay at 40%. A page's colorset can
+       override both (vpaneTile), e.g. Career, whose bright yellow those blends can't lighten. */
     .viewpane::before {
         content: "";
         position: absolute;
@@ -92,12 +100,12 @@
         border-radius: inherit;
         pointer-events: none;
         background: var(--vp-tile) 0 0 / 204.8px 204.8px repeat;
-        mix-blend-mode: plus-lighter;
-        opacity: 0.18;
+        mix-blend-mode: var(--vp-tile-blend, plus-lighter);
+        opacity: var(--vp-tile-op, 0.18);
     }
     .viewpane.mobile::before {
-        mix-blend-mode: overlay;
-        opacity: 0.4;
+        mix-blend-mode: var(--vp-tile-mblend, overlay);
+        opacity: var(--vp-tile-mop, 0.4);
     }
     /* Inner white rim, drawn over the content */
     .viewpane::after {
