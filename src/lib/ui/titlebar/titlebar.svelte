@@ -40,6 +40,7 @@
 <!-- Fill behind the titlebar (desktop and mobile, Figma 2040:9723). It is a sibling rather than the titlebar's
      own background because the sticky titlebar is an isolated layer, so a blend mode set inside it could not
      mix with the page behind. -->
+<div class="tbarblur" aria-hidden="true"></div>
 <div class="tbarfill" class:dark={darkmode} aria-hidden="true"></div>
 
 <div class="titlebar" class:dark={darkmode} class:desktop={showdesktopstyle} {style}>
@@ -111,12 +112,33 @@
             rgba(224, 224, 224, 0) 65%);
         mix-blend-mode: soft-light;
     }
+    /* Dark: a plain (normal-blend) fade to near-black. Not color-burn: WebKit (Safari and every
+       iOS browser) burns any partly transparent pixel to solid black, which turned the fade into
+       a hard-edged black bar at the top of the page. */
     .tbarfill.dark {
         background: linear-gradient(180deg,
-            rgb(17, 17, 17) 0%,
-            rgba(37, 37, 37, 0.80) 25%,
-            rgba(37, 37, 37, 0) 65%);
-        mix-blend-mode: color-burn;
+            rgba(12, 12, 12, 0.92) 0%,
+            rgba(12, 12, 12, 0.70) 25%,
+            rgba(12, 12, 12, 0.30) 45%,
+            rgba(12, 12, 12, 0) 65%);
+        mix-blend-mode: normal;
+    }
+
+    /* Progressive blur under the titlebar: content scrolling up is blurred most at the top edge and
+       less further down, then not at all. A sibling of .tbarfill (not its ::before) so the blur
+       isn't caught up in the fill's blend mode. -webkit- prefixes for older iOS/Safari. */
+    .tbarblur {
+        position: sticky;
+        z-index: 8;
+        top: 0;
+        align-self: stretch;
+        height: 64px;
+        margin-bottom: -64px;
+        pointer-events: none;
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+        -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 35%, transparent 100%);
+        mask-image: linear-gradient(180deg, #000 0%, #000 35%, transparent 100%);
     }
 
     /* Shared glass pane (titleboxpane, tbarnavpane, tbarlinkpane). Light = frosted white, dark = grey glass. */
