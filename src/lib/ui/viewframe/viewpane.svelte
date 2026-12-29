@@ -59,9 +59,10 @@
         --vp-hdr-top: rgba(48, 48, 48, 0.10);
         --vp-base: rgb(32, 32, 32);
         --vp-body: linear-gradient(180deg, var(--vp-base) 0%, var(--vp-base) 10%, rgba(32, 32, 32, 0.90) 60%, rgba(16, 16, 16, 0.98) 95%, #000 100%);
+        --vp-shadow: 1px 2px 8px 2px rgba(0, 0, 0, 0.40); /* a true shadow; the grey one read as a halo on the dark page */
     }
     .viewpane.mobile {
-        --vp-shadow: 1px 1px 10px 2px rgba(255, 255, 255, 0.30);
+        --vp-shadow: none; /* no glow behind the pane on mobile */
         --vp-rim: inset 1px -1px 2px 0 rgba(255, 255, 255, 0.50), inset -2px 2px 3px 0 rgba(255, 255, 255, 0.45);
     }
 

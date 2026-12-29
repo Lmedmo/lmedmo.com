@@ -3,14 +3,20 @@
     import { Txt } from "#lib/components";
     import { asset } from "$app/paths";
     import { BoxSelectNode } from "#lib/components";
-    import { AppState, FONTCFG_MULISH, FONTCFG_SONO } from "#lib/config";
+    import { AppConfig, AppState, FONTCFG_MULISH, FONTCFG_SONO } from "#lib/config";
+    import { innerWidth } from "svelte/reactivity/window";
     // import Node from "./boxselectnode.svelte";
 
     let { htxt, nodecolor }: { htxt: string, nodecolor: string } = $props();
 
+    let mobile = $derived((innerWidth.current ?? AppConfig.desktopminwidth) < AppConfig.desktopminwidth);
+
+    // Mobile heading size (Figma "mH1--38p"): 38px, weight 490, -6% tracking
+    const MOBILE_HI = { style: "normal", sz: 38, wght: 490, letspace: 38 * -0.06 };
+
     // Heading text: dark grey in light mode, white in dark mode
     let txtstyle: TextBlockCfgTemp = $derived({
-        fontlvloptvals: FONTCFG_SONO.hi,
+        fontlvloptvals: mobile ? MOBILE_HI : FONTCFG_SONO.hi,
         fontfam: FONTCFG_SONO.fontfamily,
         // fontfam: "Sono",
         // lvl: "h1",
@@ -48,7 +54,7 @@
             <div class="flxdash-vert-filler" style={vert_style}></div>
         </div>
       <!--% Text -->
-        <div class="content">
+        <div class="content" class:mobile>
              <Txt txt={htxt} txtstylecfg={txtstyle} />
         </div>
 
@@ -91,7 +97,10 @@
         justify-content: center;
         align-items: center;
     }
-    
+    .content.mobile {
+        padding: 4px 8px;
+    }
+
     /* Horizontal-Line */
     .lr-node-ln {
         display: flex;

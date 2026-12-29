@@ -154,7 +154,8 @@
         display: flex;
         align-items: flex-start;
         align-self: stretch;
-        gap: 12px;
+        gap: 20px;
+        padding-left: 8px; /* lines the leftmost card's border up with the text and the AsideBlock pane */
     }
     .imagerow > :global(.imagecard) {
         flex: var(--imgratio, 1) 1 0;

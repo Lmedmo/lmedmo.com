@@ -33,7 +33,7 @@
         fontstyle: "normal",
         txtalign: "left",
         shdwstyle: "2px 1px 2px rgba(0, 0, 0, 0.22)",
-        fxstyle: "font-feature-settings: 'case' on, 'liga' off;"
+        fxstyle: "font-feature-settings: 'case' on, 'liga' off; white-space: nowrap;" // keep the message on one line
     });
 
     let resumepgs: AppPageCfgTemp[] = AppConfig.pages.filter(p => p.parent === 1);
@@ -69,7 +69,7 @@
 {#snippet sec_content_ii()}
     <CanvasNav iconnavbuttons={links} {accentcolor} />
 
-    <div class="btnbox">
+    <div class="btnbox" class:mobile={mobileUIshown}>
         <Txt txt={"Or if you prefer..."} txtstylecfg={btnmsg} />
         <IconTxtBtn action={"download"} href={DOC_CV_EXT.filepath} assetname={DOC_CV_EXT.filename} maintxt={"Download CV"} subtxt={"(.pdf)"} {accentcolor} />
     </div>
@@ -107,5 +107,8 @@
         align-items: center;
         gap: 20px;
         align-self: stretch;
+    }
+    .btnbox.mobile {
+        gap: 12px;
     }
 </style>

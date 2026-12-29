@@ -100,7 +100,7 @@
         box-sizing: border-box;
         width: 100%;
         border: 2px solid #FFFFFF;
-        border-radius: 16px;
+        border-radius: 28px;
         corner-shape: squircle;
         overflow: clip;
         background: rgba(255, 255, 255, 0.60);
@@ -127,7 +127,7 @@
         display: block;
         width: 100%;
         height: auto;
-        border-radius: 14px; /* frame radius minus the 2px rim */
+        border-radius: 26px; /* frame radius minus the 2px rim */
         corner-shape: squircle;
     }
     .imageframe.dark .image {

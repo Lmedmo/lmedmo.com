@@ -29,7 +29,7 @@
         display: inline;
         box-sizing: border-box;
         font-family: Monosten;
-        font-size: 18px;
+        font-size: 16px; /* matches the editor text (regular size - 2) */
         font-style: normal;
         font-weight: 400;
         text-shadow: 1px 1px 3px rgba(32, 32, 32, 0.20);

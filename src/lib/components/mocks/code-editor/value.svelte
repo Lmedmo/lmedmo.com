@@ -9,7 +9,7 @@
     let txtstyle = $derived.by(() => {
         let color: string = (indentLvl === 1) ? "#99CC00" : (indentLvl === 2) ? "#FF8700" : "#CACACA";
         let cfg: TextBlockCfgTemp = {
-            fontlvloptvals: FONTCFG_RED_HAT_MONO.reg,
+            fontlvloptvals: { ...FONTCFG_RED_HAT_MONO.reg, sz: FONTCFG_RED_HAT_MONO.reg.sz - 2 }, // editor text runs 2px under the regular size
             fontfam: FONTCFG_RED_HAT_MONO.fontfamily,
             color: color,
             fontstyle: "normal",

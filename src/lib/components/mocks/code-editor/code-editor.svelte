@@ -7,6 +7,7 @@
     import FiletabBar from './filetab-bar.svelte';
     import Pathbar from './pathbar.svelte';
     import Value from './value.svelte';
+    import { innerWidth } from 'svelte/reactivity/window';
 
     let { info }: { info: BasicInfoTemp } = $props();
 
@@ -17,11 +18,14 @@
     let github: string = $derived(info.meta.links.find(l => l.type === "GitHub")?.displayname || "");
     let bg: string = $derived(info.background);
 
-    let style = $derived(`max-width: ${AppConfig.contentmaxwidth}px;`);
+    // --edsz: the editor text size (regular - 2), shared by the line numbers and the code lines so both
+    // columns use the same size and 24px line box, and each line of code sits level with its number.
+    let style = $derived(`max-width: ${AppConfig.contentmaxwidth}px; --edsz: ${FONTCFG_RED_HAT_MONO.reg.sz - 2}px;`);
+    let mobile: boolean = $derived((innerWidth.current ?? AppConfig.desktopminwidth) < AppConfig.desktopminwidth);
 
     let lnumtxtstyle: string = $derived.by(() => {
         let cfg: TextBlockCfgTemp = {
-            fontlvloptvals: FONTCFG_RED_HAT_MONO.reg,
+            fontlvloptvals: { ...FONTCFG_RED_HAT_MONO.reg, sz: FONTCFG_RED_HAT_MONO.reg.sz - 2 }, // editor text runs 2px under the regular size
             fontfam: FONTCFG_RED_HAT_MONO.fontfamily,
             // fontfam: "Red-Hat-Mono",
             // lvl: "reg",
@@ -43,7 +47,7 @@
 </script>
 
 
-<div class="code-editor" class:dark={AppState.theme === "dark"} {style}>
+<div class="code-editor" class:dark={AppState.theme === "dark"} class:mobile {style}>
     <div class="editorwindow">
         <FiletabBar />
 
@@ -134,16 +138,25 @@
 <style>
     .code-editor {
         display: flex;
-        padding: 20px 15px 0 15px;
+        box-sizing: border-box;
+        min-width: 0;
+        padding: 20px 13px 0 13px;
         justify-content: center;
         align-items: flex-start;
         align-self: stretch;
+    }
+    /* Mobile: the whole editor fits the viewpane with ~7px each side. The centered Section already insets
+       its contents 13px, so drop the side padding and reach 6px back out into that inset. */
+    .code-editor.mobile {
+        padding: 20px 0 0 0;
+        margin: 0 -6px;
     }
     .editorwindow {
         display: flex;
         flex-direction: column;
         align-items: flex-start;
         flex: 1 0 0;
+        min-width: 0; /* let the window shrink to the viewpane instead of growing to its longest line */
         border-radius: 25px 25px 0 0;
         background: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.00) 100%);
         box-shadow:
@@ -154,12 +167,16 @@
         backdrop-filter: blur(17.5px);
     }
     .body {
+        position: relative; /* anchors .editor-pane, so it ends at the window's edge on every screen size */
         display: flex;
         flex-direction: column;
         align-items: flex-start;
         align-self: stretch;
         border-top: 1px solid #5C0;
-        background: linear-gradient(180deg, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0.01) 100%);
+        /* Path bar + line-number gutter: a quieter step of the tab bar's glass (sheen over a faint green wash) */
+        background:
+            linear-gradient(180deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.12) 40%, rgba(255, 255, 255, 0.05) 100%),
+            linear-gradient(140deg, rgba(85, 204, 0, 0.06) 10%, rgba(85, 204, 0, 0.03) 60%, rgba(85, 204, 0, 0.05) 95%);
         backdrop-filter: blur(10px);
     }
     .editor {
@@ -199,23 +216,42 @@
         border-left-color: rgba(255, 255, 255, 0.12);
         background: rgba(24, 24, 24, 0.88);
     }
+    /* Dark: the window's white frosting and rims dimmed, so it reads as smoked glass instead of grey */
+    .dark .editorwindow {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.00) 100%);
+        box-shadow:
+            2px 2px 5px 0 rgba(255, 255, 255, 0.12) inset,
+            -2px 1px 5px 0 rgba(255, 255, 255, 0.14) inset,
+            -10px -5px 20px 0 rgba(186, 255, 137, 0.04);
+    }
     .dark .body {
-        background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.10) 100%);
+        /* Dark: a lighter smoke than the tab bar, with the same faint tint and sheen */
+        background:
+            linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 45%, rgba(255, 255, 255, 0.00) 100%),
+            linear-gradient(140deg,
+                color-mix(in srgb, #55CC00 5%, rgba(28, 28, 28, 0.35)) 10%,
+                color-mix(in srgb, #55CC00 2%, rgba(28, 28, 28, 0.30)) 60%,
+                color-mix(in srgb, #55CC00 4%, rgba(28, 28, 28, 0.25)) 95%);
     }
     .lnum {
         display: flex;
         min-width: 24px;
         min-height: 24px;
         flex-direction: column;
-        justify-content: center;
+        justify-content: flex-start;
         align-items: flex-end;
+        line-height: 24px;
     }
     .lntxt {
         display: inline;
+        min-width: 0;
         min-height: 24px;
+        font-size: var(--edsz);
+        line-height: 24px;
         padding-left: 8px;
         align-items: start;
         flex: 1 0 0;
+        overflow-wrap: anywhere; /* long unbroken values (the email address) wrap instead of overflowing */
     }
     #ln_i {
         padding-top: 10px;

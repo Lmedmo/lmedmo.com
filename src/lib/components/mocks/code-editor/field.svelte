@@ -11,7 +11,7 @@
         let color: string = (indentLvl === 1) ? "#0CE4F3" : (indentLvl === 2) ? "#FF3E88" : "#CACACA";
 
         let cfg: TextBlockCfgTemp = {
-            fontlvloptvals: FONTCFG_RED_HAT_MONO.reg,
+            fontlvloptvals: { ...FONTCFG_RED_HAT_MONO.reg, sz: FONTCFG_RED_HAT_MONO.reg.sz - 2 }, // editor text runs 2px under the regular size
             fontfam: FONTCFG_RED_HAT_MONO.fontfamily,
             // lvl: "reg",
             color: color,

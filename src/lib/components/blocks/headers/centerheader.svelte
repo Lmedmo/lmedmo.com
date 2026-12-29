@@ -1,7 +1,7 @@
 <!-- v4 centerheader: centered title (Be Vietnam Pro Black) followed by the "lmedmo" pixel-text image.
      Desktop: 58px title, 250px-wide image. Mobile: 45px title, 205px-wide image. -->
 <script lang="ts">
-    import { AppConfig, AppState, themebodytxt, LMEDMO_PIXELTXT_SVG, LMEDMO_PIXELTXT_M_SVG } from "#lib/config";
+    import { AppConfig, AppState, themebodytxt, LMEDMO_PIXELTXT_SVG, LMEDMO_PIXELTXT_M_SVG, LMEDMO_PIXELTXT_D_SVG, LMEDMO_PIXELTXT_M_D_SVG } from "#lib/config";
 
     let {
         hdrtxt,
@@ -13,7 +13,10 @@
 
     let maxW: number = AppConfig.contentmaxwidth;
     let color: string = $derived(themebodytxt(AppState.theme));
-    let imgsrc: string = $derived(mobile ? LMEDMO_PIXELTXT_M_SVG : LMEDMO_PIXELTXT_SVG);
+    let dark: boolean = $derived(AppState.theme === "dark");
+    let imgsrc: string = $derived(dark
+        ? (mobile ? LMEDMO_PIXELTXT_M_D_SVG : LMEDMO_PIXELTXT_D_SVG)
+        : (mobile ? LMEDMO_PIXELTXT_M_SVG : LMEDMO_PIXELTXT_SVG));
 </script>
 
 

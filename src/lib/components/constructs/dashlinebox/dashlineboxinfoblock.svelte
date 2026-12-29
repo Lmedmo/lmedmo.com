@@ -2,7 +2,8 @@
     import type { Snippet } from "svelte";
     import type{ TextBlockCfgTemp } from "#lib/config";
     import { asset } from "$app/paths";
-    import { AppState, FONTCFG_ALEO } from "#lib/config";
+    import { AppConfig, AppState, FONTCFG_ALEO } from "#lib/config";
+    import { innerWidth } from 'svelte/reactivity/window';
     import { Txt, BoxSelectNode } from "#lib/components";
     // import Node from "./boxselectnode.svelte";
 
@@ -23,6 +24,7 @@
     let vert_style = $derived(`background: url(${vert_dash}) 0px 0px / contain repeat-y;`);
 
     let dark: boolean = $derived(AppState.theme === "dark");
+    let mobile: boolean = $derived((innerWidth.current ?? AppConfig.desktopminwidth) < AppConfig.desktopminwidth);
 
     let cardheadingcfg: TextBlockCfgTemp = $derived({
         fontlvloptvals: FONTCFG_ALEO.hiii,
@@ -37,7 +39,7 @@
 
 
 <div class="dashlinebox-infoblock">
-    <div class="dashlinebox">
+    <div class="dashlinebox" class:mobile>
         <!--? TOP Horizontal-Line (w/ node endcaps) -->
           <div class="horz-nodecap-dash-ln">
               <BoxSelectNode fill={nodecolor} pad={"R"} />
@@ -101,6 +103,10 @@
         justify-content: center;
         align-items: center;
         flex: 1 0 0;
+    }
+    /* Mobile: no side padding, so the dashed box spans the same width as the CanvasNav pane above it */
+    .dashlinebox.mobile {
+        padding: 20px 0;
     }
     .ln-textblockBox-ln {
         display: flex;

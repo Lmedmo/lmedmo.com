@@ -10,7 +10,7 @@
         // fontlvloptvals: FONTCFG_RED_HAT_MONO.cap,
         fontfam: FONTCFG_RED_HAT_MONO.fontfamily,
         lvl: "none",
-        size: 15,
+        size: 14,
         wght: 500,
         // polychromatic: false,
         color: "#A0A0A0",
@@ -59,6 +59,8 @@
 <style>
     .breadcrumb {
         display: flex;
+        flex-wrap: wrap; /* narrow screens: the path wraps rather than widening the editor */
+        min-width: 0;
         padding: 12px 15px 10px 20px;
         align-items: center;
         gap: 3px;

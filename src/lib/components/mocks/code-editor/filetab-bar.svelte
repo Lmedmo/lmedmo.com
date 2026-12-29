@@ -78,12 +78,32 @@
         align-self: stretch;
         border-radius: 25px 25px 0 0;
         corner-shape: squircle;
-        background: linear-gradient(90deg,
-            rgba(251, 251, 251, 0.10) 0%,
-            rgba(246, 246, 246, 0.35) 40%,
-            rgba(232, 232, 232, 0.25) 100%
-        );
-        /* mix-blend-mode: multiply; */
+        /* Same glass recipe as the CanvasNav pane: a top-down sheen over a light wash of the editor's green */
+        background:
+            linear-gradient(180deg,
+                rgba(255, 255, 255, 0.55) 0%,
+                rgba(255, 255, 255, 0.20) 45%,
+                rgba(255, 255, 255, 0.10) 70%,
+                rgba(255, 255, 255, 0.25) 100%),
+            linear-gradient(140deg,
+                rgba(85, 204, 0, 0.16) 10%,
+                rgba(85, 204, 0, 0.07) 55%,
+                rgba(85, 204, 0, 0.13) 95%);
+        box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    /* Dark: smoked glass with the same tint and a soft top highlight (CanvasNav's dark pane) */
+    .filetab-bar.dark {
+        background:
+            linear-gradient(180deg,
+                rgba(255, 255, 255, 0.15) 0%,
+                rgba(255, 255, 255, 0.05) 45%,
+                rgba(255, 255, 255, 0.00) 70%,
+                rgba(255, 255, 255, 0.05) 100%),
+            linear-gradient(140deg,
+                color-mix(in srgb, #55CC00 11%, rgba(28, 28, 28, 0.55)) 10%,
+                color-mix(in srgb, #55CC00 4%, rgba(28, 28, 28, 0.55)) 55%,
+                color-mix(in srgb, #55CC00 8%, rgba(28, 28, 28, 0.55)) 95%);
+        box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.22);
     }
     .arrow {
         display: flex;
@@ -93,34 +113,40 @@
         justify-content: center;
         align-items: center;
     }
+    /* Neutral glass: a faint white rim, a barely-there lift over the bar (light) or smoke (dark), a soft
+       top highlight and a background blur. The inner box is just a sheen, so the tab reads as one pane. */
     .filetab {
         display: flex;
-        /* padding: 10px 12px; */
         justify-content: center;
         align-items: center;
-        border-radius: 14px;
+        border-radius: 18px;
         corner-shape: squircle;
-        border: 2px solid rgba(245, 245, 245, 0.90);
-        background: rgba(250, 250, 250, 0.15);
-        box-shadow: 1px 1px 10px 0 rgba(37, 37, 37, 0.15);
+        border: 1.5px solid rgba(255, 255, 255, 0.45);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.08) 100%);
+        box-shadow:
+            inset 0 1px 0 0 rgba(255, 255, 255, 0.35),
+            1px 2px 8px 0 rgba(37, 37, 37, 0.10);
+        -webkit-backdrop-filter: blur(6px) saturate(80%);
+        backdrop-filter: blur(6px) saturate(80%);
     }
     .textbox {
         display: flex;
         padding: 10px 12px 10px 15px;
         justify-content: center;
         align-items: center;
-        border-radius: 14px;
+        border-radius: 18px;
         corner-shape: squircle;
-        background: rgba(238, 238, 238, 0.40
-        );
-        backdrop-filter: blur(2px);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.03) 100%);
     }
     .dark .filetab {
-        border-color: rgba(255, 255, 255, 0.20);
-        background: rgba(0, 0, 0, 0.15);
-        box-shadow: 1px 1px 10px 0 rgba(0, 0, 0, 0.30);
+        border-color: rgba(255, 255, 255, 0.12);
+        /* Dark: a light smoke, just a shade darker than the bar */
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.20) 100%);
+        box-shadow:
+            inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+            1px 2px 8px 0 rgba(0, 0, 0, 0.22);
     }
     .dark .textbox {
-        background: rgba(64, 64, 64, 0.55);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
     }
 </style>
