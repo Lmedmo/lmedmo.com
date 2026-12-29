@@ -1,7 +1,7 @@
 <script lang="ts">
     import type { TextBlockCfgTemp } from '#lib/config';
     import type { BasicInfoTemp } from '#lib/data';
-    import { AppConfig, FONTCFG_RED_HAT_MONO, to_txtstyle } from '#lib/config';
+    import { AppConfig, AppState, FONTCFG_RED_HAT_MONO, to_txtstyle } from '#lib/config';
     import Bracket from './bracket.svelte';
     import Field from './field.svelte';
     import FiletabBar from './filetab-bar.svelte';
@@ -43,7 +43,7 @@
 </script>
 
 
-<div class="code-editor" {style}>
+<div class="code-editor" class:dark={AppState.theme === "dark"} {style}>
     <div class="editorwindow">
         <FiletabBar />
 
@@ -192,6 +192,15 @@
         border-left: 1px solid rgba(0, 0, 0, 0.10);
         background: #FFF;
         background-blend-mode: overlay;
+    }
+    /* Dark: charcoal pane with a faint light rim, so the bright syntax colors read clearly */
+    .dark .editor-pane {
+        border-top-color: rgba(255, 255, 255, 0.12);
+        border-left-color: rgba(255, 255, 255, 0.12);
+        background: rgba(24, 24, 24, 0.88);
+    }
+    .dark .body {
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.10) 100%);
     }
     .lnum {
         display: flex;

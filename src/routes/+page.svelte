@@ -4,7 +4,7 @@
     import { innerWidth } from 'svelte/reactivity/window';
     import { BASIC_INFO, CV_DEF } from '#lib/data';
     import { Viewpane as Viewpane, CanvasNav, IconLinkButton } from '#lib/ui';
-    import { setPage, AppConfig, HOME_PAGECFG, GHOSTLEAF_L_TILE, DOC_CV_EXT, FONTCFG_MULISH, ABOUT_PAGECFGS } from '#lib/config';
+    import { setPage, AppConfig, AppState, HOME_PAGECFG, GHOSTLEAF_L_TILE, DOC_CV_EXT, FONTCFG_MULISH, ABOUT_PAGECFGS } from '#lib/config';
     import { Section, CodeEditor, DashLnBxInfoBlock, CenterHeader, DashLineBoxHeading, DetailBlock, Txt, IconTxtBtn } from '#lib/components';
 
     let pagecfg: AppPageCfgTemp = HOME_PAGECFG;
@@ -26,15 +26,15 @@
     let info: BasicInfoTemp = BASIC_INFO;
     let cv: CVDefTemp = CV_DEF;
 
-    let btnmsg: TextBlockCfgTemp = {
+    let btnmsg: TextBlockCfgTemp = $derived({
         fontlvloptvals: FONTCFG_MULISH.bold,
         fontfam: "Mulish",
-        color: "rgba(48, 48, 48, 0.70)",
+        color: AppState.theme === "dark" ? "rgba(255, 255, 255, 0.75)" : "rgba(48, 48, 48, 0.70)",
         fontstyle: "normal",
         txtalign: "left",
         shdwstyle: "2px 1px 2px rgba(0, 0, 0, 0.22)",
         fxstyle: "font-feature-settings: 'case' on, 'liga' off;"
-    }
+    });
 
     let resumepgs: AppPageCfgTemp[] = AppConfig.pages.filter(p => p.parent === 1);
 </script>
@@ -67,7 +67,7 @@
 {/snippet}
 
 {#snippet sec_content_ii()}
-    <CanvasNav iconnavbuttons={links} />
+    <CanvasNav iconnavbuttons={links} {accentcolor} />
 
     <div class="btnbox">
         <Txt txt={"Or if you prefer..."} txtstylecfg={btnmsg} />

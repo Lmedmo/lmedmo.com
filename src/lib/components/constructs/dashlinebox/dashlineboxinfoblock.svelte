@@ -22,15 +22,17 @@
     let lr_style = $derived(`background: url(${lr_dash}) 0px 0px / contain repeat-x;`);
     let vert_style = $derived(`background: url(${vert_dash}) 0px 0px / contain repeat-y;`);
 
-    let cardheadingcfg: TextBlockCfgTemp = {
+    let dark: boolean = $derived(AppState.theme === "dark");
+
+    let cardheadingcfg: TextBlockCfgTemp = $derived({
         fontlvloptvals: FONTCFG_ALEO.hiii,
         fontfam: FONTCFG_ALEO.fontfamily,
         // fontfam: "Aleo",
         // lvl: "h3", // 'size: 24', and 'wght: 640' implied by def,
-        color: "#303030",
+        color: dark ? "#FFFFFF" : "#303030",
         fontstyle: "italic",
         shdwstyle: `text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.25);`,
-    }
+    });
 </script>
 
 
@@ -55,7 +57,7 @@
             <!--~-->
       
             <!--% Textblock Card -->
-              <div class="contentcard">
+              <div class="contentcard" class:dark>
                   <div class="headingBox">
                       <Txt txt={htxt} txtstylecfg={cardheadingcfg} />
                   </div>
@@ -122,6 +124,15 @@
         background-blend-mode: multiply;
         box-shadow: 6px 5px 15px 0 rgba(32, 32, 32, 0.05);
         backdrop-filter: blur(7.5px);
+    }
+    /* Dark: smoked charcoal card with an inner highlight, like the other dark panes */
+    .contentcard.dark {
+        background: linear-gradient(145deg, rgba(48, 48, 48, 0.85) 26.45%, rgba(40, 40, 40, 0.80) 56.88%, rgba(32, 32, 32, 0.50) 87.31%);
+        background-blend-mode: normal;
+        box-shadow:
+            6px 5px 15px 0 rgba(0, 0, 0, 0.20),
+            2px 2px 3px 0 rgba(255, 255, 255, 0.08) inset,
+            -2px -2px 3px 0 rgba(255, 255, 255, 0.05) inset;
     }
     .headingBox {
         display: flex;

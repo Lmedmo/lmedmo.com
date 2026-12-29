@@ -1,12 +1,21 @@
 <script lang="ts">
     import type { Snippet } from "svelte";
+    import { AppState } from "#lib/config";
 
-    let { iconnavbuttons }: { iconnavbuttons: Snippet } = $props();
+    let {
+        iconnavbuttons,
+        accentcolor = "#808080",
+    }: {
+        iconnavbuttons: Snippet,
+        accentcolor?: string, // tints the glass; neutral grey when not given
+    } = $props();
+
+    let dark: boolean = $derived(AppState.theme === "dark");
 </script>
 
 
 <div class="canvasnavblock">
-    <div class="navpane">
+    <div class="navpane" class:dark style="--tint: {accentcolor};">
         <div class="buttonbox">
             {@render iconnavbuttons()}
         </div>
@@ -22,25 +31,53 @@
         align-self: stretch;
         padding-top: 30px;
     }
+
+    /* Glossy tinted glass: a soft top-down sheen over a light wash of the accent color,
+       a thin bright rim, a crisp top highlight, and gentle (not deep) inner shading. */
     .navpane {
         display: flex;
         box-sizing: border-box;
-        /* width: 960px; */
-        /* max-width: 960px; */
         padding: 28px 12px 18px 12px;
         justify-content: center;
         align-items: center;
         border-radius: 40px;
-        /* corner-shape: squircle; */
-        background: 
-            linear-gradient(140deg, rgba(159, 159, 159, 0.15) 13.89%, rgba(100, 100, 100, 0.17) 45.53%, rgba(125, 125, 125, 0.15) 77.17%);
-        background-blend-mode: soft-light;
-        box-shadow: 
-            3px 2px 11px 0 rgba(237, 237, 237, 0.75) inset,
-            -2px -2px 10px 0 rgba(0, 0, 0, 0.10) inset,
-            -9px -8px 20px 0 rgba(0, 0, 0, 0.03),
-            9px 8px 20px 0 rgba(0, 0, 0, 0.07);
-        backdrop-filter: blur(4.5px);
+        border: 1px solid rgba(255, 255, 255, 0.65);
+        background:
+            linear-gradient(180deg,
+                rgba(255, 255, 255, 0.55) 0%,
+                rgba(255, 255, 255, 0.20) 45%,
+                rgba(255, 255, 255, 0.10) 70%,
+                rgba(255, 255, 255, 0.25) 100%),
+            linear-gradient(140deg,
+                color-mix(in srgb, var(--tint) 16%, transparent) 10%,
+                color-mix(in srgb, var(--tint) 7%, transparent) 55%,
+                color-mix(in srgb, var(--tint) 13%, transparent) 95%);
+        box-shadow:
+            inset 0 1px 1px 0 rgba(255, 255, 255, 0.85),
+            inset 0 -1px 3px 0 rgba(0, 0, 0, 0.04),
+            inset 1px 1px 6px 0 rgba(255, 255, 255, 0.35),
+            0 2px 6px 0 rgba(0, 0, 0, 0.04),
+            6px 8px 20px 0 rgba(0, 0, 0, 0.07);
+        backdrop-filter: blur(8px) saturate(160%);
+    }
+    /* Dark: smoked glass with the same tint, a faint rim and a soft top highlight */
+    .navpane.dark {
+        border-color: rgba(255, 255, 255, 0.14);
+        background:
+            linear-gradient(180deg,
+                rgba(255, 255, 255, 0.15) 0%,
+                rgba(255, 255, 255, 0.05) 45%,
+                rgba(255, 255, 255, 0.00) 70%,
+                rgba(255, 255, 255, 0.05) 100%),
+            linear-gradient(140deg,
+                color-mix(in srgb, var(--tint) 11%, rgba(28, 28, 28, 0.55)) 10%,
+                color-mix(in srgb, var(--tint) 4%, rgba(28, 28, 28, 0.55)) 55%,
+                color-mix(in srgb, var(--tint) 8%, rgba(28, 28, 28, 0.55)) 95%);
+        box-shadow:
+            inset 0 1px 1px 0 rgba(255, 255, 255, 0.22),
+            inset 0 -1px 3px 0 rgba(0, 0, 0, 0.20),
+            0 2px 6px 0 rgba(0, 0, 0, 0.20),
+            6px 8px 22px 0 rgba(0, 0, 0, 0.35);
     }
     .buttonbox {
         display: flex;

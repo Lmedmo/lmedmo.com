@@ -3,7 +3,7 @@
     import type { EducationInfoTemp } from '#lib/data';
     import { Viewpane } from '#lib/ui';
     import { setPage, ABOUT_PAGECFGS, EDU_PAGECFG, EDUCATION_TILE, FONTCFG_MULISH, AppConfig } from '#lib/config';
-    import { Section, InfoCard, KVP, NestedKVP, MobileHeader, DesktopHeader, H1, H2, MH1, MH2, IconTxtBtn } from '#lib/components';
+    import { Section, InfoCard, KVP, MobileHeader, DesktopHeader, H1, H2, MH1, MH2, IconTxtBtn } from '#lib/components';
     import { findicon } from '#lib/config';
     import { EDU_INFO } from '#lib/data';
     import { asset } from '$app/paths';
@@ -120,8 +120,8 @@
 
         <KVP keytxt={"Degree: "} valuetxt={ps.credential.description} {accentcolor} />
 
-        <NestedKVP sublvl={1} keytxt={"Major: "} valuetxt={`${ps.major}`} {accentcolor} />
-        <NestedKVP sublvl={1} keytxt={"Specialization: "} valuetxt={`${ps.focus}`} {accentcolor} />
+        <KVP keytxt={"Major: "} valuetxt={`${ps.major}`} {accentcolor} bullet={"deltaarrow"} indentlvl={1} />
+        <KVP keytxt={"Specialization: "} valuetxt={`${ps.focus}`} {accentcolor} bullet={"deltaarrow"} indentlvl={1} />
 
         <KVP keytxt={"Graduation (date): "} valuetxt={ps.date_graduated} {accentcolor} />
 
@@ -129,7 +129,7 @@
 
         <KVP keytxt={"Cumulative Grade (GPA): "} valuetxt={`${ps.grade}`} {accentcolor} />
 
-        <IconTxtBtn action="download" href={ps.attachments[0].filepath} assetname={ps.attachments[0].filename} maintxt={"Download Report"} subtxt={"(.pdf)"} {accentcolor} />
+        <IconTxtBtn action="download" href={ps.attachments[0].filepath} assetname={ps.attachments[0].filename} maintxt={"Download Transcript"} subtxt={"(.pdf)"} pos="right" {accentcolor} />
     {/snippet}
 {/snippet}
 

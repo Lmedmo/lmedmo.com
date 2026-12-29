@@ -14,6 +14,15 @@
 
     // icons/custom
     let iconsrc = $derived(asset(`${icon.pack}/${icon.key}.svg` as AssetPath));
+    // The shadow is drawn with filter: drop-shadow so it follows the icon's own (squircle) outline.
+    // A box-shadow follows the element's border-radius instead, which shows in the corners behind
+    // rounded icon artwork. drop-shadow takes no spread value, so "x y blur spread color" -> "x y blur color".
+    function toDropShadow(shd: string): string {
+        if (!shd || shd === "none") return "none";
+        const m = shd.trim().match(/^(\S+)\s+(\S+)\s+(\S+)\s+\S+\s+(.+)$/);
+        return m ? `drop-shadow(${m[1]} ${m[2]} ${m[3]} ${m[4]})` : `drop-shadow(${shd})`;
+    }
+
     let iconstyle = $derived.by(() => {
         let s: AppIconStyleTemp = geticonstyle(style);
 
@@ -21,7 +30,7 @@
             width: ${s.xy}px;
             height: ${s.xy}px;
             border-radius: ${s.br}px;
-            box-shadow: ${s.shd};
+            filter: ${toDropShadow(s.shd)};
         `;
 
         return stylestr

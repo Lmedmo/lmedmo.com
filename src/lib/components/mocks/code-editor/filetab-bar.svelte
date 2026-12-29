@@ -1,6 +1,6 @@
 <script lang="ts">
     import type { TextBlockCfgTemp } from "#lib/config";
-    import { FONTCFG_SONO, to_txtstyle } from "#lib/config";
+    import { AppState, FONTCFG_SONO, to_txtstyle } from "#lib/config";
 
     let txt: string = $derived("basic.json");
 
@@ -24,7 +24,7 @@
     });
 </script>
 
-<div class="filetab-bar">
+<div class="filetab-bar" class:dark={AppState.theme === "dark"}>
     <div class="arrow">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
             <g clip-path="url(#clip0_654_5)">
@@ -114,5 +114,13 @@
         background: rgba(238, 238, 238, 0.40
         );
         backdrop-filter: blur(2px);
+    }
+    .dark .filetab {
+        border-color: rgba(255, 255, 255, 0.20);
+        background: rgba(0, 0, 0, 0.15);
+        box-shadow: 1px 1px 10px 0 rgba(0, 0, 0, 0.30);
+    }
+    .dark .textbox {
+        background: rgba(64, 64, 64, 0.55);
     }
 </style>

@@ -48,7 +48,7 @@
         align-content: center;
         justify-content: center;
         flex: 1 0 0;
-        gap: 15px 25px;
+        gap: 15px 10px; /* row gap when wrapped / column gap between title and image */
         /* background: green; */
     }
     .centerheader.mobile { padding-top: 55px; }
@@ -73,9 +73,9 @@
         display: flex;
         justify-content: flex-end;
         align-items: center;
-        padding: 10px 15px 15px 15px;
+        padding: 10px 15px 15px 5px; /* small left pad: room for the image glow beside the title */
     }
-    .mobile .imgtxtblock { padding: 8.214px 12.321px 12.321px 12.321px; }
+    .mobile .imgtxtblock { padding: 8.214px 12.321px 12.321px 4px; }
 
     /* Text box; the image (with glow) overhangs it by 24.95% vertically and 4.8% horizontally */
     .pixeltxt {

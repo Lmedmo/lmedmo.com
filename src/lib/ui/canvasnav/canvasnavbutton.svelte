@@ -3,7 +3,7 @@
     import type { AssetPath } from '$app/types';
     import type { AppIconTemp, TextBlockCfgTemp } from "#lib/config";
     import { Txt } from "#lib/components";
-    import { findicon, DEFAULT_ICON, FONTCFG_SONO } from "#lib/config";
+    import { findicon, DEFAULT_ICON, FONTCFG_SONO, AppState } from "#lib/config";
 
     let { 
         url,
@@ -38,7 +38,8 @@
     let txtstyle: TextBlockCfgTemp = $derived({
         fontlvloptvals: FONTCFG_SONO.cnav,
         fontfam: FONTCFG_SONO.fontfamily,
-        color: (hovered) ? txtcolor : "#4D4D4D",
+        // Hovered labels sit on a light pane, so they keep the accent text in both themes
+        color: hovered ? txtcolor : (AppState.theme === "dark" ? "#FFFFFF" : "#4D4D4D"),
         fontstyle: "normal",
         txtalign: "center",
         shdwstyle: "",
