@@ -1,5 +1,11 @@
+<script lang="ts" module>
+    // Default fade-in targets: the page header, then each section's heading and blocks
+    export const DEFAULT_FX_TARGETS = ".headerbox > *, .section > .container > .headingbox, .section > .container > .contents > .blockbox > *";
+</script>
+
 <script lang="ts">
     import type { Snippet } from "svelte";
+    import { onMount } from "svelte";
     import type { AppPageCfgTemp } from "#lib/config";
     import { innerWidth } from 'svelte/reactivity/window';
     import { AppConfig, AppState } from "#lib/config";
@@ -9,14 +15,55 @@
         bodycontent,
         pagecfg,
         tileimgpath,
+        fxtargets = DEFAULT_FX_TARGETS,
     }: {
         header: Snippet,
         bodycontent: Snippet,
         pagecfg: AppPageCfgTemp,
         tileimgpath?: string,
+        fxtargets?: string,
     } = $props();
 
     let theme = $derived(AppState.theme);
+
+    // Load-in fade: the page header, each section heading and each block in a section fade up in
+    // turn (a page can pass its own fxtargets selector list). Blocks already on screen play on
+    // load with a stagger; blocks below the fold wait, held on their hidden first frame, until
+    // they scroll into view, then fade in with a short stagger of their own.
+    let pane: HTMLElement;
+    const FX_STEP = 150;  // ms between blocks on load
+    const FX_MAX = 900;   // longest load delay
+    const FX_SCROLL_STEP = 100; // ms between blocks revealed together on scroll
+
+    onMount(() => {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        // Skip matches nested inside another match (e.g. a section within a card), so nothing fades twice
+        const all = Array.from(pane.querySelectorAll<HTMLElement>(fxtargets));
+        const els = all.filter(el => !all.some(other => other !== el && other.contains(el)));
+        const canwait = "IntersectionObserver" in window;
+        const waiting: HTMLElement[] = [];
+        let i = 0;
+        for (const el of els) {
+            if (canwait && el.getBoundingClientRect().top > window.innerHeight) {
+                el.classList.add("vpfx", "fx-wait");
+                waiting.push(el);
+            } else {
+                el.style.animationDelay = `${Math.min(i++ * FX_STEP, FX_MAX)}ms`;
+                el.classList.add("vpfx");
+            }
+        }
+        if (waiting.length === 0) return;
+        const io = new IntersectionObserver((entries) => {
+            const shown = entries.filter(e => e.isIntersecting).map(e => e.target as HTMLElement);
+            shown.forEach((el, n) => {
+                el.style.animationDelay = `${n * FX_SCROLL_STEP}ms`;
+                el.classList.remove("fx-wait");
+                io.unobserve(el);
+            });
+        }, { rootMargin: "0px 0px -10% 0px" }); // start once a block is a little way onto the screen
+        waiting.forEach(el => io.observe(el));
+        return () => io.disconnect();
+    });
 
     // v4 viewpane layers, bottom to top:
     //   .viewpane       -> page gradient (pagecfg.colors.vpaneGrad)
@@ -41,7 +88,7 @@
 </script>
 
 
-<div class="viewpane" class:dark={theme === "dark"} class:mobile={mobileUIshown} style={panestyle}>
+<div class="viewpane" bind:this={pane} class:dark={theme === "dark"} class:mobile={mobileUIshown} style={panestyle}>
     <div class="contentcanvas">
         <div class="headerbox">
             {@render header()}
@@ -54,6 +101,19 @@
 
 
 <style>
+    /* Load-in fade (see the script). `backwards` holds the hidden first frame through the delay and
+       drops the animation afterwards, so no transform lingers on glass (backdrop-filter) elements. */
+    @keyframes -global-vpfadein {
+        from { opacity: 0; transform: translateY(12px); }
+        to   { opacity: 1; transform: none; }
+    }
+    .viewpane :global(.vpfx) {
+        animation: vpfadein 700ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+    .viewpane :global(.vpfx.fx-wait) {
+        animation-play-state: paused;
+    }
+
     /* Theme overlay colors: header fades from --vp-hdr-top to --vp-base, body continues from --vp-base */
     .viewpane {
         --vp-hdr-top: rgba(255, 255, 255, 0.10);

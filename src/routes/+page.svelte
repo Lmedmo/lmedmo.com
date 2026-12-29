@@ -4,6 +4,7 @@
     import { innerWidth } from 'svelte/reactivity/window';
     import { BASIC_INFO, CV_DEF } from '#lib/data';
     import { Viewpane as Viewpane, CanvasNav, IconLinkButton } from '#lib/ui';
+    import { DEFAULT_FX_TARGETS } from '#lib/ui/viewframe/viewpane.svelte';
     import { setPage, AppConfig, AppState, HOME_PAGECFG, GHOSTLEAF_L_TILE, DOC_CV_EXT, FONTCFG_MULISH, ABOUT_PAGECFGS } from '#lib/config';
     import { Section, CodeEditor, DashLnBxInfoBlock, CenterHeader, DashLineBoxHeading, DetailBlock, Txt, IconTxtBtn } from '#lib/components';
 
@@ -37,10 +38,13 @@
     });
 
     let resumepgs: AppPageCfgTemp[] = AppConfig.pages.filter(p => p.parent === 1);
+
+    // Load-in fade (Viewpane): the header's two lines, then each section's heading and blocks
+    const fxtargets = `.centerheader .title, .centerheader .pixeltxt, ${DEFAULT_FX_TARGETS.split(", ").slice(1).join(", ")}`;
 </script>
 
 
-<Viewpane {header} {bodycontent} {pagecfg} {tileimgpath} />
+<Viewpane {header} {bodycontent} {pagecfg} {tileimgpath} {fxtargets} />
 
 {#snippet header()}
     <CenterHeader hdrtxt={"Developed by"} mobile={mobileUIshown} />
