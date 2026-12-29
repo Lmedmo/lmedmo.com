@@ -1,0 +1,21 @@
+#!/bin/sh
+# Warn when pushing without `bun run ship`, which bumps the version in package.json
+# and commits it as "vX.Y.Z → message" before pushing. The ship script sets LMEDMO_SHIP=1.
+
+[ "$LMEDMO_SHIP" = "1" ] && exit 0
+
+echo "" >&2
+echo "⚠ This push skips the version bump. Use 'bun run ship' to bump package.json" >&2
+echo "  (major / minor / patch) and push with a 'vX.Y.Z → message' commit." >&2
+
+# Ask only when there is a terminal; pushes from the VS Code UI have none and go through.
+if (exec </dev/tty) 2>/dev/null; then
+    printf "Push anyway without a version bump? [y/N] " >&2
+    read -r answer </dev/tty
+    case "$answer" in
+        [yY]|[yY][eE][sS]) exit 0 ;;
+        *) echo "Push cancelled. Run: bun run ship" >&2; exit 1 ;;
+    esac
+fi
+
+exit 0

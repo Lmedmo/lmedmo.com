@@ -1,0 +1,20 @@
+{
+	// Type-checks the Bun tooling scripts in this folder (run: bun run check:scripts).
+	// Kept separate from the root tsconfig, which extends SvelteKit's app config.
+	"compilerOptions": {
+		"target": "ESNext",
+		"module": "Preserve",
+		"moduleResolution": "bundler",
+		"moduleDetection": "force",
+		"lib": ["ESNext"],
+		"types": ["bun"],
+		"strict": true,
+		"noUncheckedIndexedAccess": true,
+		"noFallthroughCasesInSwitch": true,
+		"verbatimModuleSyntax": true,
+		"allowImportingTsExtensions": true,
+		"skipLibCheck": true,
+		"noEmit": true
+	},
+	"include": ["./**/*.ts"]
+}
