@@ -37,12 +37,10 @@
 </script>
 
 
-<!-- Fill behind the titlebar (desktop only, Figma 2040:9723). It is a sibling rather than the titlebar's own
-     background because the sticky titlebar is an isolated layer, so a blend mode set inside it could not
+<!-- Fill behind the titlebar (desktop and mobile, Figma 2040:9723). It is a sibling rather than the titlebar's
+     own background because the sticky titlebar is an isolated layer, so a blend mode set inside it could not
      mix with the page behind. -->
-{#if showdesktopstyle}
-    <div class="tbarfill" class:dark={darkmode} aria-hidden="true"></div>
-{/if}
+<div class="tbarfill" class:dark={darkmode} aria-hidden="true"></div>
 
 <div class="titlebar" class:dark={darkmode} class:desktop={showdesktopstyle} {style}>
     <div class="pane titleboxpane" class:withtxt={currentPage.id === 0}>
@@ -97,7 +95,8 @@
 
     /* Blends the page into the browser UI: solid at the top edge, gone 65% of the way down.
        Sticks with the titlebar, takes no space (the -64px margin), sits under the titlebar's panes
-       and ignores clicks. 64px = desktop titlebar height (8px + 48px pane + 8px). */
+       and ignores clicks. 64px = titlebar height on both layouts
+       (desktop 8px + 48px pane + 8px, mobile 9px + 48px pane + 7px). */
     .tbarfill {
         position: sticky;
         z-index: 9;

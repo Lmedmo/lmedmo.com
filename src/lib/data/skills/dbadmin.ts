@@ -8,7 +8,7 @@ export const SKILL_DBADMIN: SkillTemp = {
         iconkey: "databaseD", 
         last_updated: "", 
         hide: false, 
-        topickeys: ["mssqlL"], 
+        topickeys: ["mssql"], 
         links: []
     }
 };
@@ -30,7 +30,7 @@ export const SKILL_DBMS: SkillTemp = {
         iconkey: "databaseD", 
         last_updated: "", 
         hide: false, 
-        topickeys: ["mysql", "mssqlL", "postgresql", "surrealdb", "sqliteL"], 
+        topickeys: ["mysql", "mssql", "postgresql", "surrealdb", "sqlite"], 
         links: []
     }
 };
@@ -41,7 +41,7 @@ export const SKILL_DBTOOLS: SkillTemp = {
         iconkey: "databaseD", 
         last_updated: "", 
         hide: false, 
-        topickeys: [ "mysqlwrkb", "ssms", "dbeaverL" ], 
+        topickeys: [ "mysqlwrkb", "ssms", "dbeaver" ], 
         links: []
     }
 };

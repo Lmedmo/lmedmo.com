@@ -1,4 +1,4 @@
-<!-- v4 h1 (desktop): 80px icon + Mulish Black 48px + 40px end-of-line arrow -->
+<!-- v4 h1 (desktop): 80px icon + Be Vietnam Pro Bold 48px + 40px end-of-line arrow -->
 <script lang="ts">
     import { asset } from "$app/paths";
     import type { AssetPath } from "$app/types";
@@ -50,11 +50,12 @@
     }
     .htxt {
         margin: 0;
-        font-family: "Mulish", sans-serif;
+        font-family: "Be-Vietnam-Pro", sans-serif;
         font-size: 48px;
-        font-weight: 825;
+        font-weight: 700;
+        font-style: normal;
         line-height: normal;
-        letter-spacing: -0.48px; /* -1% */
+        letter-spacing: -1.44px; /* -3% */
         font-feature-settings: "case" on, "liga" off;
         filter: drop-shadow(2px 2px 2.5px rgba(51, 51, 51, 0.20));
     }

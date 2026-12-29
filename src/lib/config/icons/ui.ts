@@ -17,6 +17,26 @@ export const DOWNLOAD_L_NOFILL_ICON: AppIconTemp = {
 }
 
 // Email
+export const DISCORD_DOL_NOFILL_ICON: AppIconTemp = {
+    key: "discord-o0F-D",
+    alt: "discord-icon",
+    color: "#000000",
+    pack: UI_ICON_PACK
+}
+export const DISCORD_LOD_NOFILL_ICON: AppIconTemp = {
+    key: "discord-o0F-L",
+    alt: "discord-icon",
+    color: "#000000",
+    pack: UI_ICON_PACK
+}
+export const DISCORD_HOVER_ICON: AppIconTemp = {
+    key: "discord-o3D",
+    alt: "discord-icon",
+    color: "#000000",
+    pack: UI_ICON_PACK
+}
+
+// Email
 export const EMAIL_DOL_NOFILL_ICON: AppIconTemp = {
     key: "email-o0F-D",
     alt: "email-icon",
@@ -163,15 +183,21 @@ export const MOON_NOFILL_ICON: AppIconTemp = {
 }
 
 // Phone
-export const PHONE_BTN_ICON: AppIconTemp = {
-    key: "phoneBtn",
-    alt: "phoneBtn-icon",
+export const PHONE_DOL_NOFILL_ICON: AppIconTemp = {
+    key: "phone-o0F-D",
+    alt: "phone-icon",
     color: "#000000",
     pack: UI_ICON_PACK
 }
-export const PHONE_BTN_DOL_ICON: AppIconTemp = {
-    key: "phoneBtnDoL",
-    alt: "phoneBtnDoL-icon",
+export const PHONE_LOD_NOFILL_ICON: AppIconTemp = {
+    key: "phone-o0F-L",
+    alt: "phone-icon",
+    color: "#000000",
+    pack: UI_ICON_PACK
+}
+export const PHONE_HOVER_ICON: AppIconTemp = {
+    key: "phone-o3D-G",
+    alt: "phone-icon",
     color: "#000000",
     pack: UI_ICON_PACK
 }
@@ -319,8 +345,8 @@ export const UI_ICONS: AppIconTemp[] = [
     LINKEDIN_LOD_NOFILL_ICON,
     MOON_ICON,
     MOON_L_ICON,
-    PHONE_BTN_ICON,
-    PHONE_BTN_DOL_ICON,
+    PHONE_DOL_NOFILL_ICON,
+    PHONE_LOD_NOFILL_ICON,
     RESUME_DOL_ICON,
     RESUME_LOD_ICON,
     RESUME_D_NOFILL_ICON,

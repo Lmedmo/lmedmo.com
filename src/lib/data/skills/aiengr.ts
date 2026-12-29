@@ -2,12 +2,18 @@ import type { SkillTemp } from "#lib";
 
 export const SKILL_AI_DEVBG: SkillTemp = {
     name: "Software Development Background",
-    details: "Strong foundation with concepts applicable to both Software and AI engineering. For example: - Version-control (Git) - SDLC / ADLC workflows (Agile, prototyping, testing, and production rollout) - CI/CD (GitHub Actions, Cloudflare Workers) - APIs (RESTful, gRPC, FastAPI) - Programming & Scripting languages (Python, TypeScript, and SQL) - Containerized deployments with Docker",
+    details: `Strong foundation with concepts applicable to both Software and AI engineering. For example:
+    - Version-control (Git)
+    - SDLC / ADLC workflows (Agile, prototyping, testing, and production rollout)
+    - CI/CD (GitHub Actions, Cloudflare Workers)
+    - APIs (RESTful, gRPC, FastAPI)
+    - Programming & Scripting languages (Python, TypeScript, and SQL)
+    - Containerized deployments with Docker`,
     meta: { 
         iconkey: "softwaredes", 
         last_updated: "", 
         hide: false, 
-        topickeys: ["ai"], 
+        topickeys: [ "git", "sdlc", "github", "cloudflare", "python", "typescript", "docker" ], 
         links: []
     }
 };
@@ -18,18 +24,23 @@ export const SKILL_ML_FRAMEWORKS: SkillTemp = {
         iconkey: "aiFramework", 
         last_updated: "", 
         hide: false, 
-        topickeys: ["ai"], 
+        topickeys: [ "tensorflow", "pytorch", "scikitlearn", "numpy", "pandas", "pydantic" ], 
         links: []
     }
 };
 export const SKILL_AI_PLATFORMS: SkillTemp = {
     name: "AI & Cloud Platform Integration",
-    details: "Experience identifying and implementing strategies for deploying AI solutions (ex. automating workflows, augmenting research, building knowledge bases, etc.) using the tools, APIs and SDKs from AI and Cloud platform providers such as: - Anthropic (Claude, Claude Code, Claude Cowork, Anthropic API, Claude Agent SDK) - OpenAI (GPT, Codex) - Google/GCP (Gemini, Gemma, Gemini Enterprise Agent Platform/VertexAI) - Microsoft Azure (Foundry, Copilot Studio, Agent Framework/Semantic Kernel) - AWS (SageMaker, Bedrock)",
+    details: `Experience identifying and implementing strategies for deploying AI solutions (ex. automating workflows, augmenting research, building knowledge bases, etc.) using the tools, APIs and SDKs from AI and Cloud platform providers such as:
+    - Anthropic (Claude, Claude Code, Claude Cowork, Anthropic API, Claude Agent SDK)
+    - OpenAI (GPT, Codex)
+    - Google/GCP (Gemini, Gemma, Gemini Enterprise Agent Platform/VertexAI)
+    - Microsoft Azure (Foundry, Copilot Studio, Agent Framework/Semantic Kernel)
+    - AWS (SageMaker, Bedrock)`,
     meta: { 
         iconkey: "aiLab", 
         last_updated: "", 
         hide: false, 
-        topickeys: ["ai"], 
+        topickeys: [ "claude", "claudecode", "openai", "codex", "gemini", "gemma", "gcp", "azure", "msfoundry", "mscopilotstudio", "msagentfw", "aws", "awsbedrock", "awssagemaker" ], 
         links: []
     }
 };
@@ -40,7 +51,7 @@ export const SKILL_AI_MODELS: SkillTemp = {
         iconkey: "aiNeuralnet", 
         last_updated: "", 
         hide: false, 
-        topickeys: ["ai"], 
+        topickeys: [ "gguf", "onnx", "huggingface", "modelsdev", "ollama", "lmstudio"], 
         links: []
     }
 };
@@ -51,7 +62,7 @@ export const SKILL_AI_SYSTEMS: SkillTemp = {
         iconkey: "aiRAG", 
         last_updated: "", 
         hide: false, 
-        topickeys: ["ai"], 
+        topickeys: [ "redis", "pgvector", "pinecone", "weaviate" ], 
         links: []
     }
 };
@@ -62,7 +73,7 @@ export const SKILL_AI_AGENTS: SkillTemp = {
         iconkey: "aiHarness", 
         last_updated: "", 
         hide: false, 
-        topickeys: ["ai"], 
+        topickeys: [ "a2a", "acp", "mcp", "langchain", "langgraph", "githubcopilot", "codex", "claudecode", "antigravity", "hermesagent", "piagent", "opencode", "n8n" ], 
         links: []
     }
 };
@@ -73,7 +84,7 @@ export const SKILL_AI_SECURITY: SkillTemp = {
         iconkey: "aiModelformat", 
         last_updated: "", 
         hide: false, 
-        topickeys: ["ai"], 
+        topickeys: [], 
         links: []
     }
 };

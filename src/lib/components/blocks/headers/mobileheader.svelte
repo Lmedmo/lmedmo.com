@@ -1,4 +1,4 @@
-<!-- v4-mobileheader: page icon (75px) + page title (Mulish Black, 45px) -->
+<!-- v4-mobileheader: page icon (75px) + page title (Be Vietnam Pro Black, 45px) -->
 <script lang="ts">
     import { AppConfig, AppState, themebodytxt } from "#lib/config";
 
@@ -52,12 +52,12 @@
     .title {
         margin: 0;
         min-width: 0;
-        font-family: "Mulish", sans-serif;
+        font-family: "Be-Vietnam-Pro", sans-serif;
         font-size: 45px;
-        font-weight: 875;
+        font-weight: 900;
         font-style: normal;
         line-height: normal;
-        letter-spacing: -0.9px; /* -2% */
+        letter-spacing: -1.35px; /* -3% */
         font-feature-settings: "case" on, "liga" off;
         overflow-wrap: anywhere;
     }

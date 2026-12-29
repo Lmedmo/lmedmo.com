@@ -7,8 +7,8 @@ export interface AppDocObj {
 }
 
 
-//$ Document Mappings ---------------------------------------------------------------- */
-// Resume Variants
+//~ Document Mappings ---------------------------------------------------------------- */
+//$ Resume Variants
 export const DOC_CV_EXT: AppDocObj = {
     filepath: asset("files/resumé/v4.2.1/v4.2.1e-logan-edmondson-resume.pdf"),
     filename: "v4.2.1e-logan-edmondson-resume.pdf"
@@ -22,7 +22,7 @@ export const DOC_CV_ULTRASLIM: AppDocObj = {
     filename: "v4.2.1u-logan-edmondson-resume.pdf"
 }
 
-// References
+//$ References
 export const DOC_REF_ANOBLE_PDF: AppDocObj = {
     filepath: asset("files/references/ref--allen_noble.pdf"),
     filename: "cvref--allen_noble.pdf"
@@ -36,7 +36,23 @@ export const DOC_REF_DDRIF_PDF: AppDocObj = {
     filename: "cvref--dustin_drifmeyer.pdf"
 }
 
-// Certificates
+//$ Education
+export const DOC_EDU_TRANSCRIPT_GCTC_PDF: AppDocObj = {
+    filepath: asset("files/education/transcript-kctcs-logan_edmondson.pdf"),
+    filename: "transcript-kctcs-logan_edmondson.pdf"
+}
+
+//$ Projects
+export const DOC_PROJX_FINANCEAPP_SS_PNG: AppDocObj = {
+    filepath: asset("files/projects/financeapp/cover.png"),
+    filename: "cover.png"
+}
+export const DOC_PROJX_FINANCEAPP_DB_PNG: AppDocObj = {
+    filepath: asset("files/projects/financeapp/db.png"),
+    filename: "db.png"
+}
+
+//$ Certificates
 export const DOC_CERT_TESTOUT_SECPRO_PDF: AppDocObj = {
     filepath: asset("files/certs/testout/testout-sec-pro.pdf"),
     filename: "cvcert--testout_sec_pro.pdf"
@@ -49,7 +65,6 @@ export const DOC_CERT_NOCTI_PNG: AppDocObj = {
     filepath: asset("files/certs/nocti/nocti-certificate-ss.png"),
     filename: "cvcert--nocti_computer_technology.png"
 }
-// College credit recommendation report, not the certificate itself
 export const DOC_CERT_NOCTI_NCCRS_PDF: AppDocObj = {
     filepath: asset("files/certs/nocti/nocti-nccrs.pdf"),
     filename: "cvcert--nocti_nccrs_credit_report.pdf"

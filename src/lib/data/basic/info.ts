@@ -15,7 +15,7 @@ export const BASIC_INFO_METADATA: InfoMetadataTemp = {
     topickeys: [],
     links: [
         { type: "Email",        displayname: "logan.edmondson09@outlook.com",  url: "mailto:logan.edmondson09@outlook.com" },
-        { type: "Phone",        displayname: "(859) 412-1820",               url: "tel:+18594121820" },
+        { type: "Phone",        displayname: "(859) 412-1820",                 url: "tel:+18594121820" },
         { type: "GitHub",       displayname: "lmedmo",                         url: "https://github.com/lmedmo" },
         { type: "LinkedIn",     displayname: "logan-edmondson",                url: "https://www.linkedin.com/in/lmedmo" },
         { type: "Hugging Face", displayname: "lmedmo",                         url: "https://huggingface.co/lmedmo" },

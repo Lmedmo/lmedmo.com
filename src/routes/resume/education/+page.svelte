@@ -3,12 +3,13 @@
     import type { EducationInfoTemp } from '#lib/data';
     import { Viewpane } from '#lib/ui';
     import { setPage, ABOUT_PAGECFGS, EDU_PAGECFG, EDUCATION_TILE, FONTCFG_MULISH, AppConfig } from '#lib/config';
-    import { Section, InfoCard, KVP, NestedKVP, MobileHeader, DesktopHeader, H1, H2, MH1, MH2 } from '#lib/components';
+    import { Section, InfoCard, KVP, NestedKVP, MobileHeader, DesktopHeader, H1, H2, MH1, MH2, IconTxtBtn } from '#lib/components';
     import { findicon } from '#lib/config';
     import { EDU_INFO } from '#lib/data';
     import { asset } from '$app/paths';
     import { innerWidth } from 'svelte/reactivity/window';
     import type { AssetPath } from '$app/types';
+    import Quoteblock from '#lib/components/blocks/quoteblock.svelte';
 
     let pagecfg: AppPageCfgTemp = EDU_PAGECFG;
     let sidebarcfg: AppPageSidebarCfgTemp = {
@@ -28,33 +29,6 @@
 
     let headericon = pagecfg.iconset.std;
     let headericonsrc = $derived(asset(`${headericon.pack}/${headericon.key}.svg` as AssetPath));
-
-    let font = "Mulish";
-    let fc = FONTCFG_MULISH;
-
-
-    
-
-  //~ Layer/Component Background Styles ~//
-    // let framebgstyle = $derived(`
-    //     box-shadow: 6px 6px 20px 0 rgba(77, 77, 77, 0.20) inset, -6px -6px 20px 0 ${pageshadcolor}66 inset;
-    //     background:
-    //         linear-gradient(180deg, rgba(255, 255, 255, 0.00) 80%, #FFF 98%),
-    //         linear-gradient(97deg, ${pagegradDark} 2.36%, ${pagegradLight} 84.47%);
-    // `);
-    // let canvasbgstyle = $derived(`
-    //     background: url(${EDUCATION_TILE}) 0px 0px / 4% auto repeat;
-    //     backdrop-filter: blur(32.5px);
-    // `);
-    // let hdr_bg = $derived(`
-    //     background: linear-gradient(180deg, #ffffff00 0%, #FFF 65%);
-    // `);
-    // let body_bg = $derived(`
-    //     background:
-    //         url(${NODEGRID_TILEPATH}) 0px 0px / 2% auto repeat,
-    //         linear-gradient(180deg, #FFF 0%, #fffffff5 30%, #fffffff5 60%, #FFF 100%);
-    //     background-blend-mode: plus-lighter, normal;
-    // `);
 
     let schools: EducationInfoTemp[] = EDU_INFO;
 
@@ -97,7 +71,6 @@
     {:else}
       <H1 htxt={hs.school.level} eol={false} />
     {/if}
-    <!-- <Heading htxt={hs.school.level} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} /> -->
 {/snippet}
 
 {#snippet sec_content_a()}
@@ -129,7 +102,6 @@
       {:else}
         <H1 htxt={ps.school.level} eol={false} />
       {/if}
-      <!-- <Heading htxt={ps.school.level} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} /> -->
 {/snippet}
 
 {#snippet sec_content_b()}
@@ -156,6 +128,8 @@
         <KVP keytxt={`Received ${ps.credential.type}: `} valuetxt={ps.credential.date_received} {accentcolor} />
 
         <KVP keytxt={"Cumulative Grade (GPA): "} valuetxt={`${ps.grade}`} {accentcolor} />
+
+        <IconTxtBtn action="download" href={ps.attachments[0].filepath} assetname={ps.attachments[0].filename} maintxt={"Download Report"} subtxt={"(.pdf)"} {accentcolor} />
     {/snippet}
 {/snippet}
 

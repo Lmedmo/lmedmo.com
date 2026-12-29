@@ -10,8 +10,6 @@
     let quotetxtstyle: TextBlockCfgTemp = $derived({
         fontlvloptvals: FONTCFG_ALEO.qt,
         fontfam: FONTCFG_ALEO.fontfamily,
-        // fontfam: "Aleo",
-        // lvl: "qt",
         color: themequotetxt(theme),
         fontstyle: "italic",
         txtalign: "left",

@@ -6,6 +6,7 @@ export * from './headers';
 export { default as Block } from './block.svelte';
 export { default as BulletTxt } from './bulletxtblock.svelte';
 export { default as Iconblock } from './iconblock.svelte';
+export { default as ImageCard } from './imagecard.svelte';
 export { default as DetailBlock } from './detailblock.svelte';
 export { default as KVP } from './kvpblock.svelte';
 export { default as NestedKVP } from './nestedkvpblock.svelte';

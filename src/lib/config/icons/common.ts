@@ -257,13 +257,13 @@ export const FIFTHTHIRD_ICON: AppIconTemp = {
 export const FIGMA_D_ICON: AppIconTemp = {
     key: "figmaD",
     alt: "figmaD-icon",
-    color: "#000000",
+    color: "#00CE66",
     pack: COMMON_ICON_PACK
 }
 export const FIGMA_L_ICON: AppIconTemp = {
     key: "figmaL",
     alt: "figmaL-icon",
-    color: "#000000",
+    color: "#00CE66",
     pack: COMMON_ICON_PACK
 }
 export const FINDMY7_ICON: AppIconTemp = {

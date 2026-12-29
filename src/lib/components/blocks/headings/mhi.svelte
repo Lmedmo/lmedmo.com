@@ -1,4 +1,4 @@
-<!-- v4 mobile h1: 62px icon + Mulish ExtraBold 38px -->
+<!-- v4 mobile h1: 62px icon + Be Vietnam Pro Bold 38px -->
 <script lang="ts">
     import { asset } from "$app/paths";
     import type { AssetPath } from "$app/types";
@@ -40,9 +40,10 @@
     .htxt {
         margin: 0;
         min-width: 0;
-        font-family: "Mulish", sans-serif;
+        font-family: "Be-Vietnam-Pro", sans-serif;
         font-size: 38px;
-        font-weight: 765;
+        font-weight: 700;
+        font-style: normal;
         line-height: normal;
         letter-spacing: -1.14px; /* -3% */
         font-feature-settings: "case" on, "liga" off;

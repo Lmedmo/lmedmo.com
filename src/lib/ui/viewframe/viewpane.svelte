@@ -120,7 +120,12 @@
         border-radius: 28px;
     }
     /* Layer 3: theme overlay, split across header and body */
+    /* Both boxes are stacking contexts (backdrop-filter), so .bodybox, coming later, would paint over
+       the header's icon/title drop shadow where it overhangs the header's bottom edge. Lifting the
+       header above the body keeps that shadow visible; the boxes don't otherwise overlap. */
     .headerbox {
+        position: relative;
+        z-index: 1;
         display: flex;
         flex-direction: column;
         align-items: flex-start;

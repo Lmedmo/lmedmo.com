@@ -654,7 +654,7 @@ export const RPSAPP_ICON: AppIconTemp = {
 export const SDLC_L_ICON: AppIconTemp = {
     key: "sdlcL",
     alt: "sdlc-icon",
-    color: "#000000",
+    color: "#00D0DF",
     pack: CUSTOM_ICON_PACK
 }
 export const SEARCH_L_ICON: AppIconTemp = {
@@ -843,6 +843,12 @@ export const VULDETECT_ICON: AppIconTemp = {
     color: "#000000",
     pack: CUSTOM_ICON_PACK
 }
+export const WEBDEV_ICON: AppIconTemp = {
+    key: "webdev",
+    alt: "webdev-icon",
+    color: "#000000",
+    pack: CUSTOM_ICON_PACK
+}
 
 export const CUSTOM_ICONS: AppIconTemp[] = [
     AGENDA_ICON,
@@ -983,5 +989,6 @@ export const CUSTOM_ICONS: AppIconTemp[] = [
     TEXTFONT_ICON,
     VERSIONCTRL_ICON,
     VM_ICON,
-    VULDETECT_ICON
+    VULDETECT_ICON,
+    WEBDEV_ICON
 ];

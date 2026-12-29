@@ -2,7 +2,7 @@
     import type { ProjectInfoTemp } from '#lib/data';
     import type { AppPageCfgTemp, AppPageSidebarCfgTemp } from '#lib/config';
     import { Viewpane } from '#lib/ui';
-    import { Section, InfoCard, KVP, AsideBlock, TopicTag, MobileHeader, DesktopHeader, H1, MH1, H2, MH2 } from '#lib/components';
+    import { Section, InfoCard, KVP, AsideBlock, TopicTag, MobileHeader, DesktopHeader, H1, MH1, H2, MH2, ImageCard } from '#lib/components';
     import { PROJ_PAGECFG, PROJX_TILE, setPage, ABOUT_PAGECFGS, findicon, AppConfig } from '#lib/config';
     import { PROJECTS_INFO } from '#lib/data';
     import type { AssetPath } from '$app/types';
@@ -80,9 +80,18 @@
     {/snippet}
 
     {#snippet blocks()}
-        <KVP keytxt={"Description"} valuetxt={codeprj.full_description} {accentcolor} bullet={"none"}
+        <KVP keytxt={"Description"} valuetxt={codeprj.description} {accentcolor} bullet={"none"}
             sepchar={"-->"}
         />
+
+      {#if codeprj.attachments.length > 0}
+        <div class="imagerow">
+          {#each codeprj.attachments as att}
+            <ImageCard doc={att} alt={att.filename} />
+          {/each}
+        </div>
+      {/if}
+
         <AsideBlock blocks={tags} labeltxt={"Technologies/Stack"} {accentcolor}
             labeliconkey={"info"}
         />
@@ -120,7 +129,7 @@
     {/snippet}
 
     {#snippet blocks()}
-        <KVP keytxt={"Description"} valuetxt={sysprj.full_description} {accentcolor} bullet={"none"}
+        <KVP keytxt={"Description"} valuetxt={sysprj.description} {accentcolor} bullet={"none"}
             sepchar={"-->"}
         />
         <AsideBlock blocks={tags} labeltxt={"Technologies/Stack"} {accentcolor}
@@ -135,3 +144,20 @@
     {/snippet}
   {/each}
 {/snippet}
+
+
+
+<style>
+    /* Screenshots side by side, spanning the description's width. Each card grows by its
+       image's aspect ratio (--imgratio from ImageCard), so all images share one height. */
+    .imagerow {
+        display: flex;
+        align-items: flex-start;
+        align-self: stretch;
+        gap: 12px;
+    }
+    .imagerow > :global(.imagecard) {
+        flex: var(--imgratio, 1) 1 0;
+        min-width: 0;
+    }
+</style>

@@ -8,6 +8,7 @@
     import { CERTS_PAGECFG, CERT_TILE, setPage, ABOUT_PAGECFGS, findicon, AppConfig } from '#lib/config';
     import { Section, InfoCard, KVP, MobileHeader, DesktopHeader, H1, H2, MH1, MH2, IconTxtBtn } from '#lib/components';
     import type { AssetPath } from '$app/types';
+    import Quoteblock from '#lib/components/blocks/quoteblock.svelte';
 
     let pagecfg: AppPageCfgTemp = CERTS_PAGECFG;
     let sidebarcfg: AppPageSidebarCfgTemp = {
@@ -116,7 +117,6 @@
     {:else}
       <H1 htxt={"Educational Certificates"} eol={false} />
     {/if}
-    <!-- <Heading htxt={"Educational Certificates"} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} /> -->
 {/snippet}
 
 {#snippet sec_content_b()}
@@ -144,7 +144,6 @@
     {:else}
       <H1 htxt={"Background Checks / Security Clearances"} eol={false} />
     {/if}
-    <!-- <Heading htxt={"Background Checks / Security Clearances"} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} /> -->
 {/snippet}
 
 {#snippet sec_content_c()}
@@ -159,7 +158,6 @@
     {/snippet}
 
     {#snippet blocks()}
-
         <KVP keytxt={"Description"} valuetxt={crd_c.description} {accentcolor} bullet={"none"} sepchar={"-->"} />
     {/snippet}
 {/snippet}

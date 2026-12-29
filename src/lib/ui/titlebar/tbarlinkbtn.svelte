@@ -2,8 +2,8 @@
     import { asset } from "$app/paths";
     import type { AssetPath } from "$app/types";
     import type { AppIconTemp, LinkTypeOption, AppThemeOpt, ButtonIconSet } from "#lib";
-    import { AppState } from "#lib";
     import {
+        AppState,
         EMAIL_HOVER_ICON,
         EMAIL_DOL_NOFILL_ICON,
         EMAIL_LOD_NOFILL_ICON,
@@ -16,6 +16,15 @@
         GITHUB_HOVER_ICON,
         GITHUB_DOL_NOFILL_ICON,
         GITHUB_LOD_NOFILL_ICON,
+        HUGGINGFACE_DOL_NOFILL_ICON,
+        HUGGINGFACE_HOVER_ICON,
+        HUGGINGFACE_LOD_NOFILL_ICON,
+        PHONE_DOL_NOFILL_ICON,
+        PHONE_HOVER_ICON,
+        PHONE_LOD_NOFILL_ICON,
+        DISCORD_DOL_NOFILL_ICON,
+        DISCORD_HOVER_ICON,
+        DISCORD_LOD_NOFILL_ICON,
         X_HOVER_ICON,
         X_DOL_NOFILL_ICON,
         X_LOD_NOFILL_ICON
@@ -41,6 +50,12 @@
                 return { light: LINK_DOL_NOFILL_ICON, dark: LINK_LOD_NOFILL_ICON, hover: LINK_HOVER_ICON }
             case "LinkedIn":
                 return { light: LINKEDIN_DOL_NOFILL_ICON, dark: LINKEDIN_LOD_NOFILL_ICON, hover: LINKEDIN_HOVER_ICON }
+            case "Phone":
+                return { light: PHONE_DOL_NOFILL_ICON, dark: PHONE_LOD_NOFILL_ICON, hover: PHONE_HOVER_ICON }
+            case "Discord":
+                return { light: DISCORD_DOL_NOFILL_ICON, dark: DISCORD_LOD_NOFILL_ICON, hover: DISCORD_HOVER_ICON }
+            case "Hugging Face":
+                return { light: HUGGINGFACE_DOL_NOFILL_ICON, dark: HUGGINGFACE_LOD_NOFILL_ICON, hover: HUGGINGFACE_HOVER_ICON }
             case "X":
                 return { light: X_DOL_NOFILL_ICON, dark: X_LOD_NOFILL_ICON, hover: X_HOVER_ICON }
             default:
