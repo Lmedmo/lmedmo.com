@@ -1,11 +1,10 @@
 <script lang="ts">
     import type { BasicInfoTemp, LinkTemp } from "#lib/data";
     import type { AppPageCfgTemp, AppPageSidebarCfgTemp, AppThemeOpt } from "#lib/config";
-    import type { AssetPath } from "$app/types";
     import { asset } from '$app/paths';
     import { page } from "$app/state";
     import { innerWidth } from 'svelte/reactivity/window';
-    import { AppConfig, NODEGRID_L_TILE, NODEGRID_D_TILE, LMEDMO_GRAD_ICON, AppState, ABOUT_PAGECFGS, getPageByUrl } from "#lib/config";
+    import { AppConfig, NODEGRID_L_TILE, NODEGRID_D_TILE, AppState, ABOUT_PAGECFGS, getPageByUrl } from "#lib/config";
     import { BASIC_INFO } from "#lib/data";
     import { Titlebar, SidebarMenu, MobileActionBar } from "#lib/ui";
 
@@ -45,12 +44,10 @@
     let sidebarShown: boolean = $derived(sbtoggle || desktopUIshown);
     
     let fontpath = $derived(asset('fonts/fonts.css'));
-    const faviconpath = asset(`${LMEDMO_GRAD_ICON.pack}/${LMEDMO_GRAD_ICON.key}.svg` as AssetPath);
 </script>
 
 <svelte:head>
     <title>{`${info.first_name} ${info.last_name}`}</title>
-    <link rel="icon" href={faviconpath} />
     <meta name="description" content="Personal Website" />
 	<link rel="stylesheet" href={fontpath} />
 </svelte:head>
