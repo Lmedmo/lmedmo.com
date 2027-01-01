@@ -21,7 +21,6 @@ export interface JobTemp {
     employer: EmployerTemp;
     titles: string[];
     tenure: JobTenureTemp;
-    salary: string;
     duties: JobDutyTemp[];
     meta: InfoMetadataTemp;
 }
@@ -29,7 +28,7 @@ export interface JobTemp {
 
 //$ Employers
 export const EMPLOYER_CDI: EmployerTemp = {
-    companyname: "Churchill Downs Inc - Turfway Park + Newport Racing & Gaming",
+    companyname: "Churchill Downs Inc. + Turfway Park LLC.",
     industry: [ "Horse Racing", "Casino/Gaming" ],
     location: { city: "Florence", state: "KY", country: "USA" },
     phone: 0, // Check #'s - 8593713000 ?
@@ -128,7 +127,6 @@ export const JOBINFO_CDI: JobTemp = {
     employer: EMPLOYER_CDI,
     titles: [ "IT Specialist", "Systems Analyst" ],
     tenure: { start: "May 2024", is_current: false, end: "November 2025" },
-    salary: "$XX,XXX.00 annually — Will provide upon request",
     duties: CDI_DUTIES,
     meta: { 
         iconkey: "turfwayD", 
@@ -142,7 +140,6 @@ export const JOBINFO_TLPG: JobTemp = {
     employer: EMPLOYER_TLPG,
     titles: [ "IT Specialist", "Systems Engineer" ],
     tenure: { start: "October 2022", is_current: false, end: "July 2023" },
-    salary: "$XX,XXX.00 annually — Will provide upon request",
     duties: TLPG_DUTIES,
     meta: { 
         iconkey: "tlpg", 
@@ -156,7 +153,6 @@ export const JOBINFO_ABB: JobTemp = {
     employer: EMPLOYER_ABB,
     titles: [ "Lead Lab Technician" ],
     tenure: { start: "December 2019", is_current: false, end: "October 2022" },
-    salary: "$XX,XXX.00 annually — Will provide upon request",
     duties: ABB_DUTIES,
     meta: { 
         iconkey: "abb", 

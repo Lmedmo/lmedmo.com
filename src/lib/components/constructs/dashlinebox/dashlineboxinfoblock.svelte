@@ -124,7 +124,6 @@
         align-items: flex-start;
         flex: 1 0 0;
         border-radius: 20px;
-        corner-shape: squircle;
         border: 1px solid rgba(85, 204, 0, 0.40);
         background: linear-gradient(145deg, rgba(255, 255, 255, 0.80) 26.45%, rgba(255, 255, 255, 0.85) 56.88%, rgba(246, 246, 246, 0.39) 87.31%);
         background-blend-mode: multiply;
@@ -184,5 +183,11 @@
         align-items: center;
         flex: 1 0 0;
         border-radius: 1.5px;
+    }
+
+    /* Figma's corner smoothing at 60% (see "Smooth corners" in sectiontabs.svelte), at radii that look about as round as the
+       ones above. Browsers without corner-shape keep the round corners above. */
+    @supports (corner-shape: superellipse(1.78)) {
+        .contentcard { border-radius: 17.4px; corner-shape: superellipse(1.78); }
     }
 </style>

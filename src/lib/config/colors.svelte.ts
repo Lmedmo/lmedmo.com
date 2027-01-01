@@ -24,6 +24,11 @@ export function themetxt(theme: AppThemeOpt): string {
 export function themebodytxt(theme: AppThemeOpt): string {
     return theme === "dark" ? "#FFFFFF" : "#202020";
 }
+// Accent-colored text, e.g. list numbers. On light, bright accents such as the career yellow are toned
+// down a little so they stand out from the white cards but stay vibrant; darker accents stay as they are.
+export function themeaccenttxt(accentcolor: string, theme: AppThemeOpt): string {
+    return theme === "dark" ? accentcolor : `oklch(from ${accentcolor} min(l, 0.84) c h)`;
+}
 // Quote text sits on its own card: dark-grey on the light card, white on the dark card
 export function themequotetxt(theme: AppThemeOpt): string {
     return theme === "dark" ? "#FFFFFF" : "#505050";

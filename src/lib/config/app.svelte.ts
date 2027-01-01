@@ -1,3 +1,5 @@
+import { tick } from "svelte";
+import { innerWidth } from 'svelte/reactivity/window';
 import {
     ABOUT_PAGECFGS,
     ALL_PAGECFGS,
@@ -23,6 +25,8 @@ export type AppThemeOpt = "light" | "dark" | "none";
 export interface AppStateTemp {
     page: AppPageCfgTemp;
     theme: AppThemeOpt;
+    // The mobile section bar while it is at, or close to, the titlebar. The titlebar's fill then extends behind it.
+    sectionbar?: { left: number, right: number, top: number, bottom: number };
 }
 
 export interface AppConfigTemp {
@@ -58,6 +62,11 @@ export const AppConfig: AppConfigTemp = {
     ]
 };
 
+/** True on screens narrower than the desktop layout. Reactive: use it inside $derived or markup. */
+export function ismobile(): boolean {
+    return (innerWidth.current || AppConfig.desktopminwidth) < AppConfig.desktopminwidth;
+}
+
 export function defaultAppPage(): AppPageCfgTemp {
     let p = AppConfig.pages[0];
     return p
@@ -88,6 +97,31 @@ function applyColorScheme(theme: AppThemeOpt) {
     if (inBrowser) document.documentElement.style.colorScheme = theme === "dark" ? "dark" : "light";
 }
 
+// Waits until the page's images are ready to draw, but never longer than `limit` ms
+function imagesready(limit: number): Promise<unknown> {
+    const images = [...document.images].filter((img) => !img.complete).map((img) => img.decode().catch(() => {}));
+    return Promise.race([Promise.all(images), new Promise((done) => setTimeout(done, limit))]);
+}
+
+// Changes the theme with one smooth fade over the whole page: a View Transition takes a picture of the old theme
+// and fades it into the new one. That also covers what CSS can't animate itself, like gradients and icons.
+// The fade's time is set in +layout.svelte. Browsers without View Transitions change at once.
+function fadetotheme(theme: AppThemeOpt) {
+    const change = () => {
+        AppState.theme = theme;
+        applyColorScheme(theme);
+    };
+    if (!inBrowser || !document.startViewTransition) return change();
+
+    const fade = document.startViewTransition(async () => {
+        change();
+        await tick(); // the page now has the new theme's icons...
+        await imagesready(200); // ...which may still be loading: don't fade to empty spots
+    });
+    // Rejects when the fade is skipped (a hidden tab, or a quick second switch). The theme still changes.
+    fade.ready.catch(() => {});
+}
+
 export const AppState: AppStateTemp = $state({
     page: defaultAppPage(),
     theme: readSavedTheme() ?? systemTheme(),
@@ -98,24 +132,18 @@ applyColorScheme(AppState.theme);
 // While the user hasn't picked a theme explicitly, track live OS theme changes
 if (inBrowser) {
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
-        if (readSavedTheme() === null) {
-            AppState.theme = systemTheme();
-            applyColorScheme(AppState.theme);
-        }
+        if (readSavedTheme() === null) fadetotheme(systemTheme());
     });
 }
 
 export function setTheme(theme: AppThemeOpt) {
     console.log("[fn]: setTheme, [arg]: 'theme' = ", theme);
 
-    AppState.theme = theme;
-    applyColorScheme(theme);
+    if (theme !== AppState.theme) fadetotheme(theme);
 
     if (inBrowser && (theme === "light" || theme === "dark")) {
         try { window.localStorage.setItem(THEME_STORAGE_KEY, theme); } catch { /* storage blocked: choice lasts for this session only */ }
     }
-
-    console.log("[fn]: setTheme, [updated-state]: 'AppState' = ", $state.snapshot(AppState));
 }
 
 export function setPage(p: AppPageCfgTemp, s: AppPageSidebarCfgTemp) {

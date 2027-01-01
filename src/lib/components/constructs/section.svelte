@@ -42,7 +42,7 @@
                     toppad={2}
                     botpad={2}
                     leftpad={6}
-                    rightpad={10}
+                    rightpad={mobileUIshown ? 10 : 20}
                 />
             {/if}
             <div class="blockbox" style={maxW}>
@@ -59,7 +59,7 @@
         flex-direction: column;
         align-items: center;
         align-self: stretch;
-        padding: 0 25px 0 85px;
+        padding: 0 25px 0 85px; /* keep the same as .desktopheader, so the left edges line up */
     }
     .section.centered {
         padding: 0 85px;
@@ -79,8 +79,9 @@
         flex-direction: column;
         align-items: flex-start;
         width: 100%;
-        padding: 0 10px 0 16px;
+        padding: 0 10px 0 4px;
     }
+    .mobile:not(.centered) .container { padding-left: 16px; }
     .headingbox {
         display: flex;
         align-items: flex-start;
@@ -102,7 +103,7 @@
         align-self: stretch;
         flex: 1 0 0;
         min-width: 0;
-        gap: 30px;
+        gap: 60px; /* between the cards, and between them and other content */
         padding: 10px 0 15px 0;
     }
 </style>

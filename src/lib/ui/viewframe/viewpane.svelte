@@ -5,10 +5,11 @@
 
 <script lang="ts">
     import type { Snippet } from "svelte";
-    import { onMount } from "svelte";
+    import { untrack } from "svelte";
     import type { AppPageCfgTemp } from "#lib/config";
     import { innerWidth } from 'svelte/reactivity/window';
     import { AppConfig, AppState } from "#lib/config";
+    import PageTiles from "./pagetiles.svelte";
 
     let {
         header,
@@ -16,15 +17,20 @@
         pagecfg,
         tileimgpath,
         fxtargets = DEFAULT_FX_TARGETS,
+        fxkey,
     }: {
         header: Snippet,
         bodycontent: Snippet,
         pagecfg: AppPageCfgTemp,
         tileimgpath?: string,
         fxtargets?: string,
+        fxkey?: string,     // when this changes (e.g. the open tab), blocks new to the page fade in as on load
     } = $props();
 
     let theme = $derived(AppState.theme);
+
+    // Icon tiles move (pagetiles.svelte) in place of the still pattern
+    let moving: boolean = $derived(Boolean(tileimgpath?.includes("/icontiles/")));
 
     // Load-in fade: the page header, each section heading and each block in a section fade up in
     // turn (a page can pass its own fxtargets selector list). Blocks already on screen play on
@@ -35,11 +41,19 @@
     const FX_MAX = 900;   // longest load delay
     const FX_SCROLL_STEP = 100; // ms between blocks revealed together on scroll
 
-    onMount(() => {
+    // Effects run after the DOM has updated but before it is painted, so new blocks never flash first
+    $effect(() => {
+        fxkey;
+        return untrack(fadein);
+    });
+
+    function fadein(): (() => void) | undefined {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         // Skip matches nested inside another match (e.g. a section within a card), so nothing fades twice
         const all = Array.from(pane.querySelectorAll<HTMLElement>(fxtargets));
-        const els = all.filter(el => !all.some(other => other !== el && other.contains(el)));
+        const outer = all.filter(el => !all.some(other => other !== el && other.contains(el)));
+        // Blocks that stayed (the page header) don't play again; ones still waiting do need a new observer
+        const els = outer.filter(el => !el.classList.contains("vpfx") || el.classList.contains("fx-wait"));
         const canwait = "IntersectionObserver" in window;
         const waiting: HTMLElement[] = [];
         let i = 0;
@@ -63,7 +77,7 @@
         }, { rootMargin: "0px 0px -10% 0px" }); // start once a block is a little way onto the screen
         waiting.forEach(el => io.observe(el));
         return () => io.disconnect();
-    });
+    }
 
     // v4 viewpane layers, bottom to top:
     //   .viewpane       -> page gradient (pagecfg.colors.vpaneGrad)
@@ -88,7 +102,10 @@
 </script>
 
 
-<div class="viewpane" bind:this={pane} class:dark={theme === "dark"} class:mobile={mobileUIshown} style={panestyle}>
+<div class="viewpane" bind:this={pane} class:dark={theme === "dark"} class:mobile={mobileUIshown} class:moving style={panestyle}>
+  {#if moving && tileimgpath}
+    <PageTiles src={tileimgpath} />
+  {/if}
     <div class="contentcanvas">
         <div class="headerbox">
             {@render header()}
@@ -119,18 +136,34 @@
         --vp-hdr-top: rgba(255, 255, 255, 0.10);
         --vp-base: rgb(252, 252, 252);
         --vp-body: linear-gradient(180deg, var(--vp-base) 0%, var(--vp-base) 10%, rgba(252, 252, 252, 0.90) 60%, rgba(252, 252, 252, 0.98) 95%, #fff 100%);
-        --vp-shadow: 1px 2px 8px 2px rgba(112, 112, 112, 0.30);
-        --vp-rim: inset -2px -2px 3px 0 rgba(255, 255, 255, 0.50), inset 2px 2px 3px 0 rgba(255, 255, 255, 0.50);
+        /* Edges like the glass panes' (--glass-edges in +layout.svelte): a sharp bright line at the top and bottom with a
+           soft glow inside it, a thin shaded line down the sides, and a fine outline */
+        --vp-shadow: 0 0 1.5px 0 rgba(48, 48, 48, 0.28), 2px 4px 14px 0 rgba(48, 48, 48, 0.18);
+        --vp-rim:
+            inset 0 1.5px 1px -0.5px #FFFFFF,
+            inset 0 -1.5px 1px -0.5px #FFFFFF,
+            inset 0 10px 10px -7px rgba(255, 255, 255, 0.80),
+            inset 0 -10px 10px -7px rgba(255, 255, 255, 0.65),
+            inset 5px 0 7px -5px rgba(48, 48, 48, 0.22),
+            inset -5px 0 7px -5px rgba(48, 48, 48, 0.22);
     }
     .viewpane.dark {
         --vp-hdr-top: rgba(48, 48, 48, 0.10);
         --vp-base: rgb(32, 32, 32);
         --vp-body: linear-gradient(180deg, var(--vp-base) 0%, var(--vp-base) 10%, rgba(32, 32, 32, 0.90) 60%, rgba(16, 16, 16, 0.98) 95%, #000 100%);
-        --vp-shadow: 1px 2px 8px 2px rgba(0, 0, 0, 0.40); /* a true shadow; the grey one read as a halo on the dark page */
+        --vp-shadow: 2px 4px 16px 0 rgba(0, 0, 0, 0.45); /* a true shadow; a grey one reads as a halo on the dark page */
+        --vp-rim:
+            inset 0 1.5px 1px -0.5px rgba(255, 255, 255, 0.42),
+            inset 0 -1.5px 1px -0.5px rgba(255, 255, 255, 0.32),
+            inset 0 10px 10px -7px rgba(255, 255, 255, 0.16),
+            inset 0 -10px 10px -7px rgba(255, 255, 255, 0.12),
+            inset 1px 0 1px 0 rgba(255, 255, 255, 0.10),
+            inset -1px 0 1px 0 rgba(255, 255, 255, 0.10),
+            inset 9px 0 12px -8px rgba(0, 0, 0, 0.60),
+            inset -9px 0 12px -8px rgba(0, 0, 0, 0.60);
     }
     .viewpane.mobile {
         --vp-shadow: none; /* no glow behind the pane on mobile */
-        --vp-rim: inset 1px -1px 2px 0 rgba(255, 255, 255, 0.50), inset -2px 2px 3px 0 rgba(255, 255, 255, 0.45);
     }
 
     /* Layer 1: page gradient. Fills the width of .pagecontentbox. */
@@ -143,7 +176,6 @@
         min-width: 0;
         align-self: stretch;
         border-radius: 28px;
-        overflow: clip;
         background: var(--vp-grad);
         box-shadow: var(--vp-shadow);
         isolation: isolate; /* the tile blends with the page gradient only */
@@ -167,7 +199,25 @@
         mix-blend-mode: var(--vp-tile-mblend, overlay);
         opacity: var(--vp-tile-mop, 0.4);
     }
-    /* Inner white rim, drawn over the content */
+    .viewpane.moving::before { content: none; }
+    /* The moving tiles, blended like the still ones. Their canvas draws them at 1 / 1.8 of full strength, which leaves
+       room to light them up. */
+    .viewpane :global(.pagetiles) {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 0;
+        border-radius: 28px; /* the pane's; when not at an end of the pane, these corners are off the screen */
+        pointer-events: none;
+        mix-blend-mode: var(--vp-tile-blend, plus-lighter);
+        opacity: min(1, calc(var(--vp-tile-op, 0.18) * 1.8));
+    }
+    .viewpane.mobile :global(.pagetiles) {
+        mix-blend-mode: var(--vp-tile-mblend, overlay);
+        opacity: min(1, calc(var(--vp-tile-mop, 0.4) * 1.8));
+    }
+    /* The pane's edges, drawn over the content */
     .viewpane::after {
         content: "";
         position: absolute;
@@ -187,6 +237,7 @@
         min-width: 0;
         align-self: stretch;
         border-radius: 28px;
+        overflow: clip; /* here and not on .viewpane, see the smooth corners below */
     }
     /* Layer 3: theme overlay, split across header and body */
     /* Both boxes are stacking contexts (backdrop-filter), so .bodybox, coming later, would paint over
@@ -211,5 +262,17 @@
         padding-bottom: 80px;
         background: var(--vp-body);
         backdrop-filter: blur(2.5px);
+    }
+
+    /* Figma's corner smoothing at 60%: 1.6x the radius above, see "Smooth corners" in sectiontabs.svelte */
+    /* Every layer draws its own. Nothing may clip to that shape: on a page this tall, Chrome then leaves out large parts of
+       the background at 3x pixel density or when zoomed in. So .contentcanvas clips to the round corners, which lie just
+       outside the smooth corners. */
+    @supports (corner-shape: superellipse(1.78)) {
+        .viewpane { border-radius: 44.8px; corner-shape: superellipse(1.78); }
+        .viewpane::before, .viewpane::after { corner-shape: inherit; }
+        .headerbox { border-radius: 44.8px 44.8px 0 0; corner-shape: superellipse(1.78); }
+        .viewpane :global(.pagetiles) { border-radius: 44.8px; corner-shape: superellipse(1.78); }
+        .bodybox { border-radius: 0 0 44.8px 44.8px; corner-shape: superellipse(1.78); }
     }
 </style>

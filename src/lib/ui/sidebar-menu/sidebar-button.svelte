@@ -1,6 +1,5 @@
 <script lang="ts">
     import type { AppIconTemp, AppPageCfgTemp } from "#lib/config";
-    import { AppState } from "#lib/config";
     import { Iconblock } from "#lib/components";
 
     let { 
@@ -16,8 +15,6 @@
     let icon: AppIconTemp = $derived(linkpagecfg.iconset.std);
     let color = $derived(linkpagecfg.colors.main);
 
-    let darkmode = $derived(AppState.theme === "dark");
-
     let isActive = $derived(linkpagecfg.id === activepagecfg.id);
     let indicatorcolor = $derived(isActive ? `background: ${color}` : "background: transparent");
 
@@ -30,23 +27,19 @@
 
 
 
-{#if isActive}
-    <a class="menubutton" class:dark={darkmode} href={link}>
-        <div class="iconbox">
-            <Iconblock icon={icon} style={"side"} />
-        </div>
+<!-- One element for both states, so the animation carries on when a click makes this the active page.
+     Hover, focus and press are .glassbtn in +layout.svelte; the indicator stays still, so it keeps to the edge. -->
+<a class="menubutton glassbtn" class:selected={isActive} href={link} aria-label={txt} aria-current={isActive ? "page" : undefined}>
+    <div class="iconbox btnface">
+        <Iconblock icon={icon} style={"side"} />
+    </div>
 
-        <div class="indicatorbox">
-            <div class="indicator" style={indicatorcolor}></div>
-        </div>
-    </a>
-{:else}
-    <a class="menubutton" class:dark={darkmode} href={link}>
-        <div class="iconbox" id="normal">
-            <Iconblock icon={icon} style={"side"} />
-        </div>
-    </a>
-{/if}
+  {#if isActive}
+    <div class="indicatorbox">
+        <div class="indicator" style={indicatorcolor}></div>
+    </div>
+  {/if}
+</a>
 
 
 <style>
@@ -57,16 +50,11 @@
         align-items: center;
         gap: 2px;
         align-self: stretch;
-        border-radius: 11px;
+        border-radius: 14px;
     }
-    /* Hover pill: frosted light grey on light, smoked grey on dark (slightly rounder than resting state) */
     /* Active button: no right padding, the indicator sits flush on the pane edge */
     .menubutton:has(.indicatorbox) { padding-right: 0; }
-    .menubutton:hover {
-        border-radius: 14px;
-        background: rgba(250, 250, 250, 0.50);
-        box-shadow: 3px 1.5px 5px 0 rgba(77, 77, 77, 0.11);
-    }
+
     .iconbox {
         display: flex;
         box-sizing: border-box;

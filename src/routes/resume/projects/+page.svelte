@@ -1,13 +1,13 @@
+<!-- All content comes from cv-projects.md: "#" is a tab, "##" a project with its own card.
+     Edit that file to change the page. -->
 <script lang="ts">
-    import type { ProjectInfoTemp } from '#lib/data';
     import type { AppPageCfgTemp, AppPageSidebarCfgTemp } from '#lib/config';
-    import { Viewpane } from '#lib/ui';
-    import { Section, InfoCard, KVP, AsideBlock, TopicTag, MobileHeader, DesktopHeader, H1, MH1, H2, MH2, ImageCard } from '#lib/components';
-    import { PROJ_PAGECFG, PROJX_TILE, setPage, ABOUT_PAGECFGS, findicon, AppConfig } from '#lib/config';
-    import { PROJECTS_INFO } from '#lib/data';
     import type { AssetPath } from '$app/types';
     import { asset } from '$app/paths';
-    import { innerWidth } from 'svelte/reactivity/window';
+    import { Viewpane, SectionTabs } from '#lib/ui';
+    import { setPage, ABOUT_PAGECFGS, PROJ_PAGECFG, PROJX_TILE, findicon, ismobile } from '#lib/config';
+    import { Section, InfoCard, MdBlocks, MdEntry, MdLinks, MobileHeader, DesktopHeader, H1, H2 } from '#lib/components';
+    import { CV_PROJECTS } from '#lib/data/cv/index.ts';
 
     let pagecfg: AppPageCfgTemp = PROJ_PAGECFG;
     let sidebarcfg: AppPageSidebarCfgTemp = {
@@ -18,29 +18,26 @@
 
     setPage(pagecfg, sidebarcfg);
 
-    let deskminwidth = AppConfig.desktopminwidth;
-    let vfwidth: number = $derived(innerWidth.current ? innerWidth.current : deskminwidth);
-    let mobileUIshown: boolean = $derived(vfwidth < deskminwidth);
-
     let tileimgpath = PROJX_TILE;
     let accentcolor = pagecfg.colors.main;
+
+    // One tab per group, all marked <!--TAB--> in the file. An icon in the heading (:ci-KEY:) shows on its tab.
+    let tabs = CV_PROJECTS.groups.map((g) => ({ label: g.label, icon: g.iconkey ? findicon(g.iconkey) : undefined }));
+    let activetab: string = $state(tabs[0].label);
+    let shown = $derived(CV_PROJECTS.groups.filter((g) => g.label === activetab));
+
     let headericon = pagecfg.iconset.std;
     let headericonsrc = $derived(asset(`${headericon.pack}/${headericon.key}.svg` as AssetPath));
-
-    let prjx: ProjectInfoTemp[] = PROJECTS_INFO;
-
-    let codeprjx = prjx.filter(p =>  p.category === "app" || p.category === "site");
-    let sysprjx = prjx.filter(p => p.category === "lab");
 </script>
 
 
 <!--$ Page Formatter -->
-<Viewpane {header} {bodycontent} {pagecfg} {tileimgpath} />
+<Viewpane {header} {bodycontent} {pagecfg} {tileimgpath} fxkey={activetab} />
 
 
 <!--& Canvas Contents -->
 {#snippet header()}
-  {#if mobileUIshown}
+  {#if ismobile()}
     <MobileHeader hdrtxt={pagecfg.name} imgpath={headericonsrc} />
   {:else}
     <DesktopHeader hdrtxt={pagecfg.name} imgpath={headericonsrc} />
@@ -48,118 +45,30 @@
 {/snippet}
 
 {#snippet bodycontent()}
-    <Section content={sec_content_a} heading={sec_head_a} {accentcolor}
-        showblockspan={true}
-    />
-    <Section content={sec_content_b} heading={sec_head_b} {accentcolor}
-        showblockspan={true}
-    />
-{/snippet}
+    <SectionTabs {tabs} bind:selected={activetab} />
 
+  {#each shown as group (group.label)}
+    <Section {heading} {content} {accentcolor} showblockspan={true} />
 
-<!--) Section A ------------------------------------------------------------------>
-{#snippet sec_head_a()}
-  {#if mobileUIshown}
-    <MH1 htxt={"Software Development"} />
-  {:else}
-    <H1 htxt={"Software Development"} eol={false} />
-  {/if}
-  <!-- <Heading htxt={"Software Development"} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} /> -->
-{/snippet}
-
-{#snippet sec_content_a()}
-  {#each codeprjx as codeprj}
-    <InfoCard blocks={blocks} {accentcolor} htxtbox={htxtbox} />
-
-    {#snippet htxtbox()}
-      {#if mobileUIshown}
-        <MH2 htxt={codeprj.name} icon={findicon(codeprj.meta.iconkey)} />
-      {:else}
-        <H2 htxt={codeprj.name} icon={findicon(codeprj.meta.iconkey)} eol={false} />
-      {/if}
+    {#snippet heading()}
+        <H1 htxt={group.title} eol={false} />
     {/snippet}
 
-    {#snippet blocks()}
-        <KVP keytxt={"Description"} valuetxt={codeprj.description} {accentcolor} bullet={"none"}
-            sepchar={"-->"}
-        />
+    {#snippet content()}
+        <MdBlocks blocks={group.blocks} {accentcolor} />
 
-      {#if codeprj.attachments.length > 0}
-        <div class="imagerow">
-          {#each codeprj.attachments as att}
-            <ImageCard doc={att} alt={att.filename} />
-          {/each}
-        </div>
-      {/if}
+      {#each group.entries as project}
+        <InfoCard {htxtbox} {blocks} {accentcolor} />
 
-        <AsideBlock blocks={tags} labeltxt={"Technologies/Stack"} {accentcolor}
-            labeliconkey={"info"}
-        />
-
-        {#snippet tags()}
-          {#each codeprj.meta.topickeys as key}
-            <TopicTag keyword={key} />
-          {/each}
+        {#snippet htxtbox()}
+            <H2 htxt={project.name} icon={project.iconkey ? findicon(project.iconkey) : undefined} eol={false} />
+            <MdLinks entry={project} />
         {/snippet}
+
+        {#snippet blocks()}
+            <MdEntry entry={project} {accentcolor} />
+        {/snippet}
+      {/each}
     {/snippet}
   {/each}
 {/snippet}
-
-
-<!--) Section B ------------------------------------------------------------------>
-{#snippet sec_head_b()}
-  {#if mobileUIshown}
-    <MH1 htxt={"Systems, Networking, & Services"} />
-  {:else}
-    <H1 htxt={"Systems, Networking, & Services"} eol={false} />
-  {/if}
-    <!-- <Heading htxt={"Systems, Networking, & Services"} hlvl={"h1"} {accentcolor} {font} flovs={fc.hi ? fc.hi : fc.reg} /> -->
-{/snippet}
-
-{#snippet sec_content_b()}
-  {#each sysprjx as sysprj}
-    <InfoCard blocks={blocks} {accentcolor} htxtbox={htxtbox} />
-
-    {#snippet htxtbox()}
-      {#if mobileUIshown}
-        <MH2 htxt={sysprj.name} icon={findicon(sysprj.meta.iconkey)} />
-      {:else}
-        <H2 htxt={sysprj.name} icon={findicon(sysprj.meta.iconkey)} eol={false} />
-      {/if}
-    {/snippet}
-
-    {#snippet blocks()}
-        <KVP keytxt={"Description"} valuetxt={sysprj.description} {accentcolor} bullet={"none"}
-            sepchar={"-->"}
-        />
-        <AsideBlock blocks={tags} labeltxt={"Technologies/Stack"} {accentcolor}
-            labeliconkey={"info"}
-        />
-
-        {#snippet tags()}
-          {#each sysprj.meta.topickeys as key}
-            <TopicTag keyword={key} />
-          {/each}
-        {/snippet}
-    {/snippet}
-  {/each}
-{/snippet}
-
-
-
-<style>
-    /* Screenshots side by side, spanning the description's width. Each card grows by its
-       image's aspect ratio (--imgratio from ImageCard), so all images share one height.
-       Cards stop shrinking at ImageCard's min-width, and the row wraps instead (phones). */
-    .imagerow {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: flex-start;
-        align-self: stretch;
-        gap: 0 20px; /* row gap (when cards wrap on phones; the cards' own 4px padding still spaces them), column gap */
-        padding: 6px 0 0 8px; /* lines the leftmost card's border up with the text and the AsideBlock pane */
-    }
-    .imagerow > :global(.imagecard) {
-        flex: var(--imgratio, 1) 1 0;
-    }
-</style>

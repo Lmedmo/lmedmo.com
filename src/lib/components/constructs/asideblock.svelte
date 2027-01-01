@@ -3,7 +3,7 @@
     import { asset } from "$app/paths";
     import type { AssetPath } from "$app/types";
     import type { TextBlockCfgTemp } from "#lib/config";
-    import { Txt } from "#lib/components";
+    import { H4 } from "#lib/components";
     import { AppState, findicon, FONTCFG_SONO, INFO_ICON } from "#lib/config";
 
     let {
@@ -69,18 +69,14 @@
         ? `--strip: ${labelcolors.strip}; --labeltxt: ${labelcolors.text}; --arrowc: ${labelcolors.arrow}; --arrowmask: url("${arrowsrc}");`
         : `--arrowmask: url("${arrowsrc}");`));
 
-    let labelcfg: TextBlockCfgTemp = $derived({
+    // The label is an h4 in Sono; its size comes from the heading
+    let labelfont: Partial<TextBlockCfgTemp> = $derived({
         fontfam: FONTCFG_SONO.fontfamily,
-        size: 20,
         wght: 500,
         letspace: -1.2, // -6%
         color: labelcolors?.text ?? (dark ? "rgba(188, 188, 188, 0.70)" : "rgba(96, 96, 96, 0.70)"),
-        fontstyle: "normal",
-        txtalign: "left",
-        shdwstyle: "none",
         fxstyle: `font-variation-settings: "MONO" 1;
-                  font-feature-settings: "case" on, "ss03" on, "ss04" on, "ss05" on, "zero" on, "liga" off;
-                  white-space: nowrap;`
+                  font-feature-settings: "case" on, "ss03" on, "ss04" on, "ss05" on, "zero" on, "liga" off;`
     });
 </script>
 
@@ -90,7 +86,7 @@
         <div class="asidelabel" class:dark style={labelstyle}>
             <img class="labelicon" src={iconsrc} alt={icon.alt} width="26" height="26" />
             <div class="headingbox">
-                <Txt txt={labeltxt} txtstylecfg={labelcfg} />
+                <H4 htxt={labeltxt} font={labelfont} />
                 <span class="labelarrow" aria-hidden="true"></span>
             </div>
         </div>
@@ -195,5 +191,13 @@
         gap: 5px;
         align-self: stretch;
         flex-wrap: wrap;
+    }
+
+    /* Figma's corner smoothing at 60%: 1.6x the radius above, see "Smooth corners" in sectiontabs.svelte */
+    @supports (corner-shape: superellipse(1.78)) {
+        .colorpane { border-radius: 28.8px; corner-shape: superellipse(1.78); }
+        .asidelabel { border-radius: 14.4px; corner-shape: superellipse(1.78); }
+        .asidelabel.dark { border-radius: 17.6px; }
+        .asidelabel::before { corner-shape: inherit; }
     }
 </style>

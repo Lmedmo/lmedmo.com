@@ -1,4 +1,9 @@
-import { ABOUT_ICONS, COMMON_ICONS, CUSTOM_ICONS, QUESTION_L_ICON, TECH_ICONS, UI_ICONS } from '#lib/config';
+// Imported from the files directly: going through '#lib/config' would be circular
+import { ABOUT_ICONS } from './about';
+import { COMMON_ICONS } from './common';
+import { CUSTOM_ICONS, QUESTION_L_ICON } from './custom';
+import { TECH_ICONS } from './tech';
+import { UI_ICONS } from './ui';
 
 export * from './about';
 export * from './common';

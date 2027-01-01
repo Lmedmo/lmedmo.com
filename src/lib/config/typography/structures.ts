@@ -38,6 +38,7 @@ export interface AppFontDefinitionTemp {
 export interface TxtStyleDefTemp {
     style: FontStyleOpt;
     sz: number;
+    msz?: number; // mobile size, applied by Txt; same as sz if not given
     wght: number;
     letspace: number;
 }

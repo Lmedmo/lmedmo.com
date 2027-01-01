@@ -1,3 +1,4 @@
+<!-- Icon link button: the title bar's links, and the links beside headings on the résumé pages (mdlinks.svelte) -->
 <script lang="ts">
     import { asset } from "$app/paths";
     import type { AssetPath } from "$app/types";
@@ -28,15 +29,20 @@
         X_HOVER_ICON,
         X_DOL_NOFILL_ICON,
         X_LOD_NOFILL_ICON
-    } from "#lib";
+    } from "#lib/config";
 
     let {
     	type, // "GitHub" | "LinkedIn" | "X" | "Website" | "Email" | "Phone" | "Discord"
     	url,
+    	label = type, // For screen readers
     }: {
 		type: LinkTypeOption,
 		url: string,
+		label?: string,
     } = $props();
+
+    // Web pages open in a new tab; mailto: and tel: don't, which could leave an empty tab behind
+    let target = $derived(url.startsWith("http") ? "_blank" : undefined);
 
     let theme: AppThemeOpt = $derived(AppState.theme);
 
@@ -63,53 +69,63 @@
         }
     })
 
-    let hovered = $state(false)
-    
-    let linkicon: AppIconTemp = $derived.by(()=>{
-        if (hovered){
-            return iconset.hover
-        } else if (theme === "light"){
-            return iconset.light
-        } else {
-            return iconset.dark
-        }
-    });
+    let resticon: AppIconTemp = $derived(theme === "light" ? iconset.light : iconset.dark);
 
-    let iconsrc = $derived(asset(`${linkicon.pack}/${linkicon.key}.svg` as AssetPath))
-
-    function onmouseenter() {
-        hovered = true;
-    }
-    function onmouseleave() {
-        hovered = false;
+    function iconsrc(icon: AppIconTemp) {
+        return asset(`${icon.pack}/${icon.key}.svg` as AssetPath);
     }
 </script>
 
-<a class={"linkbtn"} href={url} {onmouseenter} {onmouseleave} target="_blank" rel="noopener noreferrer">
-    <img src={iconsrc} alt={linkicon.alt} />
+<!-- Both icons are always there, stacked, so CSS can fade between them: on hover (or keyboard focus) the
+     colored badge grows in over the plain icon, and the button lifts a little. It sinks while pressed. -->
+<a class="linkbtn" href={url} aria-label={label} {target} rel={target && "noopener noreferrer"}>
+    <img class="rest" src={iconsrc(resticon)} alt="" />
+    <img class="badge" src={iconsrc(iconset.hover)} alt="" fetchpriority="low" />
 </a>
 
 <style>
     .linkbtn {
-        display: flex;
-        flex-direction: column;
-        box-sizing: border-box;
-        background: none;
-        border: none;
-        aspect-ratio: 1/1;
+        display: grid;
         height: 40px;
         width: 40px;
-        justify-content: center;
-        align-items: center;
         flex-shrink: 0;
+        border-radius: 50%;
         cursor: pointer;
+        transition: transform 220ms var(--spring); /* --spring is set in +layout.svelte */
     }
     img {
-        display: flex;
-        box-sizing: border-box;
+        grid-area: 1 / 1; /* on top of each other */
         width: 100%;
         height: 100%;
-        justify-content: center;
-        align-items: center;
+        transition: opacity 160ms ease, transform 260ms var(--spring);
+    }
+    .badge {
+        opacity: 0;
+        transform: scale(0.55);
+    }
+
+    /* Active state. Hover only where there is a real pointer: on touch screens it would stick after a tap. */
+    @media (hover: hover) {
+        .linkbtn:hover { transform: translateY(-1px) scale(1.06); }
+        .linkbtn:hover .badge { opacity: 1; transform: none; }
+        .linkbtn:hover .rest { opacity: 0; }
+    }
+    .linkbtn:focus-visible {
+        outline: 2px solid #0080FF;
+        outline-offset: 2px;
+    }
+    .linkbtn:focus-visible .badge { opacity: 1; transform: none; }
+    .linkbtn:focus-visible .rest { opacity: 0; }
+
+    /* After hover, to win over it */
+    .linkbtn:active {
+        transform: scale(0.92);
+        transition-duration: 80ms;
+    }
+
+    /* Reduced motion: only the fade */
+    @media (prefers-reduced-motion: reduce) {
+        .linkbtn, .linkbtn:hover, .linkbtn:active, .badge { transform: none; }
+        img { transition: opacity 160ms ease; }
     }
 </style>

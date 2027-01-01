@@ -67,7 +67,7 @@ export const PROJINFO_XAMPSITE: ProjectInfoTemp = {
     description: "A Data Driven web app built with PHP, MySQL, & Apache HTTP Server. Completed as the final project of my CIT 253 course in college. The application is a basic demonstration of how to implement Models, Views, and Controllers in PHP.",
     attachments: [],
     meta: { 
-        iconkey: "xampL", 
+        iconkey: "xamp", 
         last_updated: "", 
         hide: false, 
         topickeys: [ "apache", "php", "mysql", "xamp" ],
@@ -81,7 +81,7 @@ export const PROJINFO_CFGMGRLAB: ProjectInfoTemp = {
     description: "Demonstrates the process of setting up MECM within a Hyper-V virtual machine environment, in addition to the essential functions of MECM including creating and deploying Windows 11 system images within a Active Directory Domain, creating software collections and deploying packages.",
     attachments: [],
     meta: { 
-        iconkey: "mecmL", 
+        iconkey: "mecm", 
         last_updated: "", 
         hide: false,            
         topickeys: [ "mssql", "hyperv", "windows", "mecm" ],

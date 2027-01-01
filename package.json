@@ -1,6 +1,6 @@
 {
 	"name": "lmedmo",
-	"version": "2.2.2",
+	"version": "3.0.0",
 	"private": true,
 	"type": "module",
 	"imports": {
@@ -19,7 +19,8 @@
 		"ship": "bun scripts/ship.ts",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
-		"check:scripts": "tsc -p scripts"
+		"check:scripts": "tsc -p scripts",
+		"check:cv": "bun --bun scripts/check-cv.ts"
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-auto": "^8.0.1",

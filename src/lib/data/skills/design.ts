@@ -41,7 +41,7 @@ export const SKILL_OTHERDES: SkillTemp = {
         iconkey: "design", 
         last_updated: "", 
         hide: false, 
-        topickeys: ["spline", "sketch"], 
+        topickeys: [ "spline", "sketch" ], 
         links: []
     }
 };

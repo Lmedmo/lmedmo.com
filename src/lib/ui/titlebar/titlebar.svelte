@@ -7,7 +7,8 @@
     import { innerWidth } from 'svelte/reactivity/window';
     import { AppConfig, getPageByUrl, AppState } from "#lib/config";
     import { Iconblock } from '#lib/components';
-    import { TbarNavBtn, TbarLinkBtn, TbarBtnDrawer } from "#lib/ui";
+    import { TbarNavBtn, TbarLinkBtn, TbarBtnDrawer, TbarLinkDrawer } from "#lib/ui";
+    import { barcutout, maskcutout } from '../cutout';
 
     let {
         title,
@@ -28,10 +29,40 @@
     let style = $derived(showdesktopstyle ? "justify-content: space-between;" : "justify-content: flex-start;");
     let darkmode: boolean = $derived(theme === "dark");
 
+    // The tabs are in the middle of the titlebar. When the links and the settings button don't fit to the right of them,
+    // the links roll up into a button with a drawer.
+    const MIN_GAP = 16; // px between the tabs and what is beside them
+    let barwidth: number = $state(0);
+    let navwidth: number = $state(0);
+    let titlewidth: number = $state(0);
+    // .rightgroup's width with all links shown: the settings button, the gap, and the links pane (see the CSS),
+    // plus the titlebar's own padding
+    let rightwidth: number = $derived(48 + 12 + (links.length * 40 + (links.length - 1) * 10 + 2 * 10) + 9);
+    let beside: number = $derived(barwidth / 2 - navwidth / 2 - MIN_GAP); // room on each side of the centered tabs
+    let linksrolledup: boolean = $derived(beside < rightwidth);
+    // The home page's title is wide: in the narrowest windows the tabs make way for it, into the room the links left
+    let navshift: number = $derived(Math.max(0, titlewidth + 9 - beside));
+
     let url = $derived(page.url.pathname);
     
     let currentPage: AppPageCfgTemp = $derived(getPageByUrl(url));
     let pageicon: AppIconTemp = $derived(currentPage.iconset.alt);
+
+    // Mobile pages with sections: the fill and blur grow over the last 40px before the section bar sticks below the
+    // titlebar, and then reach down to the bar's bottom edge. They leave an opening for the bar itself.
+    const HEIGHT = 64;      // px, the titlebar
+    const GROW_OVER = 40;   // px of scrolling
+    let bar = $derived(AppState.sectionbar);
+    let grown: number = $derived(bar ? Math.min(Math.max(1 - (bar.top - HEIGHT) / GROW_OVER, 0), 1) : 0);
+    // The fill is gone 65% of the way down, so it is taller than the part that shows; the blur ends just below the bar
+    let fillheight: number = $derived(bar ? HEIGHT + grown * (bar.bottom / 0.65 - HEIGHT) : HEIGHT);
+    let blurheight: number = $derived(bar ? HEIGHT + grown * (bar.bottom + 12 - HEIGHT) : HEIGHT);
+    let fillcutout = $derived(bar && grown > 0 ? barcutout(bar, tbwidth ?? 0, fillheight) : undefined);
+
+    // The mask fades the blur out. Full strength over the top 35%, or 55% behind both bars, so text between them is
+    // blurred too.
+    let fade = $derived(`linear-gradient(180deg, #000 ${35 + 20 * grown}%, transparent 100%)`);
+    let blurmask: string = $derived(bar && grown > 0 ? maskcutout(fade, bar) : fade);
 
     let mainpgs: AppPageCfgTemp[] = $derived(pages.filter((pg) => pg.parent === 0));
 </script>
@@ -40,11 +71,11 @@
 <!-- Fill behind the titlebar (desktop and mobile, Figma 2040:9723). It is a sibling rather than the titlebar's
      own background because the sticky titlebar is an isolated layer, so a blend mode set inside it could not
      mix with the page behind. -->
-<div class="tbarblur" aria-hidden="true"></div>
-<div class="tbarfill" class:dark={darkmode} aria-hidden="true"></div>
+<div class="tbarblur" aria-hidden="true" style="--h: {blurheight}px; mask: {blurmask};"></div>
+<div class="tbarfill" class:dark={darkmode} aria-hidden="true" style:--h="{fillheight}px" style:clip-path={fillcutout}></div>
 
-<div class="titlebar" class:dark={darkmode} class:desktop={showdesktopstyle} {style}>
-    <div class="pane titleboxpane" class:withtxt={currentPage.id === 0}>
+<div class="titlebar" class:dark={darkmode} class:desktop={showdesktopstyle} {style} bind:offsetWidth={barwidth}>
+    <div class="pane glasspane titleboxpane" class:withtxt={currentPage.id === 0} bind:offsetWidth={titlewidth}>
         <img class="icon" src={appiconsrc} alt={appicon.alt} />
 
         <div class="separatorbox">
@@ -59,7 +90,7 @@
     </div>
 
   {#if showdesktopstyle}
-    <div class="pane tbarnavpane">
+    <div class="pane glasspane tbarnavpane" style:margin-left="{navshift}px" bind:offsetWidth={navwidth}>
         {#each mainpgs as p}
             <TbarNavBtn tabpagecfg={p} activpgcfg={currentPage} />
         {/each}
@@ -67,11 +98,15 @@
 
     <div class="rightgroup">
         <TbarBtnDrawer />
-        <div class="pane tbarlinkpane">
+      {#if linksrolledup}
+        <TbarLinkDrawer {links} />
+      {:else}
+        <div class="pane glasspane tbarlinkpane">
             {#each links as link}
                 <TbarLinkBtn type={link.type} url={link.url} />
             {/each}
         </div>
+      {/if}
     </div>
   {/if}
 </div>
@@ -95,16 +130,16 @@
     .titlebar.desktop { padding: 8px 9px; }
 
     /* Blends the page into the browser UI: solid at the top edge, gone 65% of the way down.
-       Sticks with the titlebar, takes no space (the -64px margin), sits under the titlebar's panes
-       and ignores clicks. 64px = titlebar height on both layouts
+       Sticks with the titlebar, takes no space (the negative margin), sits under the titlebar's panes
+       and ignores clicks. Its height (--h, see the script) is normally 64px = titlebar height on both layouts
        (desktop 8px + 48px pane + 8px, mobile 9px + 48px pane + 7px). */
     .tbarfill {
         position: sticky;
         z-index: 9;
         top: 0;
         align-self: stretch;
-        height: 64px;
-        margin-bottom: -64px;
+        height: var(--h);
+        margin-bottom: calc(-1 * var(--h));
         pointer-events: none;
         background: linear-gradient(180deg,
             rgb(235, 235, 235) 0%,
@@ -132,47 +167,21 @@
         z-index: 8;
         top: 0;
         align-self: stretch;
-        height: 64px;
-        margin-bottom: -64px;
+        height: var(--h);
+        margin-bottom: calc(-1 * var(--h));
         pointer-events: none;
         -webkit-backdrop-filter: blur(6px);
         backdrop-filter: blur(6px);
-        -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 35%, transparent 100%);
-        mask-image: linear-gradient(180deg, #000 0%, #000 35%, transparent 100%);
+        /* The mask that fades it out is set in the script (blurmask) */
     }
 
-    /* Shared glass pane (titleboxpane, tbarnavpane, tbarlinkpane). Light = frosted white, dark = grey glass. */
+    /* Shared by titleboxpane, tbarnavpane and tbarlinkpane. Their glass is .glasspane in +layout.svelte. */
     .pane {
-        position: relative;
         display: flex;
         box-sizing: border-box;
         justify-content: center;
         align-items: center;
         border-radius: 28px;
-        background: radial-gradient(
-            50% 50% at 50% 50%,
-            rgba(255, 255, 255, 0.855) 35%,
-            rgba(255, 255, 255, 0.72) 90%,
-            rgba(255, 255, 255, 0.675) 100%
-        );
-        box-shadow:
-            4px 3px 10px 0 rgba(128, 128, 128, 0.20),
-            inset 3px 2px 5px 0 rgba(255, 255, 255, 0.60),
-            inset -3px -2px 5px 0 rgba(255, 255, 255, 0.60);
-        backdrop-filter: blur(1.5px);
-    }
-    .titlebar.dark .pane {
-        background: radial-gradient(
-            50% 50% at 50% 50%,
-            rgba(85, 85, 85, 0.57) 35%,
-            rgba(85, 85, 85, 0.48) 90%,
-            rgba(85, 85, 85, 0.45) 100%
-        );
-        box-shadow:
-            3px 3px 12px 0 rgba(85, 85, 85, 0.30),
-            inset 2px 2px 2px 0 rgba(255, 255, 255, 0.18),
-            inset -2px -2px 2px 0 rgba(255, 255, 255, 0.18);
-        backdrop-filter: blur(2.5px);
     }
 
     /* titleboxpane: app icon | separator | page icon (or title text on the home page) */

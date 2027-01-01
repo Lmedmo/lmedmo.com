@@ -76,6 +76,132 @@ export const GITHUB_HOVER_ICON: AppIconTemp = {
     pack: UI_ICON_PACK
 }
 
+// Arrows (previous and next section)
+export const ARROWCAPUP_DOL_ICON: AppIconTemp = {
+    key: "arrowcapup-o3D-L",
+    alt: "",
+    color: "#000000",
+    pack: UI_ICON_PACK
+}
+export const ARROWCAPUP_LOD_ICON: AppIconTemp = {
+    key: "arrowcapup-o3D-D",
+    alt: "",
+    color: "#000000",
+    pack: UI_ICON_PACK
+}
+export const ARROWCAPUP_D_NOFILL_ICON: AppIconTemp = {
+    key: "arrowcapup-o0F-D",
+    alt: "",
+    color: "#000000",
+    pack: UI_ICON_PACK
+}
+export const ARROWCAPUP_L_NOFILL_ICON: AppIconTemp = {
+    key: "arrowcapup-o0F-L",
+    alt: "",
+    color: "#000000",
+    pack: UI_ICON_PACK
+}
+export const ARROWLEFT_DOL_ICON: AppIconTemp = {
+    key: "arrowleft-o3D-L",
+    alt: "",
+    color: "#000000",
+    pack: UI_ICON_PACK
+}
+export const ARROWLEFT_LOD_ICON: AppIconTemp = {
+    key: "arrowleft-o3D-D",
+    alt: "",
+    color: "#000000",
+    pack: UI_ICON_PACK
+}
+export const ARROWLEFT_D_NOFILL_ICON: AppIconTemp = {
+    key: "arrowleft-o0F-D",
+    alt: "",
+    color: "#000000",
+    pack: UI_ICON_PACK
+}
+export const ARROWLEFT_L_NOFILL_ICON: AppIconTemp = {
+    key: "arrowleft-o0F-L",
+    alt: "",
+    color: "#000000",
+    pack: UI_ICON_PACK
+}
+export const ARROWRIGHT_DOL_ICON: AppIconTemp = {
+    key: "arrowright-o3D-L",
+    alt: "",
+    color: "#000000",
+    pack: UI_ICON_PACK
+}
+export const ARROWRIGHT_LOD_ICON: AppIconTemp = {
+    key: "arrowright-o3D-D",
+    alt: "",
+    color: "#000000",
+    pack: UI_ICON_PACK
+}
+export const ARROWRIGHT_D_NOFILL_ICON: AppIconTemp = {
+    key: "arrowright-o0F-D",
+    alt: "",
+    color: "#000000",
+    pack: UI_ICON_PACK
+}
+export const ARROWRIGHT_L_NOFILL_ICON: AppIconTemp = {
+    key: "arrowright-o0F-L",
+    alt: "",
+    color: "#000000",
+    pack: UI_ICON_PACK
+}
+
+// More (the titlebar's rolled up links)
+export const MORE_DOL_ICON: AppIconTemp = {
+    key: "more-o3D-L",
+    alt: "more-icon",
+    color: "#000000",
+    pack: UI_ICON_PACK
+}
+export const MORE_LOD_ICON: AppIconTemp = {
+    key: "more-o3D-D",
+    alt: "more-icon",
+    color: "#000000",
+    pack: UI_ICON_PACK
+}
+export const MORE_D_NOFILL_ICON: AppIconTemp = {
+    key: "more-o0F-D",
+    alt: "more-icon",
+    color: "#000000",
+    pack: UI_ICON_PACK
+}
+export const MORE_L_NOFILL_ICON: AppIconTemp = {
+    key: "more-o0F-L",
+    alt: "more-icon",
+    color: "#000000",
+    pack: UI_ICON_PACK
+}
+
+// Grid (section menu)
+export const GRID_DOL_ICON: AppIconTemp = {
+    key: "grid-o3D-L",
+    alt: "grid-icon",
+    color: "#000000",
+    pack: UI_ICON_PACK
+}
+export const GRID_LOD_ICON: AppIconTemp = {
+    key: "grid-o3D-D",
+    alt: "grid-icon",
+    color: "#000000",
+    pack: UI_ICON_PACK
+}
+export const GRID_D_NOFILL_ICON: AppIconTemp = {
+    key: "grid-o0F-D",
+    alt: "grid-icon",
+    color: "#000000",
+    pack: UI_ICON_PACK
+}
+export const GRID_L_NOFILL_ICON: AppIconTemp = {
+    key: "grid-o0F-L",
+    alt: "grid-icon",
+    color: "#000000",
+    pack: UI_ICON_PACK
+}
+
 // Home
 export const HOME_DOL_ICON: AppIconTemp = {
     key: "home-o3D-L",
@@ -333,6 +459,26 @@ export const UI_ICONS: AppIconTemp[] = [
     GITHUB_HOVER_ICON,
     GITHUB_DOL_NOFILL_ICON,
     GITHUB_LOD_NOFILL_ICON,
+    ARROWCAPUP_DOL_ICON,
+    ARROWCAPUP_LOD_ICON,
+    ARROWCAPUP_D_NOFILL_ICON,
+    ARROWCAPUP_L_NOFILL_ICON,
+    ARROWLEFT_DOL_ICON,
+    ARROWLEFT_LOD_ICON,
+    ARROWLEFT_D_NOFILL_ICON,
+    ARROWLEFT_L_NOFILL_ICON,
+    ARROWRIGHT_DOL_ICON,
+    ARROWRIGHT_LOD_ICON,
+    ARROWRIGHT_D_NOFILL_ICON,
+    ARROWRIGHT_L_NOFILL_ICON,
+    GRID_DOL_ICON,
+    GRID_LOD_ICON,
+    GRID_D_NOFILL_ICON,
+    GRID_L_NOFILL_ICON,
+    MORE_DOL_ICON,
+    MORE_LOD_ICON,
+    MORE_D_NOFILL_ICON,
+    MORE_L_NOFILL_ICON,
     HOME_DOL_ICON,
     HOME_LOD_ICON,
     HOME_D_NOFILL_ICON,

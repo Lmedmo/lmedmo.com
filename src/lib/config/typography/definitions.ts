@@ -52,6 +52,7 @@ export const BTN_SZ: number = 17;
 export const QT_SZ: number = 18;
 export const BOLD_SZ: number = 18;
 export const REG_SZ: number = 18;
+export const M_REG_SZ: number = 17;
 
 
 //& FONT DEFINITIONS ---------------------------------------------------------------------- */
@@ -63,8 +64,8 @@ export const FONTCFG_ALEO: AppFontDefinitionTemp = {
     hii:  { style: "normal", sz: H_II_SZ,  wght: 780, letspace: 0 },
     hiii: { style: "normal", sz: H_III_SZ, wght: 730, letspace: 0 },
     hiv:  { style: "normal", sz: H_IV_SZ,  wght: 450, letspace: 0 },
-    qt:   { style: "normal", sz: QT_SZ,    wght: 380, letspace: 0 },
-    reg:  { style: "normal", sz: REG_SZ,   wght: 375, letspace: 0.72 }
+    qt:   { style: "normal", sz: QT_SZ,    msz: M_REG_SZ, wght: 380, letspace: 0 },
+    reg:  { style: "normal", sz: REG_SZ,   msz: M_REG_SZ, wght: 375, letspace: 0.72 }
 }
 
 //% Be-Vietnam-Pro ------------------------------------------------------------- */
@@ -91,8 +92,8 @@ export const FONTCFG_MULISH: AppFontDefinitionTemp = {
     hiv:  {  style: "normal", sz: H_IV_SZ,  wght: 430, letspace: 0 },
     tab:  {  style: "normal", sz: TAB_SZ,   wght: 260, letspace: 0.18 },
     tbar: {  style: "normal", sz: TBAR_SZ,  wght: 400, letspace: 0.18 },
-    bold: {  style: "normal", sz: BOLD_SZ,  wght: 800, letspace: 0 },
-    reg:  {  style: "normal", sz: REG_SZ,   wght: 360, letspace: 0.18 }
+    bold: {  style: "normal", sz: BOLD_SZ,  msz: M_REG_SZ, wght: 800, letspace: 0 },
+    reg:  {  style: "normal", sz: REG_SZ,   msz: M_REG_SZ, wght: 360, letspace: 0.18 }
 }
 
 //% Geist-Pixel-Line ------------------------------------------------------------- */

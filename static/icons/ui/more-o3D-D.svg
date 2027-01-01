@@ -1,0 +1,21 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#disc)"><circle cx="64" cy="64" r="64" fill="url(#ball)"/></g>
+<g filter="url(#shape)" fill="url(#glyph)"><circle cx="64" cy="41" r="7.5"/><circle cx="64" cy="64" r="7.5"/><circle cx="64" cy="87" r="7.5"/></g>
+<defs>
+<linearGradient id="glyph" x1="30" y1="30" x2="98" y2="98" gradientUnits="userSpaceOnUse"><stop stop-color="#EDEDED"/><stop offset="1" stop-color="#D9D9D9"/></linearGradient>
+<filter id="shape" x="12" y="12" width="110" height="110" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="b"/>
+<feOffset in="b" dx="1.4" dy="1.4"/><feComposite in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0" result="light"/>
+<feOffset in="b" dx="-1.4" dy="-1.4"/><feComposite in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.12 0" result="shade"/>
+<feDropShadow in="SourceGraphic" dx="2" dy="2.4" stdDeviation="2" flood-color="#303030" flood-opacity="0.28" result="drop"/>
+<feMerge><feMergeNode in="drop"/><feMergeNode in="light"/><feMergeNode in="shade"/></feMerge>
+</filter>
+<radialGradient id="ball"><stop stop-color="#333333"/><stop offset="1" stop-color="#050505"/></radialGradient>
+<filter id="disc" x="0" y="0" width="128" height="128" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="4" result="b"/>
+<feOffset in="b" dx="4" dy="4"/><feComposite in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.42 0" result="light"/>
+<feOffset in="b" dx="-3" dy="-3"/><feComposite in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.18 0" result="rim"/>
+<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="light"/><feMergeNode in="rim"/></feMerge>
+</filter>
+</defs>
+</svg>

@@ -64,7 +64,7 @@ export const CRED_KCTCS: CertificateInfoTemp = {
     - Linux+ Prep Certification`,
     attachments: [],
     meta: {
-        iconkey: "kctcs",
+        iconkey: "gctc",
         last_updated: "",
         hide: false,
         topickeys: [],

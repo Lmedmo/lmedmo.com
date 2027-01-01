@@ -1,13 +1,13 @@
+<!-- All content comes from cv-career.md: each T1 line starts a job (T2: the employer), "####" the parts of its card.
+     Edit that file to change the page. -->
 <script lang="ts">
-    import { asset } from '$app/paths';
-    import { innerWidth } from 'svelte/reactivity/window';
-    import type { JobTemp } from '#lib/data';
     import type { AppPageCfgTemp, AppPageSidebarCfgTemp } from '#lib/config';
-    import { CAREER_INFO } from '#lib/data';
-    import { Viewpane } from '#lib/ui';
-    import { Section, DualTierHeading, InfoCard, KVP, MobileHeader, DesktopHeader } from '#lib/components';
-    import { CAREER_PAGECFG, CAREER_TILE, setPage, ABOUT_PAGECFGS, AppConfig } from '#lib/config';
     import type { AssetPath } from '$app/types';
+    import { asset } from '$app/paths';
+    import { Viewpane } from '#lib/ui';
+    import { setPage, ABOUT_PAGECFGS, CAREER_PAGECFG, CAREER_TILE, findicon, ismobile } from '#lib/config';
+    import { Section, DualTierHeading, InfoCard, MdEntry, MobileHeader, DesktopHeader } from '#lib/components';
+    import { CV_CAREER } from '#lib/data/cv/index.ts';
 
     let pagecfg: AppPageCfgTemp = CAREER_PAGECFG;
     let sidebarcfg: AppPageSidebarCfgTemp = {
@@ -17,26 +17,14 @@
     };
 
     setPage(pagecfg, sidebarcfg);
-    
-    let deskminwidth = AppConfig.desktopminwidth;
-    let vfwidth: number = $derived(innerWidth.current ? innerWidth.current : deskminwidth);
-    let mobileUIshown: boolean = $derived(vfwidth < deskminwidth);
 
     let tileimgpath = CAREER_TILE;
     let accentcolor = pagecfg.colors.main;
 
+    let jobs = CV_CAREER.groups.flatMap((g) => g.entries);
+
     let headericon = pagecfg.iconset.std;
     let headericonsrc = $derived(asset(`${headericon.pack}/${headericon.key}.svg` as AssetPath));
-
-    let jobs: JobTemp[] = CAREER_INFO;
-
-    let job_a = jobs[0];
-    let job_b = jobs[1];
-    let job_c = jobs[2];
-
-    let a_loc = job_a.employer.location.city + ", " + job_a.employer.location.state;
-    let b_loc = job_b.employer.location.city + ", " + job_b.employer.location.state;
-    let c_loc = job_c.employer.location.city + ", " + job_c.employer.location.state;
 </script>
 
 
@@ -46,87 +34,27 @@
 
 <!--& Canvas Contents -->
 {#snippet header()}
-  {#if mobileUIshown}
+  {#if ismobile()}
     <MobileHeader hdrtxt={pagecfg.name} imgpath={headericonsrc} />
   {:else}
     <DesktopHeader hdrtxt={pagecfg.name} imgpath={headericonsrc} />
   {/if}
 {/snippet}
 
-
 {#snippet bodycontent()}
-    <Section content={sec_content_a} heading={sec_head_a} {accentcolor}
-        showblockspan={true}
-    />
-    <Section content={sec_content_b} heading={sec_head_b} {accentcolor}
-        showblockspan={true}
-    />
-    <Section content={sec_content_c} heading={sec_head_c} {accentcolor}
-        showblockspan={true}
-    />
-{/snippet}
+  {#each jobs as job}
+    <Section {heading} {content} {accentcolor} showblockspan={true} />
 
+    {#snippet heading()}
+        <DualTierHeading t1={job.tier1} t2={job.tier2} iconkey={job.iconkey} {accentcolor} />
+    {/snippet}
 
-<!--) Section A ------------------------------------------------------->
-{#snippet sec_head_a()}
-    <DualTierHeading mainhtxts={job_a.titles} subhtxt={job_a.employer.companyname} {accentcolor} iconkey={job_a.meta.iconkey} />
-{/snippet}
-
-{#snippet sec_content_a()}
-    <InfoCard blocks={blocks} {accentcolor} />
+    {#snippet content()}
+        <InfoCard {blocks} {accentcolor} />
+    {/snippet}
 
     {#snippet blocks()}
-        <KVP {accentcolor} keytxt={"Tenure:"} valuetxt={`
-            ${job_a.tenure.start} - ${job_a.tenure.is_current ? "Current" : job_a.tenure.end}
-        `} />
-        <KVP {accentcolor} keytxt={"Location:"} valuetxt={a_loc} />
-        <KVP {accentcolor} keytxt={"Salary:"} valuetxt={job_a.salary} />
-        <KVP {accentcolor} keytxt={"Duties:"} valuetxt={""} />
-        {#each job_a.duties as duty}
-            <KVP {accentcolor} keytxt={duty.label + ":"} valuetxt={duty.description} bullet={"deltaarrow"} indentlvl={1} />
-        {/each}
+        <MdEntry entry={job} {accentcolor} />
     {/snippet}
+  {/each}
 {/snippet}
-
-<!--) Section B ------------------------------------------------------->
-{#snippet sec_head_b()}
-    <DualTierHeading mainhtxts={job_b.titles} subhtxt={job_b.employer.companyname} {accentcolor} iconkey={job_b.meta.iconkey} />
-{/snippet}
-
-{#snippet sec_content_b()}
-    <InfoCard blocks={blocks} {accentcolor} />
-
-    {#snippet blocks()}
-        <KVP {accentcolor} keytxt={"Tenure:"} valuetxt={`
-            ${job_b.tenure.start} - ${job_b.tenure.is_current ? "Current" : job_b.tenure.end}
-        `} />
-        <KVP {accentcolor} keytxt={"Location:"} valuetxt={b_loc} />
-        <KVP {accentcolor} keytxt={"Salary:"} valuetxt={job_b.salary} />
-        <KVP {accentcolor} keytxt={"Duties:"} valuetxt={""} />
-        {#each job_b.duties as duty}
-            <KVP {accentcolor} keytxt={duty.label + ":"} valuetxt={duty.description} bullet={"deltaarrow"} indentlvl={1} />
-        {/each}
-    {/snippet}
-{/snippet}
-
-<!--) Section C ------------------------------------------------------->
-{#snippet sec_head_c()}
-    <DualTierHeading mainhtxts={job_c.titles} subhtxt={job_c.employer.companyname} {accentcolor} iconkey={job_c.meta.iconkey} />
-{/snippet}
-
-{#snippet sec_content_c()}
-    <InfoCard blocks={blocks} {accentcolor} />
-
-    {#snippet blocks()}
-        <KVP {accentcolor} keytxt={"Tenure:"} valuetxt={`
-            ${job_c.tenure.start} - ${job_c.tenure.is_current ? "Current" : job_c.tenure.end}
-        `} />
-        <KVP {accentcolor} keytxt={"Location:"} valuetxt={c_loc} />
-        <KVP {accentcolor} keytxt={"Salary:"} valuetxt={job_c.salary} />
-        <KVP {accentcolor} keytxt={"Duties:"} valuetxt={""} />
-        {#each job_c.duties as duty}
-            <KVP {accentcolor} keytxt={duty.label} valuetxt={duty.description} bullet={"deltaarrow"} indentlvl={1} />
-        {/each}
-    {/snippet}
-{/snippet}
-

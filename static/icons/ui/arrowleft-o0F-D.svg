@@ -1,0 +1,13 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#shape)" stroke="url(#glyph)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"><path d="M95 64H34M58 39L33 64L58 89"/></g>
+<defs>
+<linearGradient id="glyph" x1="26.5" y1="26.5" x2="101.5" y2="101.5" gradientUnits="userSpaceOnUse"><stop stop-color="#262626"/><stop offset="1" stop-color="#444444"/></linearGradient>
+<filter id="shape" x="12" y="12" width="110" height="110" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="b"/>
+<feOffset in="b" dx="1.4" dy="1.4"/><feComposite in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.3 0" result="light"/>
+<feOffset in="b" dx="-1.4" dy="-1.4"/><feComposite in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.45 0" result="shade"/>
+<feDropShadow in="SourceGraphic" dx="2" dy="2.4" stdDeviation="2" flood-color="#303030" flood-opacity="0.28" result="drop"/>
+<feMerge><feMergeNode in="drop"/><feMergeNode in="light"/><feMergeNode in="shade"/></feMerge>
+</filter>
+</defs>
+</svg>

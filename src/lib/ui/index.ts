@@ -5,3 +5,4 @@ export * from './viewframe';
 export * from './error';
 export * from './canvasnav';
 export * from './sectiontabs';
+export { default as PageScrollbar } from './pagescrollbar.svelte';

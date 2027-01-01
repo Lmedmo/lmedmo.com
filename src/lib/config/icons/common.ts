@@ -5,13 +5,13 @@ const COMMON_ICON_PACK = "icons/common";
 export const ADOBECC_RB_ICON: AppIconTemp = {
     key: "adobeccRb",
     alt: "adobeccRb-icon",
-    color: "#000000",
+    color: "#E5252E",
     pack: COMMON_ICON_PACK
 }
 export const ADOBECC_RED_ICON: AppIconTemp = {
     key: "adobeccRed",
     alt: "adobeccRed-icon",
-    color: "#000000",
+    color: "#E5252E",
     pack: COMMON_ICON_PACK
 }
 export const AMAZON_ICON: AppIconTemp = {
@@ -113,7 +113,7 @@ export const ATT_ICON: AppIconTemp = {
 export const AUTODESK_ICON: AppIconTemp = {
     key: "autodeskL",
     alt: "autodesk-icon",
-    color: "#000000",
+    color: "#3A4DA8",
     pack: COMMON_ICON_PACK
 }
 export const BLOCK_COMMON_ICON: AppIconTemp = {
@@ -239,7 +239,7 @@ export const DUKEENERGY_ICON: AppIconTemp = {
 export const EDGE_L_ICON: AppIconTemp = {
     key: "edgeL",
     alt: "edgeL-icon",
-    color: "#000000",
+    color: "#0E8FC8",
     pack: COMMON_ICON_PACK
 }
 export const FACEBOOK_ICON: AppIconTemp = {
@@ -353,19 +353,19 @@ export const INSTAGRAM_ICON: AppIconTemp = {
 export const INTERNETEXPLORER_ICON: AppIconTemp = {
     key: "internetexplorer",
     alt: "internetexplorer-icon",
-    color: "#000000",
+    color: "#1EBBEE",
     pack: COMMON_ICON_PACK
 }
 export const IVANTI_ICON: AppIconTemp = {
     key: "ivanti",
     alt: "ivanti-icon",
-    color: "#000000",
+    color: "#E0322B",
     pack: COMMON_ICON_PACK
 }
 export const IVANTI_SQRS_ICON: AppIconTemp = {
     key: "ivantiSqrs",
     alt: "ivantiSqrs-icon",
-    color: "#000000",
+    color: "#E0322B",
     pack: COMMON_ICON_PACK
 }
 export const KEYNOTE_ICON: AppIconTemp = {
@@ -425,91 +425,91 @@ export const MS_CERT_ICON: AppIconTemp = {
 export const MS_EXCEL_ICON: AppIconTemp = {
     key: "excel",
     alt: "excel-icon",
-    color: "#000000",
+    color: "#1E8A3C",
     pack: COMMON_ICON_PACK
 }
 export const MS_EXCHANGE_ICON: AppIconTemp = {
     key: "exchange",
     alt: "exchange-icon",
-    color: "#000000",
+    color: "#0F78D4",
     pack: COMMON_ICON_PACK
 }
 export const MS_LOOP_ICON: AppIconTemp = {
     key: "loop",
     alt: "loop-icon",
-    color: "#000000",
+    color: "#7A1FE8",
     pack: COMMON_ICON_PACK
 }
 export const MS_OFFICE_L_ICON: AppIconTemp = {
     key: "m365L",
     alt: "m365-icon",
-    color: "#000000",
+    color: "#6C5BC9",
     pack: COMMON_ICON_PACK
 }
 export const MS_ONEDRIVE_L_ICON: AppIconTemp = {
     key: "onedriveL",
     alt: "onedriveL-icon",
-    color: "#000000",
+    color: "#0F8BF5",
     pack: COMMON_ICON_PACK
 }
 export const MS_ONENOTE_ICON: AppIconTemp = {
     key: "onenote",
     alt: "onenote-icon",
-    color: "#000000",
+    color: "#A832D0",
     pack: COMMON_ICON_PACK
 }
 export const MS_OUTLOOK_ICON: AppIconTemp = {
     key: "outlook",
     alt: "outlook-icon",
-    color: "#000000",
+    color: "#1A7FE8",
     pack: COMMON_ICON_PACK
 }
 export const MS_POWERAPPS_ICON: AppIconTemp = {
     key: "powerapps",
     alt: "powerapps-icon",
-    color: "#000000",
+    color: "#9B2F86",
     pack: COMMON_ICON_PACK
 }
 export const MS_POWERAUTOMATE_ICON: AppIconTemp = {
     key: "powerautomate",
     alt: "powerautomate-icon",
-    color: "#000000",
+    color: "#2B74E8",
     pack: COMMON_ICON_PACK
 }
 export const MS_POWERPOINT_ICON: AppIconTemp = {
     key: "powerpoint",
     alt: "powerpoint-icon",
-    color: "#000000",
+    color: "#E0402A",
     pack: COMMON_ICON_PACK
 }
 export const MS_SHAREPOINT_ICON: AppIconTemp = {
     key: "sharepoint",
     alt: "sharepoint-icon",
-    color: "#000000",
+    color: "#038387",
     pack: COMMON_ICON_PACK
 }
 export const MS_STORE_ICON: AppIconTemp = {
     key: "msstore",
     alt: "msstore-icon",
-    color: "#000000",
+    color: "#0F62A8",
     pack: COMMON_ICON_PACK
 }
 export const MS_STORE_L_ICON: AppIconTemp = {
     key: "msstoreL",
     alt: "msstoreL-icon",
-    color: "#000000",
+    color: "#0F62A8",
     pack: COMMON_ICON_PACK
 }
 export const MS_TEAMS_ICON: AppIconTemp = {
     key: "teams",
     alt: "teams-icon",
-    color: "#000000",
+    color: "#5B5FD9",
     pack: COMMON_ICON_PACK
 }
 export const MS_WORD_ICON: AppIconTemp = {
     key: "word",
     alt: "word-icon",
-    color: "#000000",
+    color: "#1E5BE0",
     pack: COMMON_ICON_PACK
 }
 export const NETFLIX_ICON: AppIconTemp = {
@@ -611,7 +611,7 @@ export const SERVICENOW_ICON: AppIconTemp = {
 export const SKETCH_ICON: AppIconTemp = {
     key: "sketch",
     alt: "sketch-icon",
-    color: "#000000",
+    color: "#F09A00",
     pack: COMMON_ICON_PACK
 }
 export const SLACK_ICON: AppIconTemp = {
@@ -629,13 +629,13 @@ export const SPECTRUM_ICON: AppIconTemp = {
 export const SPLINE_D_ICON: AppIconTemp = {
     key: "splineD",
     alt: "splineD-icon",
-    color: "#000000",
+    color: "#E234E0",
     pack: COMMON_ICON_PACK
 }
 export const SPLINE_L_ICON: AppIconTemp = {
     key: "splineL",
     alt: "splineL-icon",
-    color: "#000000",
+    color: "#E234E0",
     pack: COMMON_ICON_PACK
 }
 export const SPOTIFY_ICON: AppIconTemp = {
@@ -797,7 +797,7 @@ export const VISA_ICON: AppIconTemp = {
 export const VISIO_ICON: AppIconTemp = {
     key: "visio",
     alt: "visio-icon",
-    color: "#000000",
+    color: "#2A5FC0",
     pack: COMMON_ICON_PACK
 }
 export const WELLSFARGO_ICON: AppIconTemp = {

@@ -1,7 +1,7 @@
 <script lang="ts">
-    import { blur, fly } from "svelte/transition";
+    import { cubicOut } from "svelte/easing";
+    import { prefersReducedMotion } from "svelte/motion";
     import type { AppPageCfgTemp } from "#lib/config";
-    import { AppState } from "#lib/config";
     import MenuButton from "./sidebar-button.svelte";
 
     let {
@@ -16,14 +16,12 @@
 
     let activepagecfg: AppPageCfgTemp = $derived(currentpage);
 
-    let darkmode = $derived(AppState.theme === "dark");
-
     let style: string = $derived.by(() => {
         let s = "";
         if (normalposition) {
             s = `
                 position: relative;
-                padding-left: 15px;
+                padding-left: 17px; /* 10px inside the page pane (+layout.svelte) */
                 padding-bottom: 15px;
             `;
         } else {
@@ -38,11 +36,32 @@
         }
         return s
     });
+
+    // Slides in from the left edge while it grows and fades in, goes just past its place and settles:
+    // the same curve as --spring in +layout.svelte. It slides out without the spring, and a bit faster.
+    // Closing it halfway turns it around from where it is.
+    const springout = (t: number) => 1 + 1.6 * (t - 1) ** 3 + 0.6 * (t - 1) ** 2;
+
+    function slidein(_node: Element) {
+        return (options?: { direction: string }) => {
+            const opening = options?.direction === "in";
+            return {
+                duration: prefersReducedMotion.current ? 0 : opening ? 240 : 180,
+                easing: opening ? springout : cubicOut,
+                // 16px: the gap between the sidebar and the edge of the screen
+                css: (t: number, u: number) => `
+                    transform: translateX(calc(${-u} * (100% + 16px))) scale(${0.9 + 0.1 * t});
+                    --fade: ${Math.min(t, 1)};
+                `,
+            };
+        };
+    }
 </script>
 
 
-<div class="sidebarnav" {style} transition:fly={{ x: -100, duration: 100 }} >
-    <div class="buttonbar" class:dark={darkmode} transition:blur={{ duration: 50 }}>
+<div class="sidebarnav" class:desktop={normalposition} {style}>
+    <!-- Its glass and its buttons fade each by themselves (--fade): a half-transparent pane would switch off its blur -->
+    <div class="buttonbar glasspane" transition:slidein>
       {#each pages as pg}
         <MenuButton linkpagecfg={pg} {activepagecfg} />
       {/each}
@@ -59,7 +78,9 @@
         align-items: center;
         flex: 1 0 0;
     }
+    /* Its glass is .glasspane in +layout.svelte */
     .buttonbar {
+        --glass-blur: 8px;
         display: flex;
         box-sizing: border-box;
         flex-direction: column;
@@ -68,18 +89,12 @@
         align-items: flex-start;
         gap: 20px;
         border-radius: 28px;
-        background: rgba(224, 224, 224, 0.45);
-        box-shadow:
-            10px 6px 35px 0 rgba(85, 85, 85, 0.20),
-            2px 2px 5px 0 rgba(255, 255, 255, 0.60) inset,
-            -2px -2px 5px 0 rgba(255, 255, 255, 0.60) inset;
-        backdrop-filter: blur(11px);
+        transform-origin: left center; /* for slidein */
     }
-    .buttonbar.dark {
-        background: rgba(85, 85, 85, 0.50);
-        box-shadow:
-            10px 6px 35px 0 rgba(85, 85, 85, 0.20),
-            3px 2px 4px 0 rgba(255, 255, 255, 0.20) inset,
-            -3px -2px 3px 0 rgba(255, 255, 255, 0.16) inset;
-    }
+    .buttonbar > :global(*) { opacity: var(--fade, 1); }
+    /* Desktop: a bit wider, with more room around the icons for the hover glass and the indicator of the open page */
+    .desktop .buttonbar { padding: 20px 6px; border-radius: 32px; } /* half its width: round ends */
+    .desktop .buttonbar > :global(.menubutton) { padding: 6px; border-radius: 16px; }
+    .desktop .buttonbar > :global(.menubutton.selected) { padding-right: 0; }
+    .desktop .buttonbar > :global(.menubutton > .indicatorbox) { margin-left: auto; }
 </style>

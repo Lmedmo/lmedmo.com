@@ -8,7 +8,7 @@ export const SKILL_WINADMIN: SkillTemp = {
         iconkey: "winserverL", 
         last_updated: "", 
         hide: false, 
-        topickeys: ["mssql"], 
+        topickeys: [ "mssql" ], 
         links: []
     }
 };

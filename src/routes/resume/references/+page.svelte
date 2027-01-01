@@ -1,13 +1,13 @@
+<!-- All content comes from cv-references.md: "#" is a person, with their own section and card.
+     Edit that file to change the page. -->
 <script lang="ts">
-    import { asset } from '$app/paths';
-    import { innerWidth } from 'svelte/reactivity/window';
-    import type { ReferenceInfoTemp } from '#lib/data';
-    import type { AppPageCfgTemp, AppPageSidebarCfgTemp, TxtStyleDefTemp } from '#lib/config';
-    import { REFS_INFO } from '#lib/data';
-    import { Viewpane } from '#lib/ui';
-    import { Section, Heading, InfoCard, KVP, Quote, EmailBtn, MobileHeader, DesktopHeader, IconTxtBtn } from '#lib/components';
-    import { FONTCFG_MULISH, REFS_PAGECFG, REFS_TILE, setPage, ABOUT_PAGECFGS, findicon, AppConfig } from '#lib/config';
+    import type { AppPageCfgTemp, AppPageSidebarCfgTemp } from '#lib/config';
     import type { AssetPath } from '$app/types';
+    import { asset } from '$app/paths';
+    import { Viewpane } from '#lib/ui';
+    import { setPage, ABOUT_PAGECFGS, REFS_PAGECFG, REFS_TILE, FONTCFG_MULISH, findicon, ismobile } from '#lib/config';
+    import { Section, Heading, InfoCard, MdEntry, MdLinks, MobileHeader, DesktopHeader } from '#lib/components';
+    import { CV_REFERENCES } from '#lib/data/cv/index.ts';
 
     let pagecfg: AppPageCfgTemp = REFS_PAGECFG;
     let sidebarcfg: AppPageSidebarCfgTemp = {
@@ -18,28 +18,16 @@
 
     setPage(pagecfg, sidebarcfg);
 
-    let deskminwidth = AppConfig.desktopminwidth;
-    let vfwidth: number = $derived(innerWidth.current ? innerWidth.current : deskminwidth);
-    let mobileUIshown: boolean = $derived(vfwidth < deskminwidth);
-
     let tileimgpath = REFS_TILE;
     let accentcolor = pagecfg.colors.main;
+    let people = CV_REFERENCES.groups.flatMap((g) => g.entries);
+
+    // Smaller on mobile, to leave room for the link buttons
+    let namefont = { ...(FONTCFG_MULISH.hi ?? FONTCFG_MULISH.reg), msz: 32 };
+
     let headericon = pagecfg.iconset.std;
-    let headingicon = pagecfg.iconset.alt;
+    let headingicon = findicon(pagecfg.iconset.alt.key);
     let headericonsrc = $derived(asset(`${headericon.pack}/${headericon.key}.svg` as AssetPath));
-
-    let font = "Mulish";
-    let flovs: TxtStyleDefTemp = FONTCFG_MULISH.hi ? FONTCFG_MULISH.hi : FONTCFG_MULISH.reg;
-
-    let refs: ReferenceInfoTemp[] = REFS_INFO;
-
-    let ref_a = refs[0];
-    let ref_b = refs[1];
-    let ref_c = refs[2];
-
-    let aname = ref_a.first_name + " " + ref_a.last_name;
-    let bname = ref_b.first_name + " " + ref_b.last_name;
-    let cname = ref_c.first_name + " " + ref_c.last_name;
 </script>
 
 
@@ -49,7 +37,7 @@
 
 <!--& Canvas Contents -->
 {#snippet header()}
-  {#if mobileUIshown}
+  {#if ismobile()}
     <MobileHeader hdrtxt={pagecfg.name} imgpath={headericonsrc} />
   {:else}
     <DesktopHeader hdrtxt={pagecfg.name} imgpath={headericonsrc} />
@@ -57,91 +45,25 @@
 {/snippet}
 
 {#snippet bodycontent()}
-    <Section content={sec_content_a} heading={sec_head_a} {accentcolor}
-        showblockspan={true}
-    />
-    <Section content={sec_content_b} heading={sec_head_b} {accentcolor}
-        showblockspan={true}
-    />
-    <Section content={sec_content_c} heading={sec_head_c} {accentcolor}
-        showblockspan={true}
-    />
-{/snippet}
+  {#each people as person}
+    <Section {heading} {content} {accentcolor} showblockspan={true} />
 
-
-<!--) Section A ------------------------------------------------------------------>
-{#snippet sec_head_a()}
-    <Heading htxt={aname} hlvl={"alt_h1"} {font} {flovs} {accentcolor}
-        icon={findicon(headingicon.key)}
-        showiconpane={false}
-        sepchar={"arrowcap"}
-        buttons={hbtns}
-    />
-    {#snippet hbtns()}
-        <EmailBtn color={accentcolor} size={56} />
+    {#snippet heading()}
+        <Heading htxt={person.name} hlvl="alt_h1" font="Mulish" flovs={namefont}
+            icon={headingicon} sepchar="arrowcap" {accentcolor} {buttons}
+        />
     {/snippet}
-{/snippet}
 
-{#snippet sec_content_a()}
-    <InfoCard {accentcolor} blocks={blocks} />
+    {#snippet buttons()}
+        <MdLinks entry={person} />
+    {/snippet}
+
+    {#snippet content()}
+        <InfoCard {blocks} {accentcolor} />
+    {/snippet}
 
     {#snippet blocks()}
-        <KVP keytxt={"Relation: "} valuetxt={ref_a.relation} {accentcolor} />
-        <KVP keytxt={"Occupation: "} valuetxt={ref_a.occupation} {accentcolor} />
-        <KVP keytxt={"Recommendation:"} valuetxt={""} {accentcolor} />
-        <Quote quotxt={ref_a.quote} color={accentcolor} />
-        <IconTxtBtn action="download" href={ref_a.attachment.filepath} assetname={ref_a.attachment.filename} maintxt={"Download Letter"} subtxt={"(.pdf)"} pos="right" {accentcolor} />
+        <MdEntry entry={person} {accentcolor} />
     {/snippet}
-{/snippet}
-
-
-<!--) Section B ------------------------------------------------------------------>
-{#snippet sec_head_b()}
-    <Heading htxt={bname} hlvl={"alt_h1"} {font} {flovs} {accentcolor}
-        icon={findicon(headingicon.key)}
-        showiconpane={false}
-        sepchar={"arrowcap"}
-        buttons={hbtns}
-    />
-    {#snippet hbtns()}
-        <EmailBtn color={accentcolor} size={56} />
-    {/snippet}
-{/snippet}
-
-{#snippet sec_content_b()}
-    <InfoCard {accentcolor} blocks={blocks} />
-
-    {#snippet blocks()}
-        <KVP keytxt={"Relation: "} valuetxt={ref_b.relation} {accentcolor} />
-        <KVP keytxt={"Occupation: "} valuetxt={ref_b.occupation} {accentcolor} />
-        <KVP keytxt={"Recommendation:"} valuetxt={""} {accentcolor} />
-        <Quote quotxt={ref_b.quote} color={accentcolor} />
-        <IconTxtBtn action="download" href={ref_b.attachment.filepath} assetname={ref_b.attachment.filename} maintxt={"Download Letter"} subtxt={"(.pdf)"} pos="right" {accentcolor} />
-    {/snippet}
-{/snippet}
-
-
-<!--) Section C ------------------------------------------------------------------>
-{#snippet sec_head_c()}
-    <Heading htxt={cname} hlvl={"alt_h1"} {font} {flovs} {accentcolor}
-        icon={findicon(headingicon.key)}
-        showiconpane={false}
-        sepchar={"arrowcap"}
-        buttons={hbtns}
-    />
-    {#snippet hbtns()}
-        <EmailBtn color={accentcolor} size={56} />
-    {/snippet}
-{/snippet}
-
-{#snippet sec_content_c()}
-    <InfoCard {accentcolor} blocks={blocks} />
-
-    {#snippet blocks()}
-        <KVP keytxt={"Relation: "} valuetxt={ref_c.relation} {accentcolor} />
-        <KVP keytxt={"Occupation: "} valuetxt={ref_c.occupation} {accentcolor} />
-        <KVP keytxt={"Recommendation:"} valuetxt={""} {accentcolor} />
-        <Quote quotxt={ref_c.quote} color={accentcolor} />
-        <IconTxtBtn action="download" href={ref_c.attachment.filepath} assetname={ref_c.attachment.filename} maintxt={"Download Letter"} subtxt={"(.pdf)"} pos="right" {accentcolor} />
-    {/snippet}
+  {/each}
 {/snippet}

@@ -77,7 +77,6 @@
         gap: 8px;
         align-self: stretch;
         border-radius: 25px 25px 0 0;
-        corner-shape: squircle;
         /* Same glass recipe as the CanvasNav pane: a top-down sheen over a light wash of the editor's green */
         background:
             linear-gradient(180deg,
@@ -120,7 +119,6 @@
         justify-content: center;
         align-items: center;
         border-radius: 18px;
-        corner-shape: squircle;
         border: 1.5px solid rgba(255, 255, 255, 0.45);
         background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.08) 100%);
         box-shadow:
@@ -135,7 +133,6 @@
         justify-content: center;
         align-items: center;
         border-radius: 18px;
-        corner-shape: squircle;
         background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.03) 100%);
     }
     .dark .filetab {
@@ -148,5 +145,12 @@
     }
     .dark .textbox {
         background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
+    }
+
+    /* Figma's corner smoothing at 60% (see "Smooth corners" in sectiontabs.svelte), at radii that look about as round as the
+       ones above. Browsers without corner-shape keep the round corners above. */
+    @supports (corner-shape: superellipse(1.78)) {
+        .filetab-bar { border-radius: 21.75px 21.75px 0 0; corner-shape: superellipse(1.78); }
+        .filetab, .textbox { border-radius: 15.7px; corner-shape: superellipse(1.78); }
     }
 </style>

@@ -51,7 +51,7 @@ export const SKILL_AI_MODELS: SkillTemp = {
         iconkey: "aiNeuralnet", 
         last_updated: "", 
         hide: false, 
-        topickeys: [ "gguf", "onnx", "huggingface", "modelsdev", "ollama", "lmstudio"], 
+        topickeys: [ "gguf", "onnx", "huggingface", "modelsdev", "ollama", "lmstudio" ],
         links: []
     }
 };
