@@ -147,7 +147,7 @@
         background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
     }
 
-    /* Figma's corner smoothing at 60% (see "Smooth corners" in sectiontabs.svelte), at radii that look about as round as the
+    /* Figma's corner smoothing at 60% (see "Smooth corners" in sectiontab.svelte), at radii that look about as round as the
        ones above. Browsers without corner-shape keep the round corners above. */
     @supports (corner-shape: superellipse(1.78)) {
         .filetab-bar { border-radius: 21.75px 21.75px 0 0; corner-shape: superellipse(1.78); }

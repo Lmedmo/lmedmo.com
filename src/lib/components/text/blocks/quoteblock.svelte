@@ -119,7 +119,7 @@
         line-height: 24px;
     }
 
-    /* Figma's corner smoothing at 60%: 1.6x the radius above, see "Smooth corners" in sectiontabs.svelte */
+    /* Figma's corner smoothing at 60%: 1.6x the radius above, see "Smooth corners" in sectiontab.svelte */
     @supports (corner-shape: superellipse(1.78)) {
         .quotecolorcard { border-radius: 25.6px; corner-shape: superellipse(1.78); }
         .quotetxtcard { border-radius: 20.8px 25.6px 25.6px 20.8px; corner-shape: superellipse(1.78); }

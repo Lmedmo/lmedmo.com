@@ -278,7 +278,7 @@
        The -5px margins cancel .pagecontentbox's side padding so the bar spans the full width, as in the design. */
     .actionbarbox {
         position: sticky;
-        z-index: 10; /* like the titlebar: above the section menu's layer (9, sectiontabs.svelte) */
+        z-index: 10; /* like the titlebar: above the section menu's layer (9, sectionmenu.svelte) */
         bottom: 0;
         left: 0px;
         right: 0px;

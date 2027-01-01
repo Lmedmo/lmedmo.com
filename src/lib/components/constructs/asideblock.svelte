@@ -193,7 +193,7 @@
         flex-wrap: wrap;
     }
 
-    /* Figma's corner smoothing at 60%: 1.6x the radius above, see "Smooth corners" in sectiontabs.svelte */
+    /* Figma's corner smoothing at 60%: 1.6x the radius above, see "Smooth corners" in sectiontab.svelte */
     @supports (corner-shape: superellipse(1.78)) {
         .colorpane { border-radius: 28.8px; corner-shape: superellipse(1.78); }
         .asidelabel { border-radius: 14.4px; corner-shape: superellipse(1.78); }

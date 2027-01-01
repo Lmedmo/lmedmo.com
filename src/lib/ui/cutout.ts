@@ -1,12 +1,12 @@
 /** The section bar's pane on the screen, in px */
 export type BarRect = { left: number, right: number, top: number, bottom: number };
 
-/** The bar's corner radius in px: its tab's 16px plus the 5px around the tab, so the two curves run parallel */
-export const BAR_RADIUS = 21;
+/** The bar's corner radius in px: its tab's 12px plus the 5px around the tab, so the two curves run parallel */
+export const BAR_RADIUS = 17;
 
 // The section bar is part of the page content, so the titlebar's fill and blur, which lie over the content, would
 // cover it. These two leave an opening in the shape of the bar. (With round corners: the bar's smooth ones, see
-// sectiontabs.svelte, differ from them by less than half a pixel.)
+// sectionbar.svelte, differ from them by less than half a pixel.)
 
 /**
  * clip-path for a layer of `width` x `height` px that starts in the top left corner of the screen.

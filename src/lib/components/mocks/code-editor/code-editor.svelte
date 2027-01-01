@@ -256,7 +256,7 @@
         padding-top: 10px;
     }
 
-    /* Figma's corner smoothing at 60% (see "Smooth corners" in sectiontabs.svelte), at radii that look about as round as the
+    /* Figma's corner smoothing at 60% (see "Smooth corners" in sectiontab.svelte), at radii that look about as round as the
        ones above. Browsers without corner-shape keep the round corners above. */
     @supports (corner-shape: superellipse(1.78)) {
         .editor-pane { border-radius: 13px 0 0 0; corner-shape: superellipse(1.78); }

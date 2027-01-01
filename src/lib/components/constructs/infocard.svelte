@@ -69,7 +69,7 @@
             inset -8px 0 10px -7px rgba(0, 0, 0, 0.55);
     }
 
-    /* Figma's corner smoothing at 60%: 1.6x the radius above, see "Smooth corners" in sectiontabs.svelte */
+    /* Figma's corner smoothing at 60%: 1.6x the radius above, see "Smooth corners" in sectiontab.svelte */
     @supports (corner-shape: superellipse(1.78)) {
         .blockpane { border-radius: 35.2px; corner-shape: superellipse(1.78); }
     }

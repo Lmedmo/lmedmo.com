@@ -339,6 +339,30 @@ export const GOAL_ICON: AppIconTemp = {
     color: "#000000",
     pack: CUSTOM_ICON_PACK
 }
+export const GRIDMENU_L_NOFILL_ICON: AppIconTemp = {
+    key: "gridmenu-x0F-L",
+    alt: "gridmenu-icon",
+    color: "#000000",
+    pack: CUSTOM_ICON_PACK
+}
+export const GRIDMENU_D_NOFILL_ICON: AppIconTemp = {
+    key: "gridmenu-x0F-D",
+    alt: "gridmenu-icon",
+    color: "#000000",
+    pack: CUSTOM_ICON_PACK
+}
+export const GRIDMENU_L_ICON: AppIconTemp = {
+    key: "gridmenu-x3D-L",
+    alt: "gridmenu-icon",
+    color: "#000000",
+    pack: CUSTOM_ICON_PACK
+}
+export const GRIDMENU_D_ICON: AppIconTemp = {
+    key: "gridmenu-x3D-D",
+    alt: "gridmenu-icon",
+    color: "#000000",
+    pack: CUSTOM_ICON_PACK
+}
 export const GUITAR_ICON: AppIconTemp = {
     key: "guitar",
     alt: "guitar-icon",
@@ -906,6 +930,10 @@ export const CUSTOM_ICONS: AppIconTemp[] = [
     FOLDER_NOFILL_ICON,
     FOLDER_L_ICON,
     GOAL_ICON,
+    GRIDMENU_L_NOFILL_ICON,
+    GRIDMENU_D_NOFILL_ICON,
+    GRIDMENU_L_ICON,
+    GRIDMENU_D_ICON,
     GUITAR_ICON,
     HEALTH_ICON,
     HOME_ALT_D_ICON,

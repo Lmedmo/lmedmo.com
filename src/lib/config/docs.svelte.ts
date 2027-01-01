@@ -10,29 +10,29 @@ export interface AppDocObj {
 //~ Document Mappings ---------------------------------------------------------------- */
 //$ Resume Variants
 export const DOC_CV_EXT: AppDocObj = {
-    filepath: asset("files/resumé/v4.2.1/v4.2.1e-logan-edmondson-resume.pdf"),
+    filepath: asset("files/career/resumé/v4.2.1/v4.2.1e-logan-edmondson-resume.pdf"),
     filename: "v4.2.1e-logan-edmondson-resume.pdf"
 }
 export const DOC_CV_SLIM: AppDocObj = {
-    filepath: asset("files/resumé/v4.2.1/v4.2.1s-logan-edmondson-resume.pdf"),
+    filepath: asset("files/career/resumé/v4.2.1/v4.2.1s-logan-edmondson-resume.pdf"),
     filename: "v4.2.1s-logan-edmondson-resume.pdf"
 }
 export const DOC_CV_ULTRASLIM: AppDocObj = {
-    filepath: asset("files/resumé/v4.2.1/v4.2.1u-logan-edmondson-resume.pdf"),
+    filepath: asset("files/career/resumé/v4.2.1/v4.2.1u-logan-edmondson-resume.pdf"),
     filename: "v4.2.1u-logan-edmondson-resume.pdf"
 }
 
 //$ References
 export const DOC_REF_ANOBLE_PDF: AppDocObj = {
-    filepath: asset("files/references/ref--allen_noble.pdf"),
+    filepath: asset("files/career/references/ref--allen_noble.pdf"),
     filename: "cvref--allen_noble.pdf"
 }
 export const DOC_REF_BJING_PDF: AppDocObj = {
-    filepath: asset("files/references/ref--bill_jing.pdf"),
+    filepath: asset("files/career/references/ref--bill_jing.pdf"),
     filename: "cvref--bill_jing.pdf"
 }
 export const DOC_REF_DDRIF_PDF: AppDocObj = {
-    filepath: asset("files/references/ref--dustin_drifmeyer.pdf"),
+    filepath: asset("files/career/references/ref--dustin_drifmeyer.pdf"),
     filename: "cvref--dustin_drifmeyer.pdf"
 }
 
@@ -44,12 +44,12 @@ export const DOC_EDU_TRANSCRIPT_GCTC_PDF: AppDocObj = {
 
 //$ Projects
 export const DOC_PROJX_FINANCEAPP_SS_PNG: AppDocObj = {
-    filepath: asset("files/projects/financeapp/cover.png"),
+    filepath: asset("files/projects/financeapp/v2/cover.png"),
     filename: "cover.png"
 }
 export const DOC_PROJX_FINANCEAPP_DB_PNG: AppDocObj = {
-    filepath: asset("files/projects/financeapp/db.png"),
-    filename: "db.png"
+    filepath: asset("files/projects/financeapp/asset/dbschema.png"),
+    filename: "dbschema.png"
 }
 
 //$ Certificates

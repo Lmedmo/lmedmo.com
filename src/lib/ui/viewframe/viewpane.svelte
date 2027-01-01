@@ -264,7 +264,7 @@
         backdrop-filter: blur(2.5px);
     }
 
-    /* Figma's corner smoothing at 60%: 1.6x the radius above, see "Smooth corners" in sectiontabs.svelte */
+    /* Figma's corner smoothing at 60%: 1.6x the radius above, see "Smooth corners" in sectiontab.svelte */
     /* Every layer draws its own. Nothing may clip to that shape: on a page this tall, Chrome then leaves out large parts of
        the background at 3x pixel density or when zoomed in. So .contentcanvas clips to the round corners, which lie just
        outside the smooth corners. */

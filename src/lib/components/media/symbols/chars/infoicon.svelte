@@ -73,7 +73,7 @@
         box-shadow: 1px 1px 1.5px 0 rgba(32, 32, 32, 0.20);
     }
 
-    /* Figma's corner smoothing at 60% (see "Smooth corners" in sectiontabs.svelte), at radii that look about as round as the
+    /* Figma's corner smoothing at 60% (see "Smooth corners" in sectiontab.svelte), at radii that look about as round as the
        ones above. Browsers without corner-shape keep the round corners above. */
     @supports (corner-shape: superellipse(1.78)) {
         .symbol { border-radius: 6.6px; corner-shape: superellipse(1.78); }
