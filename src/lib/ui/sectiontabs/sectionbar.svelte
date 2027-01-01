@@ -42,24 +42,18 @@
     }
 
     // Runs on scroll. Widens the bar on its way up, from the page content's width at home to the titlebar's width once
-    // it sticks, and tells the titlebar where the bar is once it comes near, so the titlebar's fill can extend behind it.
+    // it sticks, and over the last 40px fades in the veil behind it (.veil).
     function updatebar() {
-        if (barel && startel) {
-            const travel = startel.getBoundingClientRect().bottom + window.scrollY - TITLEBAR; // home to sticking
-            const grow = Math.min(Math.max(window.scrollY / travel, 0), 1);
-            barel.style.setProperty("--grow", String(grow)); // set directly: the bar is measured right after
-        }
         if (!barel || !startel) return;
-        // Where the bar is comes from .start, which doesn't stick: while the page scrolls, Safari can report a sticky
-        // element where it was a moment ago, and the opening in the titlebar's fill would trail behind the bar
-        const { left, right, height } = barel.getBoundingClientRect();
-        const top = Math.max(startel.getBoundingClientRect().bottom, TITLEBAR);
-        AppState.sectionbar = top < TITLEBAR + 40 ? { left, right, top, bottom: top + height } : undefined;
+        // From .start, which doesn't stick: while the page scrolls, Safari can report a sticky element where it was a
+        // moment ago
+        const home = startel.getBoundingClientRect().bottom;
+        const travel = home + window.scrollY - TITLEBAR; // home to sticking
+        const grow = Math.min(Math.max(window.scrollY / travel, 0), 1);
+        barel.style.setProperty("--grow", String(grow)); // set directly: the bar is measured right after
+        barel.style.setProperty("--stuck", String(Math.min(Math.max(1 - (home - TITLEBAR) / 40, 0), 1)));
     }
-    $effect(() => {
-        updatebar();
-        return () => (AppState.sectionbar = undefined);
-    });
+    $effect(() => updatebar());
 
     // When the bar is stuck, goes back up to where it starts, so a new section is read from its beginning
     function tobarstart() {
@@ -78,6 +72,9 @@
 
 <div class="start" class:desktop={!mobile} bind:this={startel}></div>
 <div class="sectionbar" class:dark={darkmode} class:desktop={!mobile} style:--stick="{TITLEBAR}px" bind:this={barel}>
+    <div class="veil veilblur" aria-hidden="true"></div>
+    <div class="veil veilfill" aria-hidden="true"></div>
+
     <div class="barpane glasspane" style="--radius: {BAR_RADIUS}px; {barstyle}" bind:this={barpane}>
       {#if current}
         <SectionTab tab={current} place="bar" />
@@ -117,6 +114,37 @@
     }
     /* In a narrow desktop window: always as wide as the headings and cards, clear of the floating sidebar (see .pagetabs) */
     .sectionbar.desktop { margin: 0 25px 0 85px; }
+    /* Once the bar sticks (--stuck: 1), the titlebar's fade and blur carry on down to just below the bar, so the text
+       scrolling through there can't be read. They are part of the bar, so they move with it: nothing has to be cut out
+       of them or kept in step with it. Same look as .tbarblur and .tbarfill (titlebar.svelte). */
+    .veil {
+        position: absolute;
+        z-index: -1; /* behind the bar, above the page */
+        top: calc(-1 * var(--stick)); /* the top of the screen */
+        left: -15px;
+        right: -15px;
+        opacity: var(--stuck, 0);
+        pointer-events: none;
+    }
+    .veilblur {
+        height: calc(var(--stick) + 66px); /* ends 12px below the bar */
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+        -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent);
+        mask-image: linear-gradient(180deg, #000 55%, transparent);
+    }
+    /* Gone 65% of the way down, so taller than the part that shows */
+    .veilfill {
+        height: calc((var(--stick) + 54px) / 0.65);
+        background: linear-gradient(180deg, rgb(235 235 235), rgb(224 224 224 / 0.8) 25%, rgb(224 224 224 / 0) 65%);
+        mix-blend-mode: soft-light;
+    }
+    .dark .veilfill {
+        background: linear-gradient(180deg,
+            rgb(12 12 12 / 0.92), rgb(12 12 12 / 0.7) 25%, rgb(12 12 12 / 0.3) 45%, rgb(12 12 12 / 0) 65%);
+        mix-blend-mode: normal;
+    }
+
     /* Corners: the icons' own corner radius is 0.266 of their size. Every pane around an icon has that radius plus the
        space between the two, so the curves run parallel. */
     /* 44px buttons with 5px around them. Its radius is in cutout.ts. */

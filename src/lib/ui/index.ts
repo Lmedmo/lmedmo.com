@@ -6,3 +6,4 @@ export * from './error';
 export * from './canvasnav';
 export * from './sectiontabs';
 export { default as PageScrollbar } from './pagescrollbar.svelte';
+export { default as SiteFooter } from './footer/sitefooter.svelte';

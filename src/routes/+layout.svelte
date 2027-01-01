@@ -6,7 +6,7 @@
     import { innerWidth } from 'svelte/reactivity/window';
     import { AppConfig, NODEGRID_L_TILE, NODEGRID_D_TILE, AppState, ABOUT_PAGECFGS, getPageByUrl } from "#lib/config";
     import { BASIC_INFO } from "#lib/data";
-    import { Titlebar, SidebarMenu, SidebarShade, MobileActionBar, PageScrollbar } from "#lib/ui";
+    import { Titlebar, SidebarMenu, SidebarShade, MobileActionBar, PageScrollbar, SiteFooter } from "#lib/ui";
 
 	let { children } = $props();
 
@@ -66,6 +66,8 @@
 
         {@render children()}
     </div>
+
+    <SiteFooter />
 
   {#if mobileUIshown}
     <div class="actionbarbox">

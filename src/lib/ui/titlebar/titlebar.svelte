@@ -8,7 +8,6 @@
     import { AppConfig, getPageByUrl, AppState } from "#lib/config";
     import { Iconblock } from '#lib/components';
     import { TbarNavBtn, TbarLinkBtn, TbarBtnDrawer, TbarLinkDrawer } from "#lib/ui";
-    import { barcutout, maskcutout } from '../cutout';
 
     let {
         title,
@@ -48,22 +47,6 @@
     let currentPage: AppPageCfgTemp = $derived(getPageByUrl(url));
     let pageicon: AppIconTemp = $derived(currentPage.iconset.alt);
 
-    // Mobile pages with sections: the fill and blur grow over the last 40px before the section bar sticks below the
-    // titlebar, and then reach down to the bar's bottom edge. They leave an opening for the bar itself.
-    const HEIGHT = 64;      // px, the titlebar
-    const GROW_OVER = 40;   // px of scrolling
-    let bar = $derived(AppState.sectionbar);
-    let grown: number = $derived(bar ? Math.min(Math.max(1 - (bar.top - HEIGHT) / GROW_OVER, 0), 1) : 0);
-    // The fill is gone 65% of the way down, so it is taller than the part that shows; the blur ends just below the bar
-    let fillheight: number = $derived(bar ? HEIGHT + grown * (bar.bottom / 0.65 - HEIGHT) : HEIGHT);
-    let blurheight: number = $derived(bar ? HEIGHT + grown * (bar.bottom + 12 - HEIGHT) : HEIGHT);
-    let fillcutout = $derived(bar && grown > 0 ? barcutout(bar, tbwidth ?? 0, fillheight) : undefined);
-
-    // The mask fades the blur out. Full strength over the top 35%, or 55% behind both bars, so text between them is
-    // blurred too.
-    let fade = $derived(`linear-gradient(180deg, #000 ${35 + 20 * grown}%, transparent 100%)`);
-    let blurmask: string = $derived(bar && grown > 0 ? maskcutout(fade, bar) : fade);
-
     let mainpgs: AppPageCfgTemp[] = $derived(pages.filter((pg) => pg.parent === 0));
 </script>
 
@@ -71,8 +54,8 @@
 <!-- Fill behind the titlebar (desktop and mobile, Figma 2040:9723). It is a sibling rather than the titlebar's
      own background because the sticky titlebar is an isolated layer, so a blend mode set inside it could not
      mix with the page behind. -->
-<div class="tbarblur" aria-hidden="true" style="--h: {blurheight}px; mask: {blurmask};"></div>
-<div class="tbarfill" class:dark={darkmode} aria-hidden="true" style:--h="{fillheight}px" style:clip-path={fillcutout}></div>
+<div class="tbarblur" aria-hidden="true"></div>
+<div class="tbarfill" class:dark={darkmode} aria-hidden="true"></div>
 
 <div class="titlebar" class:dark={darkmode} class:desktop={showdesktopstyle} {style} bind:offsetWidth={barwidth}>
     <div class="pane glasspane titleboxpane" class:withtxt={currentPage.id === 0} bind:offsetWidth={titlewidth}>
@@ -131,15 +114,15 @@
 
     /* Blends the page into the browser UI: solid at the top edge, gone 65% of the way down.
        Sticks with the titlebar, takes no space (the negative margin), sits under the titlebar's panes
-       and ignores clicks. Its height (--h, see the script) is normally 64px = titlebar height on both layouts
-       (desktop 8px + 48px pane + 8px, mobile 9px + 48px pane + 7px). */
+       and ignores clicks. 64px = titlebar height on both layouts (desktop 8px + 48px pane + 8px, mobile 9px + 48px
+       pane + 7px). Below it, the section bar brings its own (sectionbar.svelte). */
     .tbarfill {
         position: sticky;
         z-index: 9;
         top: 0;
         align-self: stretch;
-        height: var(--h);
-        margin-bottom: calc(-1 * var(--h));
+        height: 64px;
+        margin-bottom: -64px;
         pointer-events: none;
         background: linear-gradient(180deg,
             rgb(235, 235, 235) 0%,
@@ -167,12 +150,13 @@
         z-index: 8;
         top: 0;
         align-self: stretch;
-        height: var(--h);
-        margin-bottom: calc(-1 * var(--h));
+        height: 64px;
+        margin-bottom: -64px;
         pointer-events: none;
         -webkit-backdrop-filter: blur(6px);
         backdrop-filter: blur(6px);
-        /* The mask that fades it out is set in the script (blurmask) */
+        -webkit-mask-image: linear-gradient(180deg, #000 35%, transparent 100%);
+        mask-image: linear-gradient(180deg, #000 35%, transparent 100%);
     }
 
     /* Shared by titleboxpane, tbarnavpane and tbarlinkpane. Their glass is .glasspane in +layout.svelte. */

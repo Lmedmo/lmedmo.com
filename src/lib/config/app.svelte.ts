@@ -25,8 +25,6 @@ export type AppThemeOpt = "light" | "dark" | "none";
 export interface AppStateTemp {
     page: AppPageCfgTemp;
     theme: AppThemeOpt;
-    // The mobile section bar while it is at, or close to, the titlebar. The titlebar's fill then extends behind it.
-    sectionbar?: { left: number, right: number, top: number, bottom: number };
 }
 
 export interface AppConfigTemp {
