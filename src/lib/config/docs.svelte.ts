@@ -51,6 +51,10 @@ export const DOC_PROJX_FINANCEAPP_DB_PNG: AppDocObj = {
     filepath: asset("files/projects/financeapp/asset/dbschema.png"),
     filename: "dbschema.png"
 }
+export const DOC_PROJX_RPSAPP_DB_PNG: AppDocObj = {
+    filepath: asset("files/projects/rpsapp/prototype.png"),
+    filename: "prototype.png"
+}
 
 //$ Certificates
 export const DOC_CERT_TESTOUT_SECPRO_PDF: AppDocObj = {

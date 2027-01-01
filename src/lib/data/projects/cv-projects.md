@@ -23,7 +23,7 @@ A flexible, modern web application, 100% designed and developed by hand. The sit
 A cross-platform Desktop and Mobile app which can calculate budget category spending totals; allow a user to create custom budget plans; add new transactions on the fly; view, edit, and perform calculations on their account statement(s), and much more.
 
 %%Images%%
-![|512](financeapp-cover.png) | ![|512](financeapp-db.png)
+![|512](cover.png) | ![|512](dbschema.png)
 
 > [!info] Topics
 > Rust | html | css | JavaScript | TypeScript | Tauri | svelte | SQLite
@@ -45,7 +45,7 @@ A Data Driven web app built with PHP, MySQL, & Apache HTTP Server. Completed as 
 A simple Rock Paper Scissors game built in Java using JavaFX for the user interface. This was a project I completed as part of my Java Programming course in college. The game allows a user to play against the computer, and keeps track of wins/losses/ties. The user interface is simple but functional, and demonstrates the use of JavaFX components and event handling.
 
 %%Images%%
-![|512](rpsapp-design.png)
+![|512](prototype.png)
 
 > [!info] Topics
 > Java | SceneBuilder | JavaFx | JetBrains IntelliJ

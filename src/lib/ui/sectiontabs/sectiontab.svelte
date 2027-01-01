@@ -117,8 +117,8 @@
         height: 44px;
         padding: 0 20px 0 6px;
         gap: 10px;
-        border-radius: 12px; /* 34px icon with 5px above and below */
-        font-size: 20px;
+        border-radius: 12px; /* 32px icon with 6px above and below */
+        font-size: 18px;
     }
     :global(.dark) .tab.inbar, :global(.dark) .tab.inrow { font-weight: 400; } /* light text on dark looks bolder */
     :global(.dark) .tab.inrow:not(.active) { font-weight: 300; }
@@ -128,7 +128,7 @@
         background: var(--hover-fill);
         box-shadow: var(--raise), var(--hover-edges);
     }
-    .tab.inbar .icon { width: 34px; height: 34px; }
+    .tab.inbar .icon { width: 32px; height: 32px; }
 
     /*~ Menu ------------------------------------------------------------- */
     /* Icon with the label centered below it. The label keeps the tabs' 16px; a long one makes its tile a bit wider. */

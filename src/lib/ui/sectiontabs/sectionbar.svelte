@@ -49,10 +49,12 @@
             const grow = Math.min(Math.max(window.scrollY / travel, 0), 1);
             barel.style.setProperty("--grow", String(grow)); // set directly: the bar is measured right after
         }
-        const bar = barel?.getBoundingClientRect();
-        AppState.sectionbar = bar && bar.top < TITLEBAR + 40
-            ? { left: bar.left, right: bar.right, top: bar.top, bottom: bar.bottom }
-            : undefined;
+        if (!barel || !startel) return;
+        // Where the bar is comes from .start, which doesn't stick: while the page scrolls, Safari can report a sticky
+        // element where it was a moment ago, and the opening in the titlebar's fill would trail behind the bar
+        const { left, right, height } = barel.getBoundingClientRect();
+        const top = Math.max(startel.getBoundingClientRect().bottom, TITLEBAR);
+        AppState.sectionbar = top < TITLEBAR + 40 ? { left, right, top, bottom: top + height } : undefined;
     }
     $effect(() => {
         updatebar();
@@ -128,10 +130,10 @@
         justify-content: space-between;
         align-items: center;
     }
-    .icon { display: block; width: 38px; height: 38px; flex-shrink: 0; }
+    .icon { display: block; width: 36px; height: 36px; flex-shrink: 0; }
 
     /* Grid button: a square as tall as the tab, with the tab's corners and the same 5px to the bar's edges. Its icon is
-       38px, in the middle. The selected icon (menu open) has its own fill. */
+       36px, in the middle. The selected icon (menu open) has its own fill. */
     .gridbtn {
         display: flex;
         flex-shrink: 0;
